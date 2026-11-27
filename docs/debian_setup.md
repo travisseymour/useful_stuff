@@ -532,6 +532,40 @@ nano ~/.local/share/applications/ai.jan.Jan.desktop
 update-desktop-database ~/.local/share/applications/
 ```
 
+## nvtop for monitoring nvidia graphics cards during llm jobs
+
+```bash
+sudo apt install nvtop -y
+```
+
+## GDU (**FAST** Go Disk Usage Analyzer)
+
+```bash
+add-apt-repository ppa:daniel-milde/gdu
+apt-get update
+apt-get install gdu
+```
+
+## nala - faster and more efficient alternative to apt
+
+```bash
+sudo apt install nala -y
+```
+
+## Gear Lever - Way to manage appimage apps
+
+```bash
+flatpak install flathub it.mijorus.gearlever
+```
+
+## Easy Effects
+
+> Apply audio effect IN REAL TIME to audio as you produce it!!
+
+```bash
+flatpak install flathub com.github.wwmm.easyeffects
+```
+
 ## XnView MP3
 
 > Allows batch actions (including rotate) on images
@@ -1174,3 +1208,7 @@ uv tool install git+https:www.github.com/travisseymour/calc.git
 uv tool install git+https:www.github.com/travisseymour/autoscore.git
 uv tool install git+https:www.github.com/travisseymour/md2pdf.git
 ```
+
+## Mail Viewer
+
+> Reads mail files without trying to be an email client!
