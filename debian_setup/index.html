@@ -122,6 +122,16 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#setup-jan-on-mintcinnamon">Setup Jan on Mint/cinnamon</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs">nvtop for monitoring nvidia graphics cards during llm jobs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gdu-fast-go-disk-usage-analyzer">GDU (FAST Go Disk Usage Analyzer)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nala-faster-and-more-efficient-alternative-to-apt">nala - faster and more efficient alternative to apt</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gear-lever-way-to-manage-appimage-apps">Gear Lever - Way to manage appimage apps</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#easy-effects">Easy Effects</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#xnview-mp3">XnView MP3</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#packet">Packet</a>
@@ -243,6 +253,8 @@
     <li class="toctree-l2"><a class="reference internal" href="#hydrapaper">HydraPaper</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#travis-apps">Travis Apps</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mail-viewer">Mail Viewer</a>
     </li>
     </ul>
                 </li>
@@ -826,6 +838,26 @@ mv -f keydb.cfg KEYDB.cfg 2&gt;/dev/null   # only renames if it extracted lowerc
 </ul>
 <pre><code class="language-bash">update-desktop-database ~/.local/share/applications/
 </code></pre>
+<h2 id="nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs">nvtop for monitoring nvidia graphics cards during llm jobs</h2>
+<pre><code class="language-bash">sudo apt install nvtop -y
+</code></pre>
+<h2 id="gdu-fast-go-disk-usage-analyzer">GDU (<strong>FAST</strong> Go Disk Usage Analyzer)</h2>
+<pre><code class="language-bash">add-apt-repository ppa:daniel-milde/gdu
+apt-get update
+apt-get install gdu
+</code></pre>
+<h2 id="nala-faster-and-more-efficient-alternative-to-apt">nala - faster and more efficient alternative to apt</h2>
+<pre><code class="language-bash">sudo apt install nala -y
+</code></pre>
+<h2 id="gear-lever-way-to-manage-appimage-apps">Gear Lever - Way to manage appimage apps</h2>
+<pre><code class="language-bash">flatpak install flathub it.mijorus.gearlever
+</code></pre>
+<h2 id="easy-effects">Easy Effects</h2>
+<blockquote>
+<p>Apply audio effect IN REAL TIME to audio as you produce it!!</p>
+</blockquote>
+<pre><code class="language-bash">flatpak install flathub com.github.wwmm.easyeffects
+</code></pre>
 <h2 id="xnview-mp3">XnView MP3</h2>
 <blockquote>
 <p>Allows batch actions (including rotate) on images</p>
@@ -1365,6 +1397,10 @@ uv tool install git+https:www.github.com/travisseymour/calc.git
 uv tool install git+https:www.github.com/travisseymour/autoscore.git
 uv tool install git+https:www.github.com/travisseymour/md2pdf.git
 </code></pre>
+<h2 id="mail-viewer">Mail Viewer</h2>
+<blockquote>
+<p>Reads mail files without trying to be an email client!</p>
+</blockquote>
               
             </div>
           </div><footer>

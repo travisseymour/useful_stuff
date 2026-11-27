@@ -411,6 +411,24 @@ item: Finish up
 bash:
 update-desktop-database ~/.local/share/applications/
 ---
+title: nvtop for monitoring nvidia graphics cards during llm jobs
+bash:
+sudo apt install nvtop -y
+---
+title: GDU (**FAST** Go Disk Usage Analyzer)
+bash:
+add-apt-repository ppa:daniel-milde/gdu
+apt-get update
+apt-get install gdu
+---
+title: nala - faster and more efficient alternative to apt
+bash:
+sudo apt install nala -y
+---
+title: Gear Lever - Way to manage appimage apps
+bash:
+flatpak install flathub it.mijorus.gearlever
+---
 
 
 
@@ -430,6 +448,11 @@ update-desktop-database ~/.local/share/applications/
 
 
 
+---
+title: Easy Effects
+note: Apply audio effect IN REAL TIME to audio as you produce it!!
+bash:
+flatpak install flathub com.github.wwmm.easyeffects
 
 ---
 title: XnView MP3
@@ -980,3 +1003,11 @@ uv tool install git+https:www.github.com/travisseymour/autoscore.git
 uv tool install git+https:www.github.com/travisseymour/md2pdf.git
 
 ---
+
+title: Mail Viewer 
+note: Reads mail files without trying to be an email client!
+bash
+flatpak install flathub io.github.alescdb.mailviewer
+
+---
+
