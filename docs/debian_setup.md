@@ -16,7 +16,7 @@ sudo apt install nala -y
 1. go to terminal and do this
 
 ```bash
-sudo nala upgrade -y && sudo nala autoremove -y
+sudo nala upgrade -y && sudo nala autoremove -y && flatpak update -y
 ```
 
 ## Install Multimedia Support
