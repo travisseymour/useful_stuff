@@ -2774,7 +2774,7 @@
 <ol>
 <li>go to terminal and do this</li>
 </ol>
-<pre><code class="language-bash">sudo nala update -y &amp;&amp; sudo nala upgrade -y &amp;&amp; sudo nala autoremove -y
+<pre><code class="language-bash">sudo nala upgrade -y &amp;&amp; sudo nala autoremove -y
 </code></pre>
 <h2 id="install-multimedia-support">Install Multimedia Support</h2>
 <pre><code class="language-bash">if grep -qi &quot;linuxmint&quot; /etc/os-release 2&gt;/dev/null; then
@@ -2855,12 +2855,10 @@ sudo usermod -aG libvirt,kvm $USER
 <ul>
 <li>Install MS fonts, many applications and previous documents may rely on these.</li>
 </ul>
-<pre><code class="language-bash">sudo nala install -y ttf-mscorefonts-installer
-</code></pre>
-<ul>
-<li>Refresh the font cache</li>
-</ul>
-<pre><code class="language-bash">sudo fc-cache -f -v
+<pre><code class="language-bash"># sudo nala install -y ttf-mscorefonts-installer
+echo &quot;ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true&quot; | sudo debconf-set-selections
+sudo DEBIAN_FRONTEND=noninteractive nala install -y ttf-mscorefonts-installer
+sudo fc-cache -f -v
 </code></pre>
 <h2 id="enable-firewall">Enable Firewall</h2>
 <blockquote>
