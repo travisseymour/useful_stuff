@@ -163,12 +163,7 @@ sudo ufw enable
 
 - Verify firewall status and rules
 ```bash
-sudo ufw status verbose
-```
-
-- (Optional) Launch GUFW to manage firewall graphically
-```bash
-gufw
+sudo ufw status numbered
 ```
 
 ## Enable TRIM (SSDs Only)
@@ -214,17 +209,6 @@ rustup component add rustfmt clippy
 - Common Stuff
 ```bash
 sudo nala install -y btop exfatprogs libu2f-udev samba-common-bin default-jre curl wget unrar git unzip ntfs-3g p7zip-full
-```
-
-- Linux headers (then pick the right headers meta (Debian/LMDE vs Ubuntu/Mint))
-```bash
-# on Debian
-if apt-cache show linux-headers-amd64 >/dev/null 2>&1; then
-  sudo nala install -y linux-headers-amd64
-# on Ubuntu/Mint
-elif apt-cache show linux-headers-generic >/dev/null 2>&1; then
-  sudo nala install -y linux-headers-generic
-fi
 ```
 
 - Install fastfetch, but fallback to neofetch (older, arrested development) if fastfetch is not available.
@@ -318,7 +302,10 @@ curl -fsSL https://deno.land/install.sh | sh -s -- -y
 sudo nala install -y fd-find
 ```
 
-- to find files with "deploy" (any casing) in the name that ends with ".sh", use this:
+- to find files with "deploy" (any casing) in the name that ends with ".sh", use this: (optional)
+```bash
+fdfind -i "deply.*\.sh$" ~
+```
 
 ## On Linux Mint (Cinnamon) Add Power Options To Login Screen
 
@@ -367,28 +354,13 @@ fi
 
 - Install
 ```bash
-sudo nala install -y RipGrep
+sudo nala install -y ripgrep
 sudo nala install -y ripgrep-all
 ```
 
-> Usage
-
+- Usage (optional)
 ```bash
 rg -l "pygame" --type py
-rga -l "Amnesia" ~/Dropbox/classes
-rga -l "Amnesia" --glob "*.docx" ~/Dropbox/classes
-```
-
-## RipGrep-All: file content search that include ms docs and other stuff
-
-- Install
-```bash
-cargo install ripgrep_all
-```
-
-> Usage
-
-```bash
 rga -l "Amnesia" ~/Dropbox/classes
 rga -l "Amnesia" --glob "*.docx" ~/Dropbox/classes
 ```
@@ -408,14 +380,14 @@ rga -l "Amnesia" --glob "*.docx" ~/Dropbox/classes
 sudo nala update && sudo nala install -y scrcpy
 ```
 
-- To Run
+- To Run (optional)
 ```bash
 scrcpy
 # to record session:
 scrcpy --record session.mp4
 ```
 
-- For wireless mode (⚠️ Use on trusted networks only!)
+- For wireless mode (⚠️ Use on trusted networks only!) (optional)
 ```bash
 # First, connect via USB and enable TCP/IP mode
 adb tcpip 5555
@@ -424,8 +396,12 @@ adb tcpip 5555
 adb connect YOUR_PHONE_IP:5555  # Replace YOUR_PHONE_IP (e.g., 192.168.1.100:5555)
 ```
 
-- Now run `scrcpy` in the terminal
-- When done, disable wireless debugging for security
+- Now run `scrcpy` in the terminal (optional)
+```bash
+scrcpy
+```
+
+- When done, disable wireless debugging for security (optional)
 ```bash
 adb disconnect
 # Or disable USB debugging entirely on your phone
@@ -457,7 +433,6 @@ if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
 else
   echo "✗ Cinnamon not detected. This extension is only for Cinnamon desktop."
   echo "Skipping this section."
-  exit 0
 fi
 ```
 
@@ -484,7 +459,7 @@ sudo nala install -y mkvtoolnix
 ## MediaInfo
 
 ```bash
-sudo nala install -y MediaInfo
+sudo nala install -y mediainfo
 ```
 
 ## Setup Blu-Ray Disc Reading with VLC
@@ -517,7 +492,7 @@ mv -f keydb.cfg KEYDB.cfg 2>/dev/null   # only renames if it extracted lowercase
 head -5 KEYDB.cfg
 ```
 
-- 6. Test playback (adjust path/disc name)
+- 6. Test playback (adjust path/disc name) (optional)
 ```bash
 vlc bluray:///media/[USER]/"[Disc Name Here]"
 ```
@@ -539,44 +514,14 @@ nordvpn login
 nordvpn connect
 ```
 
-- Start gui
-```bash
-nordvpn-gui
-```
-
 - If you plan on using this with Tailscale, do this:
 ```bash
 nordvpn allowlist add subnet 100.64.0.0/10
 ```
 
-## Jan (LLM Desktop App)
-
-> Desktop app for running local LLMs. The rendering workarounds below are only needed if you encounter graphics issues.
-
-- Install Jan
+- Start gui
 ```bash
-flatpak install --user -y flathub ai.jan.Jan
-```
-
-- (Optional) If Jan has rendering/graphics glitches, apply these workarounds
-> The following steps force software rendering which can fix display issues on some GPU/driver combinations
-
-- Copy the desktop file to your local applications
-```bash
-cp ~/.local/share/flatpak/exports/share/applications/ai.jan.Jan.desktop ~/.local/share/applications/
-```
-
-- Edit the desktop file
-```bash
-nano ~/.local/share/applications/ai.jan.Jan.desktop
-```
-
-- Replace the Exec= line with this workaround:
-> Exec=/usr/bin/flatpak run --env=GDK_BACKEND=x11 --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 --env=GSK_RENDERER=cairo ai.jan.Jan
-
-- Update the desktop database
-```bash
-update-desktop-database ~/.local/share/applications/
+nordvpn-gui
 ```
 
 ## nvtop for monitoring nvidia graphics cards during llm jobs

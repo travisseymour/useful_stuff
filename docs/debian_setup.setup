@@ -84,8 +84,8 @@ step: Install `gnome-tweaks` and `gnome-shell-extension-manager`
 bash:
 sudo nala install -y gnome-tweaks gnome-shell-extension-manager
 step: Restore Dock Features (only required on some distros)
-item: [Dash To Dock](https://extensions.gnome.org/)
-item: [Tray Icons](https://extensions.gnome.org/extension/615/appindicator-support)
+note: [Dash To Dock](https://extensions.gnome.org/)
+note: [Tray Icons](https://extensions.gnome.org/extension/615/appindicator-support)
 
 ---
 
@@ -149,10 +149,7 @@ bash:
 sudo ufw enable
 item: Verify firewall status and rules
 bash:
-sudo ufw status verbose
-item: (Optional) Launch GUFW to manage firewall graphically
-bash:
-gufw
+sudo ufw status numbered
 
 ---
 
@@ -229,15 +226,6 @@ note: Includes things like access to exfat and ntfs, compatability with 7zip, ja
 item: Common Stuff
 bash:
 sudo nala install -y btop exfatprogs libu2f-udev samba-common-bin default-jre curl wget unrar git unzip ntfs-3g p7zip-full
-item: Linux headers (then pick the right headers meta (Debian/LMDE vs Ubuntu/Mint))
-bash:
-# on Debian
-if apt-cache show linux-headers-amd64 >/dev/null 2>&1; then
-  sudo nala install -y linux-headers-amd64
-# on Ubuntu/Mint
-elif apt-cache show linux-headers-generic >/dev/null 2>&1; then
-  sudo nala install -y linux-headers-generic
-fi
 item: Install fastfetch, but fallback to neofetch (older, arrested development) if fastfetch is not available.
 bash:
 sudo nala install -y fastfetch || sudo nala install -y neofetch
@@ -324,8 +312,9 @@ title: Install better commandline search (fd-find)
 item: Installation:
 bash:
 sudo nala install -y fd-find
-item: to find files with "deploy" (any casing) in the name that ends with ".sh", use this:
-# e.g.: fdfind -i "deply.*\.sh$" ~
+item: to find files with "deploy" (any casing) in the name that ends with ".sh", use this: (optional)
+bash:
+fdfind -i "deply.*\.sh$" ~
 
 ---
 
@@ -369,22 +358,11 @@ title: RipGrep: file content search
 note: ripgrep-all (rga command) will search everything, including ms office files!
 item: Install
 bash:
-sudo nala install -y RipGrep
+sudo nala install -y ripgrep
 sudo nala install -y ripgrep-all
-note: Usage
+item: Usage (optional)
 bash:
 rg -l "pygame" --type py
-rga -l "Amnesia" ~/Dropbox/classes 
-rga -l "Amnesia" --glob "*.docx" ~/Dropbox/classes
-
----
-
-title: RipGrep-All: file content search that include ms docs and other stuff
-item: Install
-bash:
-cargo install ripgrep_all
-note: Usage
-bash:
 rga -l "Amnesia" ~/Dropbox/classes 
 rga -l "Amnesia" --glob "*.docx" ~/Dropbox/classes
 
@@ -400,20 +378,22 @@ bash:
 item: Install scrcpy
 bash:
 sudo nala update && sudo nala install -y scrcpy
-item: To Run
+item: To Run (optional)
 bash:
 scrcpy
 # to record session:
 scrcpy --record session.mp4
-item: For wireless mode (⚠️ Use on trusted networks only!)
+item: For wireless mode (⚠️ Use on trusted networks only!) (optional)
 bash:
 # First, connect via USB and enable TCP/IP mode
 adb tcpip 5555
 # Find your Android device's IP address (go to Settings > Wi-Fi > Tap your network > IP Address).
 # Disconnect USB, then type:
 adb connect YOUR_PHONE_IP:5555  # Replace YOUR_PHONE_IP (e.g., 192.168.1.100:5555)
-item: Now run `scrcpy` in the terminal
-item: When done, disable wireless debugging for security
+item: Now run `scrcpy` in the terminal (optional)
+bash:
+scrcpy
+item: When done, disable wireless debugging for security (optional)
 bash:
 adb disconnect
 # Or disable USB debugging entirely on your phone
@@ -465,7 +445,6 @@ if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
 else
   echo "✗ Cinnamon not detected. This extension is only for Cinnamon desktop."
   echo "Skipping this section."
-  exit 0
 fi
 item: Clone and install the extension (only if Cinnamon is running)
 bash:
@@ -489,7 +468,7 @@ sudo nala install -y mkvtoolnix
 
 title: MediaInfo
 bash:
-sudo nala install -y MediaInfo
+sudo nala install -y mediainfo
 
 ---
 
@@ -517,7 +496,7 @@ item: 5. Sanity check — should show plain-text key entries, not binary/HTML
 bash:
 head -5 KEYDB.cfg
 
-item: 6. Test playback (adjust path/disc name)
+item: 6. Test playback (adjust path/disc name) (optional)
 bash:
 vlc bluray:///media/[USER]/"[Disc Name Here]"
 
@@ -533,15 +512,16 @@ nordvpn login
 item: connect
 bash:
 nordvpn connect
-item: Start gui
-bash:
-nordvpn-gui
 item: If you plan on using this with Tailscale, do this:
 bash:
 nordvpn allowlist add subnet 100.64.0.0/10
+item: Start gui
+bash:
+nordvpn-gui
 
 ---
 
+DISABLED: Not forever, I'm just not sure Jan is the right choice for now
 title: Jan (LLM Desktop App)
 note: Desktop app for running local LLMs. The rendering workarounds below are only needed if you encounter graphics issues.
 item: Install Jan
