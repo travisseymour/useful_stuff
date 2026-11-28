@@ -320,6 +320,13 @@ npm -v
 
 ---
 
+title: Deno - the modern way to support javascript!
+item: Install:
+bash:
+curl -fsSL https://deno.land/install.sh | sh -s -- -y
+
+---
+
 title: Install better commandline search (fd-find)
 item: Installation:
 bash:
@@ -358,13 +365,6 @@ bash:
 session-cleanup-script=/usr/bin/systemctl suspend
 greeter-show-power=true
 item: Save and reboot.
-
----
-
-title: Deno - the modern way to support javascript!
-item: Install:
-bash:
-curl -fsSL https://deno.land/install.sh | sh
 
 ---
 
@@ -549,7 +549,7 @@ title: Jan (LLM Desktop App)
 note: Desktop app for running local LLMs. The rendering workarounds below are only needed if you encounter graphics issues.
 item: Install Jan
 bash:
-flatpak install -y flathub ai.jan.Jan
+flatpak install --user -y flathub ai.jan.Jan
 item: (Optional) If Jan has rendering/graphics glitches, apply these workarounds
 note: The following steps force software rendering which can fix display issues on some GPU/driver combinations
 item: Copy the desktop file to your local applications
@@ -582,7 +582,7 @@ sudo nala install -y gdu
 
 title: Gear Lever - Way to manage appimage apps
 bash:
-flatpak install flathub it.mijorus.gearlever
+flatpak install --user -y flathub it.mijorus.gearlever
 
 ---
 
@@ -609,21 +609,21 @@ flatpak install flathub it.mijorus.gearlever
 title: Easy Effects
 note: Apply audio effect IN REAL TIME to audio as you produce it!!
 bash:
-flatpak install flathub com.github.wwmm.easyeffects
+flatpak install --user -y flathub com.github.wwmm.easyeffects
 
 ---
 
 title: XnView MP3
 note: Allows batch actions (including rotate) on images
 bash:
-flatpak install flathub com.xnview.XnViewMP
+flatpak install --user -y flathub com.xnview.XnViewMP
 
 ---
 
 title: Packet
 note: Network traffic analyzer with a modern GTK4 interface for monitoring and inspecting packets.
 bash:
-flatpak install -y flathub io.github.marblegatekeeper.packet
+flatpak install --user -y flathub io.github.marblegatekeeper.packet
 
 ---
 
@@ -644,7 +644,7 @@ sudo nala install -y handbrake
 title: Mission Center
 note: System monitoring app similar to Windows Task Manager, showing CPU, memory, disk, network, and GPU usage.
 bash:
-flatpak install -y flathub io.missioncenter.MissionCenter
+flatpak install --user -y flathub io.missioncenter.MissionCenter
 
 
 ---
@@ -652,14 +652,14 @@ flatpak install -y flathub io.missioncenter.MissionCenter
 title: Anki
 note: Flashcard App
 bash:
-flatpak install -y flathub net.ankiweb.Anki
+flatpak install --user -y flathub net.ankiweb.Anki
 
 ---
 
 title: ShortWave Radio Client
 note: Shortwave is a modern looking open source Internet Radio player for Linux desktop
 bash:
-flatpak install flathub de.haeckerfelix.Shortwave
+flatpak install --user -y flathub de.haeckerfelix.Shortwave
 
 ---
 
@@ -700,14 +700,14 @@ sudo nala install -y pdfarranger
 title: Stimulator
 note: Tool that keeps your system “awake” by temporarily preventing screen dimming and sleep.
 bash:
-flatpak install -y flathub io.github.sigmasd.stimulator
+flatpak install --user -y flathub io.github.sigmasd.stimulator
 
 ---
 
 title: Pika Backup
 note: User data backup solution
 bash:
-flatpak install -y flathub org.gnome.World.PikaBackup
+flatpak install --user -y flathub org.gnome.World.PikaBackup
 
 ---
 
@@ -715,7 +715,7 @@ title: PicoCrypt
 note: Free, open-source disk-encryption tool. It encrypts data on the fly so files are readable only after you unlock them, and they appear as a normal mounted drive while in use.
 item: Download Debian Installer
 bash:
-flatpak install -y flathub io.github.picocrypt.Picocrypt
+flatpak install --user -y flathub io.github.picocrypt.Picocrypt
 
 ---
 
@@ -742,7 +742,7 @@ sudo nala install -y mullvad-vpn
 title: SpeechNote
 note: A lightweight note-taking app with built-in speech recognition (voice-to-text) **and** (text-to-speech).
 bash:
-flatpak install -y flathub net.mkiol.SpeechNote
+flatpak install --user -y flathub net.mkiol.SpeechNote
 
 ---
 
@@ -764,7 +764,7 @@ DISABLED:
 title: Bitwarden
 note: Open-source password manager with end-to-end encryption. ⚠️ You don't really need this desktop app if you mostly use Bitwarden in your browser.
 bash:
-flatpak install -y flathub com.bitwarden.desktop
+flatpak install --user -y flathub com.bitwarden.desktop
 
 ---
 
@@ -778,7 +778,7 @@ sudo nala install -y bleachbit
 title: Boxy SVG
 note: User-friendly SVG vector editor optimized for UI/web graphics.
 bash:
-flatpak install -y flathub com.boxy\_svg.BoxySVG
+flatpak install --user -y flathub com.boxy\_svg.BoxySVG
 
 ---
 
@@ -792,7 +792,7 @@ sudo nala install -y brasero
 title: draw\.io / diagrams.net
 note: Full-featured diagramming tool for flowcharts, UML, mind maps, and more.
 bash:
-flatpak install -y flathub com.jgraph.drawio.desktop
+flatpak install --user -y flathub com.jgraph.drawio.desktop
 
 ---
 
@@ -806,7 +806,7 @@ sudo nala install -y easytag
 title: Eyedropper
 note: Handy color picker for grabbing and managing colors from your screen.
 bash:
-flatpak install -y flathub com.github.finefindus.eyedropper
+flatpak install --user -y flathub com.github.finefindus.eyedropper
 
 ---
 
@@ -820,14 +820,14 @@ sudo nala install -y filelight
 title: Fluent Reader
 note: Modern, cross-platform RSS reader with a clean, distraction-free UI.
 bash:
-flatpak install -y flathub me.hyliu.fluentreader
+flatpak install --user -y flathub me.hyliu.fluentreader
 
 ---
 
 title: Flatseal
 note: GUI to review and adjust Flatpak app permissions per application.
 bash:
-flatpak install -y flathub com.github.tchx84.Flatseal
+flatpak install --user -y flathub com.github.tchx84.Flatseal
 
 ---
 
@@ -835,21 +835,21 @@ title: GIMP
 note: Powerful raster graphics editor for photo retouching and image creation.
 bash:
 # sudo nala install -y gimp
-flatpak install flathub org.gimp.GIMP
+flatpak install --user -y flathub org.gimp.GIMP
 
 ---
 
 title: GPU Screen Recorder
 note: Low-overhead screen recorder leveraging GPU encoders for high performance.
 bash:
-flatpak install -y flathub com.dec05eba.gpu\_screen\_recorder
+flatpak install --user -y flathub com.dec05eba.gpu\_screen\_recorder
 
 ---
 
 title: GPU Viewer
 note: Shows detailed OpenGL/Vulkan/Mesa/driver information for your system.
 bash:
-flatpak install -y flathub io.github.arunsivaramanneo.GPUViewer
+flatpak install --user -y flathub io.github.arunsivaramanneo.GPUViewer
 
 ---
 
@@ -863,14 +863,14 @@ sudo nala install -y inkscape
 title: JASP (Statistics)
 note: Easy-to-use statistical analysis suite with APA-style outputs and plots.
 bash:
-flatpak install -y flathub org.jaspstats.JASP
+flatpak install --user -y flathub org.jaspstats.JASP
 
 ---
 
 title: Jamovi (Statistics)
 note: Free, open-source statistical spreadsheet and analysis suite (SPSS-like) with R-based add-ons; the official Linux build is distributed via Flathub.
 bash:
-flatpak install -y flathub org.jamovi.jamovi
+flatpak install --user -y flathub org.jamovi.jamovi
 
 ---
 
@@ -884,14 +884,14 @@ sudo nala install -y k3b
 title: Kooha
 note: Minimal screen recording app with a simple, elegant GNOME-style UI.
 bash:
-flatpak install -y flathub io.github.seadve.Kooha
+flatpak install --user -y flathub io.github.seadve.Kooha
 
 ---
 
 title: LocalSend
 note: Share files securely over your local network without the internet or cloud.
 bash:
-flatpak install -y flathub org.localsend.localsend\_app
+flatpak install --user -y flathub org.localsend.localsend\_app
 
 ---
 
@@ -902,14 +902,14 @@ bash:
 sudo nala install -y onionshare
 item: Flatpak Installer:
 bash:
-sudo flatpak install -y onionshare
+flatpak install --user -y flathub org.onionshare.OnionShare
 
 ---
 
 title: LosslessCut
 note: Ultra-fast lossless video/audio trimming, splitting, and merging.
 bash:
-flatpak install -y flathub no.mifi.losslesscut
+flatpak install --user -y flathub no.mifi.losslesscut
 
 ---
 
@@ -933,14 +933,14 @@ sudo nala install -y meld
 title: Mullvad Browser
 note: Privacy-focused web browser with anti-tracking and fingerprinting defenses. It may not run unless there is an active VPN!
 bash:
-flatpak install -y flathub net.mullvad.MullvadBrowser
+flatpak install --user -y flathub net.mullvad.MullvadBrowser
 
 ---
 
 title: MuseScore
 note: Full music notation editor and playback tool for composers and students.
 bash:
-flatpak install -y flathub org.musescore.MuseScore
+flatpak install --user -y flathub org.musescore.MuseScore
 
 ---
 
@@ -954,14 +954,14 @@ sudo nala install -y picard
 title: ONLYOFFICE Desktop Editors
 note: Full office suite for text documents, spreadsheets, and presentations.
 bash:
-flatpak install -y flathub org.onlyoffice.desktopeditors
+flatpak install --user -y flathub org.onlyoffice.desktopeditors
 
 ---
 
 title: Peruse
 note: Comic book reader supporting CBZ/CBR/PDF with a library view.
 bash:
-flatpak install -y org.kde.peruse
+flatpak install --user -y flathub org.kde.peruse
 
 ---
 
@@ -982,7 +982,7 @@ sudo nala install -y vlc
 title: Zotero
 note: Reference manager for collecting, organizing, citing, and sharing research.
 bash:
-flatpak install -y flathub org.zotero.Zotero
+flatpak install --user -y flathub org.zotero.Zotero
 
 ---
 
@@ -1068,7 +1068,7 @@ atom-text-editor {
 title: Zoom
 note: Video conferencing client with screen sharing and breakout rooms.
 bash:
-flatpak install -y flathub us.zoom.Zoom
+flatpak install --user -y flathub us.zoom.Zoom
 
 ---
 
@@ -1083,7 +1083,7 @@ DISABLED:
 title: GPT4All
 note: Desktop app for running and managing local LLMs on your machine.
 bash:
-flatpak install -y flathub io.gpt4all.gpt4all
+flatpak install --user -y flathub io.gpt4all.gpt4all
 
 ---
 
@@ -1097,7 +1097,7 @@ sudo nala install -y kdiskmark
 title: AppImage Pool
 note: Browse, download, and manage AppImages from a convenient catalog.
 bash:
-flatpak install -y flathub io.github.prateekmedia.appimagepool
+flatpak install --user -y flathub io.github.prateekmedia.appimagepool
 
 ---
 
@@ -1120,7 +1120,7 @@ sudo modprobe v4l2loopback devices=1 video_nr=10 card_label="OBS Virtual Camera"
 title: HydraPaper
 note: Manage desktop wallpaper(s), including multimonitor and lock screen.
 bash:
-flatpak install -y flathub org.gabmus.hydrapaper
+flatpak install --user -y flathub org.gabmus.hydrapaper
 
 ---
 
@@ -1143,63 +1143,63 @@ uv tool install git+https:www.github.com/travisseymour/theone.git
 title: Mail Viewer
 note: Reads mail files without trying to be an email client!
 bash:
-flatpak install flathub io.github.alescdb.mailviewer
+flatpak install --user -y flathub io.github.alescdb.mailviewer
 
 ---
 
 title: Ente Auth
 note: End-to-end encrypted two-factor authentication app with cloud backup.
 bash:
-flatpak install -y flathub io.ente.auth
+flatpak install --user -y flathub io.ente.auth
 
 ---
 
 title: Jellyfin Media Player
 note: Desktop client for Jellyfin media server with native playback and remote control.
 bash:
-flatpak install -y flathub com.github.iwalton3.jellyfin-media-player
+flatpak install --user -y flathub com.github.iwalton3.jellyfin-media-player
 
 ---
 
 title: Discord
 note: Voice, video, and text chat platform for communities and gaming.
 bash:
-flatpak install -y flathub com.discordapp.Discord
+flatpak install --user -y flathub com.discordapp.Discord
 
 ---
 
 title: qBittorrent
 note: Lightweight, feature-rich BitTorrent client with built-in search and RSS support.
 bash:
-flatpak install -y flathub org.qbittorrent.qBittorrent
+flatpak install --user -y flathub org.qbittorrent.qBittorrent
 
 ---
 
 title: QMidiPlayer
 note: MIDI file player and visualizer with SoundFont support.
 bash:
-flatpak install -y flathub io.github.waddlesplash.QMidiPlayer
+flatpak install --user -y flathub io.github.waddlesplash.QMidiPlayer
 
 ---
 
 title: RetroArch
 note: All-in-one emulation frontend supporting dozens of game systems and advanced features.
 bash:
-flatpak install -y flathub org.libretro.RetroArch
+flatpak install --user -y flathub org.libretro.RetroArch
 
 ---
 
 title: Shotcut
 note: Free, cross-platform video editor with professional features and wide format support.
 bash:
-flatpak install -y flathub org.shotcut.Shotcut
+flatpak install --user -y flathub org.shotcut.Shotcut
 
 ---
 
 title: ArtCraft Launcher
 note: Launcher for Craft creative applications. Installs and manages the Craft suite of apps.
 bash:
-flatpak install -y flathub ai.storyteller.artcraft-launcher
+flatpak install --user -y flathub ai.storyteller.artcraft-launcher
 
 ---
 
