@@ -312,6 +312,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#install-uv-tool-installer-and-python-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install uv tool installer and Python manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#enable-host-client-interopt-when-running-in-vm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -360,17 +371,6 @@
     <span class="md-ellipsis">
       
         Improve Battery &amp; Power Management (Laptops Only)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#install-uv-tool-installer-and-python-manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Install uv tool installer and Python manager
       
     </span>
   </a>
@@ -620,17 +620,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#setup-nordvpn" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Setup NordVPN
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -679,17 +668,6 @@
     <span class="md-ellipsis">
       
         XnView MP3
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#packet" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Packet
       
     </span>
   </a>
@@ -1372,6 +1350,17 @@
     <span class="md-ellipsis">
       
         ArtCraft Launcher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-nordvpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup NordVPN
       
     </span>
   </a>
@@ -1656,6 +1645,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#install-uv-tool-installer-and-python-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install uv tool installer and Python manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#enable-host-client-interopt-when-running-in-vm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1704,17 +1704,6 @@
     <span class="md-ellipsis">
       
         Improve Battery &amp; Power Management (Laptops Only)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#install-uv-tool-installer-and-python-manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Install uv tool installer and Python manager
       
     </span>
   </a>
@@ -1964,17 +1953,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#setup-nordvpn" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Setup NordVPN
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2023,17 +2001,6 @@
     <span class="md-ellipsis">
       
         XnView MP3
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#packet" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Packet
       
     </span>
   </a>
@@ -2722,6 +2689,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#setup-nordvpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup NordVPN
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2741,6 +2719,17 @@
 
 <h1 id="linux-setup-and-useful-apps-for-ubuntudebian-distros">Linux Setup and Useful Apps for Ubuntu/Debian Distros</h1>
 <hr />
+<h2 id="install-uv-tool-installer-and-python-manager">Install uv tool installer and Python manager</h2>
+<blockquote>
+<p>Everyone needs this! It's how I manage Python and Various Apps</p>
+</blockquote>
+<ol>
+<li>Download &amp; run installer</li>
+</ol>
+<pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
+# Ensure uv is on PATH for this session
+export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+</code></pre>
 <h2 id="enable-host-client-interopt-when-running-in-vm">Enable Host-Client Interopt When Running In VM</h2>
 <pre><code class="language-bash">case &quot;$(systemd-detect-virt --vm)&quot; in
   kvm|qemu)
@@ -2813,17 +2802,6 @@ fi
 else
   echo &quot;Skipping - no battery detected.&quot;
 fi
-</code></pre>
-<h2 id="install-uv-tool-installer-and-python-manager">Install uv tool installer and Python manager</h2>
-<blockquote>
-<p>Everyone needs this! It's how I manage Python and Various Apps</p>
-</blockquote>
-<ol>
-<li>Download &amp; run installer</li>
-</ol>
-<pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
-# Ensure uv is on PATH for this session
-export PATH=&quot;$HOME/.local/bin:$PATH&quot;
 </code></pre>
 <h2 id="preparation-for-virtualization">Preparation for Virtualization</h2>
 <pre><code class="language-bash">sudo nala install -y qemu-system-x86 libvirt-daemon-system virt-manager
@@ -3229,32 +3207,6 @@ mv -f keydb.cfg KEYDB.cfg 2&gt;/dev/null   # only renames if it extracted lowerc
 </ul>
 <pre><code class="language-bash">vlc bluray:///media/[USER]/&quot;[Disc Name Here]&quot;
 </code></pre>
-<h2 id="setup-nordvpn">Setup NordVPN</h2>
-<ul>
-<li>Install</li>
-</ul>
-<pre><code class="language-bash">sh &lt;(wget -qO - https://downloads.nordcdn.com/apps/linux/install.sh) -p nordvpn-gui
-</code></pre>
-<ul>
-<li>Login</li>
-</ul>
-<pre><code class="language-bash">nordvpn login
-</code></pre>
-<ul>
-<li>connect</li>
-</ul>
-<pre><code class="language-bash">nordvpn connect
-</code></pre>
-<ul>
-<li>If you plan on using this with Tailscale, do this:</li>
-</ul>
-<pre><code class="language-bash">nordvpn allowlist add subnet 100.64.0.0/10
-</code></pre>
-<ul>
-<li>Start gui</li>
-</ul>
-<pre><code class="language-bash">nordvpn-gui
-</code></pre>
 <h2 id="nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs">nvtop for monitoring nvidia graphics cards during llm jobs</h2>
 <pre><code class="language-bash">sudo nala install -y nvtop
 </code></pre>
@@ -3277,12 +3229,6 @@ sudo nala install -y gdu
 <p>Allows batch actions (including rotate) on images</p>
 </blockquote>
 <pre><code class="language-bash">flatpak install --user -y flathub com.xnview.XnViewMP
-</code></pre>
-<h2 id="packet">Packet</h2>
-<blockquote>
-<p>Network traffic analyzer with a modern GTK4 interface for monitoring and inspecting packets.</p>
-</blockquote>
-<pre><code class="language-bash">flatpak install --user -y flathub io.github.marblegatekeeper.packet
 </code></pre>
 <h2 id="darktable">Darktable</h2>
 <blockquote>
@@ -3363,7 +3309,7 @@ chmod +x PDFStudioViewer_linux64.sh
 <p>Free, open-source disk-encryption tool. It encrypts data on the fly so files are readable only after you unlock them, and they appear as a normal mounted drive while in use.</p>
 </blockquote>
 <ul>
-<li>Download Debian Installer</li>
+<li>Install</li>
 </ul>
 <pre><code class="language-bash">flatpak install --user -y flathub io.github.picocrypt.Picocrypt
 </code></pre>
@@ -3498,14 +3444,6 @@ flatpak install --user -y flathub org.gimp.GIMP
 <blockquote>
 <p>Share files, host websites, and chat securely over Tor.</p>
 </blockquote>
-<ul>
-<li>System (Debian) Installer: Installs a lot of stuff, maybe consider the flatpak version instead?</li>
-</ul>
-<pre><code class="language-bash">sudo nala install -y onionshare
-</code></pre>
-<ul>
-<li>Flatpak Installer:</li>
-</ul>
 <pre><code class="language-bash">flatpak install --user -y flathub org.onionshare.OnionShare
 </code></pre>
 <h2 id="losslesscut">LosslessCut</h2>
@@ -3553,6 +3491,9 @@ sudo nala install -y makemkv-oss makemkv-bin
 <blockquote>
 <p>Full office suite for text documents, spreadsheets, and presentations.</p>
 </blockquote>
+<ul>
+<li>Install (assuming you don't want to just go with the artcraft apps) (optional)</li>
+</ul>
 <pre><code class="language-bash">flatpak install --user -y flathub org.onlyoffice.desktopeditors
 </code></pre>
 <h2 id="peruse">Peruse</h2>
@@ -3584,11 +3525,21 @@ sudo nala install -y makemkv-oss makemkv-bin
 <p>Simple GUI for creating and running virtual machines using Quickemu.</p>
 </blockquote>
 <ul>
-<li>Add PPA &amp; install</li>
+<li>Add PPA &amp; install (Ubuntu/Mint only)</li>
 </ul>
-<pre><code class="language-bash">sudo add-apt-repository -y ppa\:flexiondotorg/quickemu
+<pre><code class="language-bash">sudo add-apt-repository -y ppa:flexiondotorg/quickemu
 sudo nala update
 sudo nala install -y quickgui
+</code></pre>
+<ul>
+<li>Alternative: Download .deb from GitHub (Pop!_OS and other distros)<blockquote>
+<p>Check <a href="https://github.com/quickemu-project/quickgui/releases">quickgui releases</a> for latest version</p>
+</blockquote>
+</li>
+</ul>
+<pre><code class="language-bash">mkdir -p ~/tmp_installs &amp;&amp; cd ~/tmp_installs
+wget https://github.com/quickemu-project/quickgui/releases/download/v1.2.9/quickgui_1.2.9-1_amd64.deb
+sudo nala install -y ./quickgui_1.2.9-1_amd64.deb
 </code></pre>
 <h2 id="sublime-text-3-not-v4">Sublime Text 3 (not v4)</h2>
 <blockquote>
@@ -3647,17 +3598,15 @@ apt-mark showhold
 <blockquote>
 <p>Free, open-source live streaming and screen recording app with scenes/sources and hardware encoding (NVENC/VAAPI) when drivers are installed.</p>
 </blockquote>
-<pre><code class="language-bash">sudo nala install -y obs-studio
-</code></pre>
 <ul>
-<li>(Optional, ⚠️ Ubuntu-based Mint Only) Use the official OBS PPA for newer versions</li>
+<li>Uses the official OBS PPA for newer versions, even on older distros</li>
 </ul>
 <pre><code class="language-bash">sudo add-apt-repository -y ppa:obsproject/obs-studio
 sudo nala update
 sudo nala install -y obs-studio
 </code></pre>
 <ul>
-<li>(Optional) Enable Virtual Camera (so OBS appears as a webcam)</li>
+<li>Enable Virtual Camera (so OBS appears as a webcam) (optional)</li>
 </ul>
 <pre><code class="language-bash">sudo nala install -y v4l2loopback-dkms
 sudo modprobe v4l2loopback devices=1 video_nr=10 card_label=&quot;OBS Virtual Camera&quot; exclusive_caps=1
@@ -3732,8 +3681,44 @@ uv tool install git+https:www.github.com/travisseymour/theone.git
 <h2 id="artcraft-launcher">ArtCraft Launcher</h2>
 <blockquote>
 <p>Launcher for Craft creative applications. Installs and manages the Craft suite of apps.</p>
+<p>Check <a href="https://github.com/storytold/craft-launcher/releases">craft-launcher releases</a> for latest version</p>
 </blockquote>
-<pre><code class="language-bash">flatpak install --user -y flathub ai.storyteller.artcraft-launcher
+<pre><code class="language-bash">mkdir -p ~/tmp_installs &amp;&amp; cd ~/tmp_installs
+wget https://github.com/storytold/craft-launcher/releases/download/v0.20.4/artcraft-launcher-0.20.4-linux-x86_64.flatpak
+flatpak install --user -y ./artcraft-launcher-0.20.4-linux-x86_64.flatpak
+</code></pre>
+<h2 id="setup-nordvpn">Setup NordVPN</h2>
+<ul>
+<li>Install</li>
+</ul>
+<pre><code class="language-bash">sh &lt;(wget -qO - https://downloads.nordcdn.com/apps/linux/install.sh) -n -p nordvpn-gui
+</code></pre>
+<ul>
+<li>Setup user group</li>
+</ul>
+<pre><code class="language-bash">sudo groupadd nordvpn
+sudo usermod -aG nordvpn $USER
+&gt; NOTE: YOU NEED TO REBOOT HERE (at least log out and then back in)
+</code></pre>
+<ul>
+<li>If you plan on using this with Tailscale, do this:</li>
+</ul>
+<pre><code class="language-bash">nordvpn allowlist add subnet 100.64.0.0/10
+</code></pre>
+<ul>
+<li>Login (optional)</li>
+</ul>
+<pre><code class="language-bash">nordvpn login
+</code></pre>
+<ul>
+<li>connect (optional)</li>
+</ul>
+<pre><code class="language-bash">nordvpn connect
+</code></pre>
+<ul>
+<li>Start gui (optional)</li>
+</ul>
+<pre><code class="language-bash">nordvpn-gui
 </code></pre>
 
 
