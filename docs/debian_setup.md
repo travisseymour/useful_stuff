@@ -16,7 +16,7 @@ sudo apt install nala -y
 1. go to terminal and do this
 
 ```bash
-sudo nala update -y && sudo nala upgrade -y && sudo nala autoremove -y
+sudo nala upgrade -y && sudo nala autoremove -y
 ```
 
 ## Install Multimedia Support
@@ -103,11 +103,9 @@ sudo usermod -aG libvirt,kvm $USER
 
 - Install MS fonts, many applications and previous documents may rely on these.
 ```bash
-sudo nala install -y ttf-mscorefonts-installer
-```
-
-- Refresh the font cache
-```bash
+# sudo nala install -y ttf-mscorefonts-installer
+echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+sudo DEBIAN_FRONTEND=noninteractive nala install -y ttf-mscorefonts-installer
 sudo fc-cache -f -v
 ```
 
