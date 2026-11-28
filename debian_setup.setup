@@ -13,7 +13,7 @@ title: Update System
 note: Run this anytime you want to fully update your system from the terminal.
 step: go to terminal and do this
 bash:
-sudo nala upgrade -y && sudo nala autoremove -y
+sudo nala upgrade -y && sudo nala autoremove -y && flatpak update -y
 
 
 ---
