@@ -1,5 +1,18 @@
 maintitle: Linux Setup and Useful Apps for Ubuntu/Debian Distros
 
+
+---
+
+# putting this first just in case you want to install and run this tool to manage the remaining setups:
+# uv tool install git+https://www.github.com/travisseymour/mylinux_setup.git
+title: Install uv tool installer and Python manager
+note: Everyone needs this! It's how I manage Python and Various Apps
+step: Download & run installer
+bash:
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# Ensure uv is on PATH for this session
+export PATH="$HOME/.local/bin:$PATH"
+
 ---
 
 title: Enable Host-Client Interopt When Running In VM
@@ -87,15 +100,6 @@ step: Restore Dock Features (only required on some distros)
 note: [Dash To Dock](https://extensions.gnome.org/)
 note: [Tray Icons](https://extensions.gnome.org/extension/615/appindicator-support)
 
----
-
-title: Install uv tool installer and Python manager
-note: Everyone needs this! It's how I manage Python and Various Apps
-step: Download & run installer
-bash:
-curl -LsSf https://astral.sh/uv/install.sh | sh
-# Ensure uv is on PATH for this session
-export PATH="$HOME/.local/bin:$PATH"
 
 ---
 
@@ -502,25 +506,6 @@ vlc bluray:///media/[USER]/"[Disc Name Here]"
 
 ---
 
-title: Setup NordVPN
-item: Install
-bash:
-sh <(wget -qO - https://downloads.nordcdn.com/apps/linux/install.sh) -p nordvpn-gui
-item: Login
-bash:
-nordvpn login
-item: connect
-bash:
-nordvpn connect
-item: If you plan on using this with Tailscale, do this:
-bash:
-nordvpn allowlist add subnet 100.64.0.0/10
-item: Start gui
-bash:
-nordvpn-gui
-
----
-
 DISABLED: Not forever, I'm just not sure Jan is the right choice for now
 title: Jan (LLM Desktop App)
 note: Desktop app for running local LLMs. The rendering workarounds below are only needed if you encounter graphics issues.
@@ -597,13 +582,6 @@ flatpak install --user -y flathub com.xnview.XnViewMP
 
 ---
 
-title: Packet
-note: Network traffic analyzer with a modern GTK4 interface for monitoring and inspecting packets.
-bash:
-flatpak install --user -y flathub io.github.marblegatekeeper.packet
-
----
-
 title: Darktable
 note: Photography workflow application and RAW developer for processing and managing digital images.
 bash:
@@ -639,7 +617,7 @@ bash:
 flatpak install --user -y flathub de.haeckerfelix.Shortwave
 
 ---
-
+INTERACTIVE:
 title: PDF App for Viewing/Commenting/FormFilling/Signatures
 note: If none of the FOSS apps are good enough, consider <b>PDF Studio</b>
 item: Install PDF Viewer (Free)
@@ -690,7 +668,7 @@ flatpak install --user -y flathub org.gnome.World.PikaBackup
 
 title: PicoCrypt
 note: Free, open-source disk-encryption tool. It encrypts data on the fly so files are readable only after you unlock them, and they appear as a normal mounted drive while in use.
-item: Download Debian Installer
+item: Install
 bash:
 flatpak install --user -y flathub io.github.picocrypt.Picocrypt
 
@@ -874,10 +852,6 @@ flatpak install --user -y flathub org.localsend.localsend\_app
 
 title: OnionShare
 note: Share files, host websites, and chat securely over Tor.
-item: System (Debian) Installer: Installs a lot of stuff, maybe consider the flatpak version instead?
-bash:
-sudo nala install -y onionshare
-item: Flatpak Installer:
 bash:
 flatpak install --user -y flathub org.onionshare.OnionShare
 
@@ -930,6 +904,7 @@ sudo nala install -y picard
 
 title: ONLYOFFICE Desktop Editors
 note: Full office suite for text documents, spreadsheets, and presentations.
+item: Install (assuming you don't want to just go with the artcraft apps) (optional)
 bash:
 flatpak install --user -y flathub org.onlyoffice.desktopeditors
 
@@ -965,11 +940,17 @@ flatpak install --user -y flathub org.zotero.Zotero
 
 title: QuickGUI
 note: Simple GUI for creating and running virtual machines using Quickemu.
-item: Add PPA & install
+item: Add PPA & install (Ubuntu/Mint only)
 bash:
-sudo add-apt-repository -y ppa\:flexiondotorg/quickemu
+sudo add-apt-repository -y ppa:flexiondotorg/quickemu
 sudo nala update
 sudo nala install -y quickgui
+item: Alternative: Download .deb from GitHub (Pop!_OS and other distros)
+note: Check [quickgui releases](https://github.com/quickemu-project/quickgui/releases) for latest version
+bash:
+mkdir -p ~/tmp_installs && cd ~/tmp_installs
+wget https://github.com/quickemu-project/quickgui/releases/download/v1.2.9/quickgui_1.2.9-1_amd64.deb
+sudo nala install -y ./quickgui_1.2.9-1_amd64.deb
 
 ---
 
@@ -1080,14 +1061,12 @@ flatpak install --user -y flathub io.github.prateekmedia.appimagepool
 
 title: OBS Studio
 note: Free, open-source live streaming and screen recording app with scenes/sources and hardware encoding (NVENC/VAAPI) when drivers are installed.
-bash:
-sudo nala install -y obs-studio
-item: (Optional, ⚠️ Ubuntu-based Mint Only) Use the official OBS PPA for newer versions
+item: Uses the official OBS PPA for newer versions, even on older distros
 bash:
 sudo add-apt-repository -y ppa:obsproject/obs-studio
 sudo nala update
 sudo nala install -y obs-studio
-item: (Optional) Enable Virtual Camera (so OBS appears as a webcam)
+item: Enable Virtual Camera (so OBS appears as a webcam) (optional)
 bash:
 sudo nala install -y v4l2loopback-dkms
 sudo modprobe v4l2loopback devices=1 video_nr=10 card_label="OBS Virtual Camera" exclusive_caps=1
@@ -1175,8 +1154,76 @@ flatpak install --user -y flathub org.shotcut.Shotcut
 
 title: ArtCraft Launcher
 note: Launcher for Craft creative applications. Installs and manages the Craft suite of apps.
+note: Check [craft-launcher releases](https://github.com/storytold/craft-launcher/releases) for latest version
 bash:
-flatpak install --user -y flathub ai.storyteller.artcraft-launcher
+mkdir -p ~/tmp_installs && cd ~/tmp_installs
+wget https://github.com/storytold/craft-launcher/releases/download/v0.20.4/artcraft-launcher-0.20.4-linux-x86_64.flatpak
+flatpak install --user -y ./artcraft-launcher-0.20.4-linux-x86_64.flatpak
 
 ---
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+title: Setup NordVPN
+INTERACTIVE: Needs Reboot!
+item: Install
+bash:
+sh <(wget -qO - https://downloads.nordcdn.com/apps/linux/install.sh) -n -p nordvpn-gui
+item: Setup user group
+bash:
+sudo groupadd nordvpn
+sudo usermod -aG nordvpn $USER
+> NOTE: YOU NEED TO REBOOT HERE (at least log out and then back in)
+item: If you plan on using this with Tailscale, do this:
+bash:
+nordvpn allowlist add subnet 100.64.0.0/10
+item: Login (optional)
+bash:
+nordvpn login
+item: connect (optional)
+bash:
+nordvpn connect
+item: Start gui (optional)
+bash:
+nordvpn-gui

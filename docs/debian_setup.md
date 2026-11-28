@@ -1,6 +1,18 @@
 # Linux Setup and Useful Apps for Ubuntu/Debian Distros
 ---
 
+## Install uv tool installer and Python manager
+
+> Everyone needs this! It's how I manage Python and Various Apps
+
+1. Download & run installer
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# Ensure uv is on PATH for this session
+export PATH="$HOME/.local/bin:$PATH"
+```
+
 ## Enable Host-Client Interopt When Running In VM
 
 ```bash
@@ -80,18 +92,6 @@ if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
 else
   echo "Skipping - no battery detected."
 fi
-```
-
-## Install uv tool installer and Python manager
-
-> Everyone needs this! It's how I manage Python and Various Apps
-
-1. Download & run installer
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-# Ensure uv is on PATH for this session
-export PATH="$HOME/.local/bin:$PATH"
 ```
 
 ## Preparation for Virtualization
@@ -497,33 +497,6 @@ head -5 KEYDB.cfg
 vlc bluray:///media/[USER]/"[Disc Name Here]"
 ```
 
-## Setup NordVPN
-
-- Install
-```bash
-sh <(wget -qO - https://downloads.nordcdn.com/apps/linux/install.sh) -p nordvpn-gui
-```
-
-- Login
-```bash
-nordvpn login
-```
-
-- connect
-```bash
-nordvpn connect
-```
-
-- If you plan on using this with Tailscale, do this:
-```bash
-nordvpn allowlist add subnet 100.64.0.0/10
-```
-
-- Start gui
-```bash
-nordvpn-gui
-```
-
 ## nvtop for monitoring nvidia graphics cards during llm jobs
 
 ```bash
@@ -558,14 +531,6 @@ flatpak install --user -y flathub com.github.wwmm.easyeffects
 
 ```bash
 flatpak install --user -y flathub com.xnview.XnViewMP
-```
-
-## Packet
-
-> Network traffic analyzer with a modern GTK4 interface for monitoring and inspecting packets.
-
-```bash
-flatpak install --user -y flathub io.github.marblegatekeeper.packet
 ```
 
 ## Darktable
@@ -664,7 +629,7 @@ flatpak install --user -y flathub org.gnome.World.PikaBackup
 
 > Free, open-source disk-encryption tool. It encrypts data on the fly so files are readable only after you unlock them, and they appear as a normal mounted drive while in use.
 
-- Download Debian Installer
+- Install
 ```bash
 flatpak install --user -y flathub io.github.picocrypt.Picocrypt
 ```
@@ -842,12 +807,6 @@ flatpak install --user -y flathub org.localsend.localsend\_app
 
 > Share files, host websites, and chat securely over Tor.
 
-- System (Debian) Installer: Installs a lot of stuff, maybe consider the flatpak version instead?
-```bash
-sudo nala install -y onionshare
-```
-
-- Flatpak Installer:
 ```bash
 flatpak install --user -y flathub org.onionshare.OnionShare
 ```
@@ -907,6 +866,7 @@ sudo nala install -y picard
 
 > Full office suite for text documents, spreadsheets, and presentations.
 
+- Install (assuming you don't want to just go with the artcraft apps) (optional)
 ```bash
 flatpak install --user -y flathub org.onlyoffice.desktopeditors
 ```
@@ -947,11 +907,20 @@ flatpak install --user -y flathub org.zotero.Zotero
 
 > Simple GUI for creating and running virtual machines using Quickemu.
 
-- Add PPA & install
+- Add PPA & install (Ubuntu/Mint only)
 ```bash
-sudo add-apt-repository -y ppa\:flexiondotorg/quickemu
+sudo add-apt-repository -y ppa:flexiondotorg/quickemu
 sudo nala update
 sudo nala install -y quickgui
+```
+
+- Alternative: Download .deb from GitHub (Pop!_OS and other distros)
+> Check [quickgui releases](https://github.com/quickemu-project/quickgui/releases) for latest version
+
+```bash
+mkdir -p ~/tmp_installs && cd ~/tmp_installs
+wget https://github.com/quickemu-project/quickgui/releases/download/v1.2.9/quickgui_1.2.9-1_amd64.deb
+sudo nala install -y ./quickgui_1.2.9-1_amd64.deb
 ```
 
 ## Sublime Text 3 (not v4)
@@ -1020,18 +989,14 @@ flatpak install --user -y flathub io.github.prateekmedia.appimagepool
 
 > Free, open-source live streaming and screen recording app with scenes/sources and hardware encoding (NVENC/VAAPI) when drivers are installed.
 
-```bash
-sudo nala install -y obs-studio
-```
-
-- (Optional, ⚠️ Ubuntu-based Mint Only) Use the official OBS PPA for newer versions
+- Uses the official OBS PPA for newer versions, even on older distros
 ```bash
 sudo add-apt-repository -y ppa:obsproject/obs-studio
 sudo nala update
 sudo nala install -y obs-studio
 ```
 
-- (Optional) Enable Virtual Camera (so OBS appears as a webcam)
+- Enable Virtual Camera (so OBS appears as a webcam) (optional)
 ```bash
 sudo nala install -y v4l2loopback-dkms
 sudo modprobe v4l2loopback devices=1 video_nr=10 card_label="OBS Virtual Camera" exclusive_caps=1
@@ -1129,6 +1094,44 @@ flatpak install --user -y flathub org.shotcut.Shotcut
 
 > Launcher for Craft creative applications. Installs and manages the Craft suite of apps.
 
+> Check [craft-launcher releases](https://github.com/storytold/craft-launcher/releases) for latest version
+
 ```bash
-flatpak install --user -y flathub ai.storyteller.artcraft-launcher
+mkdir -p ~/tmp_installs && cd ~/tmp_installs
+wget https://github.com/storytold/craft-launcher/releases/download/v0.20.4/artcraft-launcher-0.20.4-linux-x86_64.flatpak
+flatpak install --user -y ./artcraft-launcher-0.20.4-linux-x86_64.flatpak
+```
+
+## Setup NordVPN
+
+- Install
+```bash
+sh <(wget -qO - https://downloads.nordcdn.com/apps/linux/install.sh) -n -p nordvpn-gui
+```
+
+- Setup user group
+```bash
+sudo groupadd nordvpn
+sudo usermod -aG nordvpn $USER
+> NOTE: YOU NEED TO REBOOT HERE (at least log out and then back in)
+```
+
+- If you plan on using this with Tailscale, do this:
+```bash
+nordvpn allowlist add subnet 100.64.0.0/10
+```
+
+- Login (optional)
+```bash
+nordvpn login
+```
+
+- connect (optional)
+```bash
+nordvpn connect
+```
+
+- Start gui (optional)
+```bash
+nordvpn-gui
 ```
