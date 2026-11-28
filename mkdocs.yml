@@ -1,6 +1,8 @@
 site_name: Stuff I Find Useful
 theme:
-  name: readthedocs
+  name: material
+  features:
+    - content.code.copy
 
 nav:
   - Home: index.md
