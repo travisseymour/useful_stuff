@@ -1,6 +1,6 @@
 site_name: Stuff I Find Useful
 theme:
-  name: material
+  name: readthedocs
 
 nav:
   - Home: index.md
