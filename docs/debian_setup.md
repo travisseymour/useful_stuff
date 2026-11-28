@@ -1,6 +1,14 @@
 # Linux Setup and Useful Apps for Ubuntu/Debian Distros
 ---
 
+## Install nala
+
+> this is a frontend for apt.
+
+```bash
+sudo apt install nala -y
+```
+
 ## Update System
 
 > Run this anytime you want to fully update your system from the terminal.
@@ -8,14 +16,14 @@
 1. go to terminal and do this
 
 ```bash
-sudo apt update -y && sudo apt upgrade -y && sudo apt autoremove
+sudo nala update -y && sudo nala upgrade -y && sudo nala autoremove -y
 ```
 
 ## Install Multimedia Support
 
 ```bash
-sudo apt install -y mint-meta-codecs
-sudo apt install -y libavcodec-extra vlc
+sudo nala install -y mint-meta-codecs
+sudo nala install -y libavcodec-extra vlc
 ```
 
 ## Improve Battery & Power Management (Approach 1)
@@ -23,7 +31,7 @@ sudo apt install -y libavcodec-extra vlc
 > ⚠️ Only do this if you're setting up a laptop
 
 ```bash
-sudo apt install -y tlp tlp-rdw
+sudo nala install -y tlp tlp-rdw
 sudo systemctl enable --now tlp
 ```
 
@@ -33,7 +41,7 @@ sudo systemctl enable --now tlp
 
 - Uninstall tlp, if it's installed
 ```bash
-sudo apt autoremove tlp
+sudo nala autoremove -y tlp
 ```
 
 - Install auto-cpufreq
@@ -49,7 +57,7 @@ cd auto-cpufreq && sudo ./auto-cpufreq-installer
 1. Install `gnome-tweaks` and `gnome-shell-extension-manager`
 
 ```bash
-sudo apt install -y gnome-tweaks gnome-shell-extension-manager
+sudo nala install -y gnome-tweaks gnome-shell-extension-manager
 ```
 
 2. Restore Dock Features (only required on some distros)
@@ -76,10 +84,10 @@ export PATH="$HOME/.local/bin:$PATH"
 ## Preparation for Virtualization
 
 ```bash
-sudo apt install -y qemu-kvm libvirt-daemon-system virt-manager
+sudo nala install -y qemu-kvm libvirt-daemon-system virt-manager
 sudo usermod -aG libvirt,kvm $USER
-sudo apt install -y gnome-boxes
-sudo apt install -y virtualbox
+sudo nala install -y gnome-boxes
+sudo nala install -y virtualbox
 ```
 
 > Now log out and back in to set virtualization group membership
@@ -91,14 +99,14 @@ sudo apt install -y virtualbox
 - After you install a linux distro as a guest VM, you may need to install the spice system to get proper integration and desktop resizing:
 ```bash
 # Inside the Linux VM
-sudo apt update -y
-sudo apt install spice-vdagent qemu-guest-agent -y
+sudo nala update -y
+sudo nala install -y spice-vdagent qemu-guest-agent
 reboot
 ```
 
 - With Boxes, Cinnamon (e.g., Linux Mint) doesn't work properly with spice. So <span style="color:orange;">**BEFORE** running the above command</span>, switch to the _XFCE_ destkop.
 ```bash
-sudo apt install mint-meta-xfce -y
+sudo nala install -y mint-meta-xfce
 ```
 
 > After running the above command: 1) Log out of Cinnamon, 2) Choose the Xfce desktop, 3) Log back in, 4) Run the above commands.
@@ -109,7 +117,7 @@ sudo apt install mint-meta-xfce -y
 
 - Install MS fonts, many applications and previous documents may rely on these.
 ```bash
-sudo apt install -y ttf-mscorefonts-installer
+sudo nala install -y ttf-mscorefonts-installer
 ```
 
 - Refresh the font cache
@@ -123,7 +131,7 @@ sudo fc-cache -f -v
 
 - Turn it ON (Home profile is fine)
 ```bash
-sudo apt install -y gufw
+sudo nala install -y gufw
 gufw
 ```
 
@@ -148,24 +156,24 @@ sudo systemctl enable --now fstrim.timer
 
 - Core
 ```bash
-sudo apt update -y && sudo apt install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+sudo nala update -y && sudo nala install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
 ```
 
 - Nice to Haves
 ```bash
-sudo apt install -y gstreamer1.0-plugins-good gstreamer1.0-tools gstreamer1.0-gl
+sudo nala install -y gstreamer1.0-plugins-good gstreamer1.0-tools gstreamer1.0-gl
 ```
 
 - Optional GPU Acceleration for <span style="color:orange;">AMD GPU</span>
 ```bash
-sudo apt install -y mesa-va-drivers gstreamer1.0-vaapi vainfo
+sudo nala install -y mesa-va-drivers gstreamer1.0-vaapi vainfo
 ```
 
 - Optional GPU Acceleration for <span style="color:orange;">INTEL/NVIDIA GPU</span>
 > On Linux Mint -- You already have what you need! Otherwise:
 
 ```bash
-sudo apt update -y
+sudo nala update -y
 # Install/refresh the proprietary driver automatically
 sudo ubuntu-drivers autoinstall
 sudo reboot
@@ -175,14 +183,14 @@ sudo reboot
 
 - eSpeak NG via Speech Dispatcher (classic & tiny but works everywhere)
 ```bash
-sudo apt update -y
-sudo apt install -y espeak-ng speech-dispatcher-espeak-ng
+sudo nala update -y
+sudo nala install -y espeak-ng speech-dispatcher-espeak-ng
 spd-say "Hello from e-Speak N.G. via Speech Dispatcher"
 ```
 
 - RHVoice (higher-quality, lightweight voices)
 ```bash
-sudo apt install -y rhvoice rhvoice-english speech-dispatcher-rhvoice
+sudo nala install -y rhvoice rhvoice-english speech-dispatcher-rhvoice
 spd-say -o rhvoice -l en "Hello from R.H. Voice via Speech Dispatcher"
 ```
 
@@ -205,29 +213,29 @@ rustup component add rustfmt clippy
 
 - Common Stuff
 ```bash
-sudo apt install -y htop btop clang exfatprogs libu2f-udev samba-common-bin default-jdk curl wget unrar git unzip ntfs-3g p7zip-full
+sudo nala install -y htop btop clang exfatprogs libu2f-udev samba-common-bin default-jdk curl wget unrar git unzip ntfs-3g p7zip-full
 ```
 
 - Linux headers (then pick the right headers meta (Debian/LMDE vs Ubuntu/Mint))
 ```bash
 # on Debian
 if apt-cache show linux-headers-amd64 >/dev/null 2>&1; then
-  sudo apt install -y linux-headers-amd64
+  sudo nala install -y linux-headers-amd64
 # on Ubuntu/Mint
 elif apt-cache show linux-headers-generic >/dev/null 2>&1; then
-  sudo apt install -y linux-headers-generic
+  sudo nala install -y linux-headers-generic
 fi
 ```
 
 - Install fastfetch, but fallback to neofetch (older, arrested development) if fastfetch is not available.
 ```bash
-sudo apt install -y fastfetch || sudo apt install -y neofetch
+sudo nala install -y fastfetch || sudo nala install -y neofetch
 ```
 
 ## Install Essential Development Tools
 
 ```bash
-sudo apt install -y libxml2-dev libxslt1-dev build-essential python3-dev pkg-config libssl-dev
+sudo nala install -y libxml2-dev libxslt1-dev build-essential python3-dev pkg-config libssl-dev
 ```
 
 ## Install Dropbox
@@ -236,27 +244,27 @@ sudo apt install -y libxml2-dev libxslt1-dev build-essential python3-dev pkg-con
 
 - Cinnamon (Linux Mint's Deafult Desktop)
 ```bash
-sudo apt install -y nemo-dropbox
+sudo nala install -y nemo-dropbox
 ```
 
 - Nautilus (On GNOME Desktop)
 ```bash
-sudo apt install -y nautilus-dropbox
+sudo nala install -y nautilus-dropbox
 ```
 
 - Caja (On MATE Desktop)
 ```bash
-sudo apt install -y caja-dropbox
+sudo nala install -y caja-dropbox
 ```
 
 - Thunar (On Xfce Desktop)
 ```bash
-sudo apt install -y thunar-dropbox-plugin
+sudo nala install -y thunar-dropbox-plugin
 ```
 
 - Nemo (Mint)
 ```bash
-sudo apt install nemo-dropbox
+sudo nala install -y nemo-dropbox
 ```
 
 ## Install ffmpeg
@@ -264,8 +272,8 @@ sudo apt install nemo-dropbox
 > Command-line toolkit for converting, recording, and streaming audio/video in virtually any format.
 
 ```bash
-sudo apt install -y ffmpeg
-sudo apt install -y libavcodec-extra
+sudo nala install -y ffmpeg
+sudo nala install -y libavcodec-extra
 ```
 
 ## Enable Flatpak & Flathub
@@ -273,8 +281,8 @@ sudo apt install -y libavcodec-extra
 > Ensures Flatpak is installed and the Flathub repo is enabled (Mint usually has this already).
 
 ```bash
-sudo apt update -y
-sudo apt install -y flatpak
+sudo nala update -y
+sudo nala install -y flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
@@ -285,7 +293,7 @@ flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flat
 ```bash
 # add NodeSource repo for Node.js LTS
 curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt install -y nodejs
+sudo nala install -y nodejs
 node -v
 npm -v
 ```
@@ -294,7 +302,7 @@ npm -v
 
 - Installation:
 ```bash
-sudo apt install fd-find -y
+sudo nala install -y fd-find
 ```
 
 - to find files with "deploy" (any casing) in the name that ends with ".sh", use this:
@@ -333,8 +341,8 @@ curl -fsSL https://deno.land/install.sh | sh
 
 - Install
 ```bash
-sudo apt install RipGrep
-sudo apt install ripgrep-all
+sudo nala install -y RipGrep
+sudo nala install -y ripgrep-all
 ```
 
 > Usage
@@ -371,7 +379,7 @@ rga -l "Amnesia" --glob "*.docx" ~/Dropbox/classes
 
 - Install scrcpy
 ```bash
-sudo apt update -y && sudo apt install scrcpy -y
+sudo nala update -y && sudo nala install -y scrcpy
 ```
 
 - To Run
@@ -393,7 +401,7 @@ adb connect YOUR_PHONE_IP:5555  # Replace YOUR_PHONE_IP (e.g., 192.168.1.100:555
 ## xscreensaver
 
 ```bash
-sudo apt install xscreensaver xscreensaver-data xscreensaver-data-extra xscreensaver-gl xscreensaver-gl-extra -y
+sudo nala install -y xscreensaver xscreensaver-data xscreensaver-data-extra xscreensaver-gl xscreensaver-gl-extra
 ```
 
 ## Vocalinux: Linux cross-app High Quality Voice To Text
@@ -416,7 +424,7 @@ echo "GGML_VK_VISIBLE_DEVICES=0" > ~/.config/environment.d/vocalinux-gpu.conf
 > this is surprisingly missing, only windows samba is installed by default
 
 ```bash
-sudo apt update -y && sudo apt install nfs-common -y
+sudo nala update -y && sudo nala install -y nfs-common
 ```
 
 ## Make Sure RClone is the latest version!
@@ -440,21 +448,21 @@ cd cinnamon-active-window-highlight
 ## MKV Tools
 
 ```bash
-sudo apt install mkvtoolnix
+sudo nala install -y mkvtoolnix
 ```
 
 ## MediaInfo
 
 ```bash
-sudo apt install MediaInfo
+sudo nala install -y MediaInfo
 ```
 
 ## Setup Blu-Ray Disc Reading with VLC
 
 - 1. Install VLC and Blu-ray decryption libraries
 ```bash
-sudo apt update
-sudo apt install vlc libaacs0 libbdplus0 libbluray-bdj
+sudo nala update -y
+sudo nala install -y vlc libaacs0 libbdplus0 libbluray-bdj
 ```
 
 - 2. Set up the AACS config directory
@@ -535,15 +543,15 @@ update-desktop-database ~/.local/share/applications/
 ## nvtop for monitoring nvidia graphics cards during llm jobs
 
 ```bash
-sudo apt install nvtop -y
+sudo nala install -y nvtop
 ```
 
 ## GDU (**FAST** Go Disk Usage Analyzer)
 
 ```bash
-add-apt-repository ppa:daniel-milde/gdu
-apt-get update
-apt-get install gdu
+sudo add-apt-repository -y ppa:daniel-milde/gdu
+sudo nala update -y
+sudo nala install -y gdu
 ```
 
 ## nala - faster and more efficient alternative to apt
@@ -587,7 +595,7 @@ flatpak install -y flathub io.github.marblegatekeeper.packet
 > Photography workflow application and RAW developer for processing and managing digital images.
 
 ```bash
-sudo apt install -y darktable
+sudo nala install -y darktable
 ```
 
 ## Handbrake
@@ -595,7 +603,7 @@ sudo apt install -y darktable
 > Open-source video transcoder for converting video formats and ripping DVDs/Blu-rays.
 
 ```bash
-sudo apt install -y handbrake
+sudo nala install -y handbrake
 ```
 
 ## Mission Center
@@ -655,7 +663,7 @@ chmod +x PDFStudioViewer_linux64.sh
 > Supportes WAV, FLAC, OGG, MP3 AND ACC
 
 ```bash
-sudo apt install asunder
+sudo nala install -y asunder
 ```
 
 ## PDF Arranger
@@ -663,7 +671,7 @@ sudo apt install asunder
 > Lightweight tool to merge, split, rotate, crop, and reorder PDF pages.
 
 ```bash
-sudo apt install -y pdfarranger
+sudo nala install -y pdfarranger
 ```
 
 ## Stimulator
@@ -705,8 +713,8 @@ chmod +x pia-linux-3.6.2-08398.run
 ```bash
 sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https://repository.mullvad.net/deb/mullvad-keyring.asc
 echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable stable main" | sudo tee /etc/apt/sources.list.d/mullvad.list
-sudo apt update -y
-sudo apt install mullvad-vpn
+sudo nala update -y
+sudo nala install -y mullvad-vpn
 ```
 
 ## SpeechNote
@@ -719,10 +727,10 @@ flatpak install -y flathub net.mkiol.SpeechNote
 
 ## Elisa Music Player
 
-> KDE’s clean, modern music player and library manager for local audio collections.
+> KDE's clean, modern music player and library manager for local audio collections.
 
 ```bash
-sudo apt install elisa -y
+sudo nala install -y elisa
 ```
 
 ## Audacity
@@ -730,7 +738,7 @@ sudo apt install elisa -y
 > Popular open-source audio recorder and multitrack editor.
 
 ```bash
-sudo apt install -y audacity
+sudo nala install -y audacity
 ```
 
 ## Bitwarden
@@ -746,7 +754,7 @@ flatpak install -y flathub com.bitwarden.desktop
 > System cleaner that frees disk space and removes traces.
 
 ```bash
-sudo apt install -y bleachbit
+sudo nala install -y bleachbit
 ```
 
 ## Boxy SVG
@@ -762,7 +770,7 @@ flatpak install -y flathub com.boxy\_svg.BoxySVG
 > Simple CD/DVD burning application for creating data and audio discs.
 
 ```bash
-sudo apt install -y brasero
+sudo nala install -y brasero
 ```
 
 ## draw\.io / diagrams.net
@@ -778,7 +786,7 @@ flatpak install -y flathub com.jgraph.drawio.desktop
 > Audio tag editor that quickly fixes and organizes music metadata.
 
 ```bash
-sudo apt install -y easytag
+sudo nala install -y easytag
 ```
 
 ## Eyedropper
@@ -794,7 +802,7 @@ flatpak install -y flathub com.github.finefindus.eyedropper
 > Sunburst-style disk usage viewer to find large folders and files fast.
 
 ```bash
-sudo apt install -y filelight
+sudo nala install -y filelight
 ```
 
 ## Fluent Reader
@@ -818,7 +826,7 @@ flatpak install -y flathub com.github.tchx84.Flatseal
 > Powerful raster graphics editor for photo retouching and image creation.
 
 ```bash
-sudo apt install -y gimp
+sudo nala install -y gimp
 ```
 
 ## GPU Screen Recorder
@@ -842,7 +850,7 @@ flatpak install -y flathub io.github.arunsivaramanneo.GPUViewer
 > Professional-grade vector graphics editor ideal for logos and illustrations.
 
 ```bash
-sudo apt install -y inkscape
+sudo nala install -y inkscape
 ```
 
 ## JASP (Statistics)
@@ -866,7 +874,7 @@ flatpak install -y flathub org.jamovi.jamovi
 > Feature-rich disc authoring tool for CDs, DVDs, and Blu-ray.
 
 ```bash
-sudo apt install -y k3b
+sudo nala install -y k3b
 ```
 
 ## Kooha
@@ -891,7 +899,7 @@ flatpak install -y flathub org.localsend.localsend\_app
 
 - System (Debian) Installer: Installs a lot of stuff, maybe consider the flatpak version instead?
 ```bash
-sudo apt install -y onionshare
+sudo nala install -y onionshare
 ```
 
 - Flatpak Installer:
@@ -914,8 +922,8 @@ flatpak install -y flathub no.mifi.losslesscut
 - Add the MakeMKV beta PPA and install
 ```bash
 sudo add-apt-repository -y ppa\:heyarje/makemkv-beta
-sudo apt update -y
-sudo apt install -y makemkv-oss makemkv-bin
+sudo nala update -y
+sudo nala install -y makemkv-oss makemkv-bin
 ```
 
 ## Meld (Diff/Merge)
@@ -923,7 +931,7 @@ sudo apt install -y makemkv-oss makemkv-bin
 > Visual diff and merge tool for comparing files and directories.
 
 ```bash
-sudo apt install -y meld
+sudo nala install -y meld
 ```
 
 ## Mullvad Browser
@@ -942,8 +950,8 @@ echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --prin
 
 - Install the package
 ```bash
-sudo apt update -y
-sudo apt install -y mullvad-browser
+sudo nala update -y
+sudo nala install -y mullvad-browser
 ```
 
 ## MuseScore
@@ -959,7 +967,7 @@ flatpak install -y flathub org.musescore.MuseScore
 > Tag your music files using the MusicBrainz database with acoustic fingerprints.
 
 ```bash
-sudo apt install -y picard
+sudo nala install -y picard
 ```
 
 ## ONLYOFFICE Desktop Editors
@@ -983,7 +991,7 @@ flatpak install -y org.kde.peruse
 > Lightweight, reliable BitTorrent client with a clean interface. <span style="color:orange;">This is already installed on Linux Mint</span>
 
 ```bash
-sudo apt install -y transmission-gtk
+sudo nala install -y transmission-gtk
 ```
 
 ## VLC
@@ -991,7 +999,7 @@ sudo apt install -y transmission-gtk
 > Swiss-army-knife media player with wide codec support and streaming tools.
 
 ```bash
-sudo apt install -y vlc
+sudo nala install -y vlc
 ```
 
 ## PyCharm Professional
@@ -1040,8 +1048,8 @@ flatpak install -y flathub org.zotero.Zotero
 - Add PPA & install
 ```bash
 sudo add-apt-repository -y ppa\:flexiondotorg/quickemu
-sudo apt update
-sudo apt install -y quickgui
+sudo nala update -y
+sudo nala install -y quickgui
 ```
 
 ## Sublime Text 3 (not v4)
@@ -1065,7 +1073,7 @@ wget -O sublime-text_3211_amd64.deb "https://download.sublimetext.com/sublime-te
 
 - Install it
 ```bash
-sudo apt install ./sublime-text_3211_amd64.deb -y
+sudo nala install -y ./sublime-text_3211_amd64.deb
 ```
 
 - Hold the package so apt won’t upgrade it to ST4
@@ -1081,7 +1089,7 @@ apt-mark showhold
 ```bash
 # You have to go to the website and make sure you are linking to the latest version.
 # https://pulsar-edit.dev/download/
-sudo apt install https://github.com/pulsar-edit/pulsar/releases/download/v1.129.0/Linux.pulsar_1.129.0_amd64.deb
+sudo nala install -y https://github.com/pulsar-edit/pulsar/releases/download/v1.129.0/Linux.pulsar_1.129.0_amd64.deb
 ```
 
 > Manually setup useful plugins by going to Settings->Install and installing:
@@ -1139,7 +1147,7 @@ flatpak install -y flathub us.zoom.Zoom
 > Feature-rich screen recorder with live preview and fine-grained control.
 
 ```bash
-sudo apt install -y simplescreenrecorder
+sudo nala install -y simplescreenrecorder
 ```
 
 ## GPT4All
@@ -1155,7 +1163,7 @@ flatpak install -y flathub io.gpt4all.gpt4all
 > Cross-platform disk benchmarking utility inspired by CrystalDiskMark.
 
 ```bash
-sudo apt install -y kdiskmark
+sudo nala install -y kdiskmark
 ```
 
 ## AppImage Pool
@@ -1171,19 +1179,19 @@ flatpak install -y flathub io.github.prateekmedia.appimagepool
 > Free, open-source live streaming and screen recording app with scenes/sources and hardware encoding (NVENC/VAAPI) when drivers are installed.
 
 ```bash
-sudo apt install -y obs-studio
+sudo nala install -y obs-studio
 ```
 
 - (Optional, ⚠️ Ubuntu-based Mint Only) Use the official OBS PPA for newer versions
 ```bash
 sudo add-apt-repository -y ppa:obsproject/obs-studio
-sudo apt update -y
-sudo apt install -y obs-studio
+sudo nala update -y
+sudo nala install -y obs-studio
 ```
 
 - (Optional) Enable Virtual Camera (so OBS appears as a webcam)
 ```bash
-sudo apt install -y v4l2loopback-dkms
+sudo nala install -y v4l2loopback-dkms
 sudo modprobe v4l2loopback devices=1 video_nr=10 card_label="OBS Virtual Camera" exclusive_caps=1
 ```
 
