@@ -543,17 +543,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ripgrep-all-file-content-search-that-include-ms-docs-and-other-stuff" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RipGrep-All: file content search that include ms docs and other stuff
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#share-your-android-screen-on-linux" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -635,17 +624,6 @@
     <span class="md-ellipsis">
       
         Setup NordVPN
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#jan-llm-desktop-app" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Jan (LLM Desktop App)
       
     </span>
   </a>
@@ -1909,17 +1887,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ripgrep-all-file-content-search-that-include-ms-docs-and-other-stuff" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RipGrep-All: file content search that include ms docs and other stuff
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#share-your-android-screen-on-linux" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2001,17 +1968,6 @@
     <span class="md-ellipsis">
       
         Setup NordVPN
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#jan-llm-desktop-app" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Jan (LLM Desktop App)
       
     </span>
   </a>
@@ -2938,12 +2894,7 @@ sudo ufw allow from &quot;$SUBNET&quot; to any port 631
 <ul>
 <li>Verify firewall status and rules</li>
 </ul>
-<pre><code class="language-bash">sudo ufw status verbose
-</code></pre>
-<ul>
-<li>(Optional) Launch GUFW to manage firewall graphically</li>
-</ul>
-<pre><code class="language-bash">gufw
+<pre><code class="language-bash">sudo ufw status numbered
 </code></pre>
 <h2 id="enable-trim-ssds-only">Enable TRIM (SSDs Only)</h2>
 <blockquote>
@@ -2988,17 +2939,6 @@ rustup component add rustfmt clippy
 <li>Common Stuff</li>
 </ul>
 <pre><code class="language-bash">sudo nala install -y btop exfatprogs libu2f-udev samba-common-bin default-jre curl wget unrar git unzip ntfs-3g p7zip-full
-</code></pre>
-<ul>
-<li>Linux headers (then pick the right headers meta (Debian/LMDE vs Ubuntu/Mint))</li>
-</ul>
-<pre><code class="language-bash"># on Debian
-if apt-cache show linux-headers-amd64 &gt;/dev/null 2&gt;&amp;1; then
-  sudo nala install -y linux-headers-amd64
-# on Ubuntu/Mint
-elif apt-cache show linux-headers-generic &gt;/dev/null 2&gt;&amp;1; then
-  sudo nala install -y linux-headers-generic
-fi
 </code></pre>
 <ul>
 <li>Install fastfetch, but fallback to neofetch (older, arrested development) if fastfetch is not available.</li>
@@ -3082,8 +3022,10 @@ npm -v
 <pre><code class="language-bash">sudo nala install -y fd-find
 </code></pre>
 <ul>
-<li>to find files with "deploy" (any casing) in the name that ends with ".sh", use this:</li>
+<li>to find files with "deploy" (any casing) in the name that ends with ".sh", use this: (optional)</li>
 </ul>
+<pre><code class="language-bash">fdfind -i &quot;deply.*\.sh$&quot; ~
+</code></pre>
 <h2 id="on-linux-mint-cinnamon-add-power-options-to-login-screen">On Linux Mint (Cinnamon) Add Power Options To Login Screen</h2>
 <blockquote>
 <p>Cinnamon-specific. Checks if you're running Cinnamon first.</p>
@@ -3133,26 +3075,14 @@ fi
 <ul>
 <li>Install</li>
 </ul>
-<pre><code class="language-bash">sudo nala install -y RipGrep
+<pre><code class="language-bash">sudo nala install -y ripgrep
 sudo nala install -y ripgrep-all
 </code></pre>
-<blockquote>
-<p>Usage</p>
-</blockquote>
+<ul>
+<li>Usage (optional)</li>
+</ul>
 <pre><code class="language-bash">rg -l &quot;pygame&quot; --type py
 rga -l &quot;Amnesia&quot; ~/Dropbox/classes
-rga -l &quot;Amnesia&quot; --glob &quot;*.docx&quot; ~/Dropbox/classes
-</code></pre>
-<h2 id="ripgrep-all-file-content-search-that-include-ms-docs-and-other-stuff">RipGrep-All: file content search that include ms docs and other stuff</h2>
-<ul>
-<li>Install</li>
-</ul>
-<pre><code class="language-bash">cargo install ripgrep_all
-</code></pre>
-<blockquote>
-<p>Usage</p>
-</blockquote>
-<pre><code class="language-bash">rga -l &quot;Amnesia&quot; ~/Dropbox/classes
 rga -l &quot;Amnesia&quot; --glob &quot;*.docx&quot; ~/Dropbox/classes
 </code></pre>
 <h2 id="share-your-android-screen-on-linux">share your android screen on linux</h2>
@@ -3170,14 +3100,14 @@ rga -l &quot;Amnesia&quot; --glob &quot;*.docx&quot; ~/Dropbox/classes
 <pre><code class="language-bash">sudo nala update &amp;&amp; sudo nala install -y scrcpy
 </code></pre>
 <ul>
-<li>To Run</li>
+<li>To Run (optional)</li>
 </ul>
 <pre><code class="language-bash">scrcpy
 # to record session:
 scrcpy --record session.mp4
 </code></pre>
 <ul>
-<li>For wireless mode (⚠️ Use on trusted networks only!)</li>
+<li>For wireless mode (⚠️ Use on trusted networks only!) (optional)</li>
 </ul>
 <pre><code class="language-bash"># First, connect via USB and enable TCP/IP mode
 adb tcpip 5555
@@ -3186,8 +3116,12 @@ adb tcpip 5555
 adb connect YOUR_PHONE_IP:5555  # Replace YOUR_PHONE_IP (e.g., 192.168.1.100:5555)
 </code></pre>
 <ul>
-<li>Now run <code>scrcpy</code> in the terminal</li>
-<li>When done, disable wireless debugging for security</li>
+<li>Now run <code>scrcpy</code> in the terminal (optional)</li>
+</ul>
+<pre><code class="language-bash">scrcpy
+</code></pre>
+<ul>
+<li>When done, disable wireless debugging for security (optional)</li>
 </ul>
 <pre><code class="language-bash">adb disconnect
 # Or disable USB debugging entirely on your phone
@@ -3214,7 +3148,6 @@ if [[ &quot;$DESKTOP&quot; == *&quot;cinnamon&quot;* ]] || pgrep -x &quot;cinnam
 else
   echo &quot;✗ Cinnamon not detected. This extension is only for Cinnamon desktop.&quot;
   echo &quot;Skipping this section.&quot;
-  exit 0
 fi
 </code></pre>
 <ul>
@@ -3236,7 +3169,7 @@ fi
 <pre><code class="language-bash">sudo nala install -y mkvtoolnix
 </code></pre>
 <h2 id="mediainfo">MediaInfo</h2>
-<pre><code class="language-bash">sudo nala install -y MediaInfo
+<pre><code class="language-bash">sudo nala install -y mediainfo
 </code></pre>
 <h2 id="setup-blu-ray-disc-reading-with-vlc">Setup Blu-Ray Disc Reading with VLC</h2>
 <ul>
@@ -3290,7 +3223,7 @@ mv -f keydb.cfg KEYDB.cfg 2&gt;/dev/null   # only renames if it extracted lowerc
 <ul>
 <li>
 <ol>
-<li>Test playback (adjust path/disc name)</li>
+<li>Test playback (adjust path/disc name) (optional)</li>
 </ol>
 </li>
 </ul>
@@ -3313,54 +3246,14 @@ mv -f keydb.cfg KEYDB.cfg 2&gt;/dev/null   # only renames if it extracted lowerc
 <pre><code class="language-bash">nordvpn connect
 </code></pre>
 <ul>
-<li>Start gui</li>
-</ul>
-<pre><code class="language-bash">nordvpn-gui
-</code></pre>
-<ul>
 <li>If you plan on using this with Tailscale, do this:</li>
 </ul>
 <pre><code class="language-bash">nordvpn allowlist add subnet 100.64.0.0/10
 </code></pre>
-<h2 id="jan-llm-desktop-app">Jan (LLM Desktop App)</h2>
-<blockquote>
-<p>Desktop app for running local LLMs. The rendering workarounds below are only needed if you encounter graphics issues.</p>
-</blockquote>
 <ul>
-<li>Install Jan</li>
+<li>Start gui</li>
 </ul>
-<pre><code class="language-bash">flatpak install --user -y flathub ai.jan.Jan
-</code></pre>
-<ul>
-<li>
-<p>(Optional) If Jan has rendering/graphics glitches, apply these workarounds</p>
-<blockquote>
-<p>The following steps force software rendering which can fix display issues on some GPU/driver combinations</p>
-</blockquote>
-</li>
-<li>
-<p>Copy the desktop file to your local applications</p>
-</li>
-</ul>
-<pre><code class="language-bash">cp ~/.local/share/flatpak/exports/share/applications/ai.jan.Jan.desktop ~/.local/share/applications/
-</code></pre>
-<ul>
-<li>Edit the desktop file</li>
-</ul>
-<pre><code class="language-bash">nano ~/.local/share/applications/ai.jan.Jan.desktop
-</code></pre>
-<ul>
-<li>
-<p>Replace the Exec= line with this workaround:</p>
-<blockquote>
-<p>Exec=/usr/bin/flatpak run --env=GDK_BACKEND=x11 --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 --env=GSK_RENDERER=cairo ai.jan.Jan</p>
-</blockquote>
-</li>
-<li>
-<p>Update the desktop database</p>
-</li>
-</ul>
-<pre><code class="language-bash">update-desktop-database ~/.local/share/applications/
+<pre><code class="language-bash">nordvpn-gui
 </code></pre>
 <h2 id="nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs">nvtop for monitoring nvidia graphics cards during llm jobs</h2>
 <pre><code class="language-bash">sudo nala install -y nvtop
