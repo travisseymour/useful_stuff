@@ -2,6 +2,19 @@ maintitle: Linux Setup and Useful Apps for Ubuntu/Debian Distros
 
 ---
 
+title: Enable Host-Client Interopt When Running In VM
+bash:
+case "$(systemd-detect-virt --vm)" in
+  kvm|qemu)
+    sudo apt install nala -y
+    sudo nala update
+    sudo nala install -y spice-vdagent qemu-guest-agent spice-webdavd
+    sudo systemctl start qemu-guest-agent || true
+    ;;
+esac
+
+---
+
 title: Install nala
 note: this is a frontend for apt.
 bash:
@@ -38,16 +51,16 @@ else
   echo "✗ No battery detected - this is a desktop."
   echo "Battery management tools are not needed. Skip this section."
 fi
-item: Approach 1 - Install TLP (simpler, focuses on battery life)
-note: Only run this if battery was detected above
-bash:
-if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
-  sudo nala install -y tlp tlp-rdw
-  sudo systemctl enable --now tlp
-  echo "TLP installed and enabled."
-else
-  echo "Skipping - no battery detected."
-fi
+# item: Approach 1 - Install TLP (simpler, focuses on battery life)
+# note: Only run this if battery was detected above
+# bash:
+# if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+#   sudo nala install -y tlp tlp-rdw
+#   sudo systemctl enable --now tlp
+#   echo "TLP installed and enabled."
+# else
+#   echo "Skipping - no battery detected."
+# fi
 item: Approach 2 - Install auto-cpufreq (manages both battery and CPU power)
 note: Only run this if battery was detected AND you want auto-cpufreq instead of TLP
 bash:
@@ -81,43 +94,22 @@ note: Everyone needs this! It's how I manage Python and Various Apps
 step: Download & run installer
 bash:
 curl -LsSf https://astral.sh/uv/install.sh | sh
-step: Ensure uv is on PATH for this session
-bash:
+# Ensure uv is on PATH for this session
 export PATH="$HOME/.local/bin:$PATH"
 
 ---
 
 title: Preparation for Virtualization
 bash:
-sudo nala install -y qemu-kvm libvirt-daemon-system virt-manager
+sudo nala install -y qemu-system-x86 libvirt-daemon-system virt-manager
 sudo usermod -aG libvirt,kvm $USER
-# sudo nala install -y gnome-boxes
-# sudo nala install -y virtualbox
 note: Now log out and back in to set virtualization group membership
-
----
-
-DISABLED:
-title: Post Virtual Machine Install (GNOME-Boxes)
-note: Linux VMs
-item: After you install a linux distro as a guest VM, you may need to install the spice system to get proper integration and desktop resizing:
-bash:
-# Inside the Linux VM
-sudo nala update -y
-sudo nala install -y spice-vdagent qemu-guest-agent
-reboot
-item: With Boxes, Cinnamon (e.g., Linux Mint) doesn't work properly with spice. So <span style="color:orange;">**BEFORE** running the above command</span>, switch to the _XFCE_ destkop.
-bash:
-sudo nala install -y mint-meta-xfce
-note: After running the above command: 1) Log out of Cinnamon, 2) Choose the Xfce desktop, 3) Log back in, 4) Run the above commands.
-note: Windows VMs...tba
 
 ---
 
 title: Install Microsoft fonts
 item: Install MS fonts, many applications and previous documents may rely on these.
 bash:
-# sudo nala install -y ttf-mscorefonts-installer
 echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
 sudo DEBIAN_FRONTEND=noninteractive nala install -y ttf-mscorefonts-installer
 sudo fc-cache -f -v
@@ -141,15 +133,17 @@ note: Only enable this if you need SSH access to this machine
 bash:
 sudo ufw limit 22/tcp
 item: (Optional) Allow SMB file sharing - **LOCAL NETWORK ONLY**
-note: ⚠️ Adjust `192.160.0.0/24` to match your actual subnet if different (check with `ip addr` or `ifconfig`)
+note: Automatically detects your local subnet from the routing table
 bash:
-# IMPORTANT: Adjust subnet to match your network!
-sudo ufw allow from 192.160.0.0/24 to any port 445 proto tcp
-sudo ufw allow from 192.160.0.0/24 to any port 139 proto tcp
-sudo ufw allow from 192.160.0.0/24 to any port 137,138 proto udp
+SUBNET=$(ip route | awk '/proto kernel/ && !/docker|br-/ {print $1; exit}')
+echo "Detected subnet: $SUBNET"
+sudo ufw allow from "$SUBNET" to any port 445 proto tcp
+sudo ufw allow from "$SUBNET" to any port 139 proto tcp
+sudo ufw allow from "$SUBNET" to any port 137,138 proto udp
 item: (Optional) Allow CUPS printer sharing - **LOCAL NETWORK ONLY**
 bash:
-sudo ufw allow from 192.160.0.0/24 to any port 631
+SUBNET=$(ip route | awk '/proto kernel/ && !/docker|br-/ {print $1; exit}')
+sudo ufw allow from "$SUBNET" to any port 631
 item: Enable the firewall
 bash:
 sudo ufw enable
@@ -189,7 +183,7 @@ DISABLED:
 title: Install GStreamer
 item: Core
 bash:
-sudo nala update -y && sudo nala install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+sudo nala update && sudo nala install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
 item: Nice to Haves
 bash:
 sudo nala install -y gstreamer1.0-plugins-good gstreamer1.0-tools gstreamer1.0-gl
@@ -199,7 +193,7 @@ sudo nala install -y mesa-va-drivers gstreamer1.0-vaapi vainfo
 item: Optional GPU Acceleration for <span style="color:orange;">INTEL/NVIDIA GPU</span>
 note: On Linux Mint -- You already have what you need! Otherwise:
 bash:
-sudo nala update -y
+sudo nala update
 # Install/refresh the proprietary driver automatically
 sudo ubuntu-drivers autoinstall
 sudo reboot
@@ -210,7 +204,7 @@ DISABLED: Just use voice in SpeechNote
 title: Install Text-To-Speech Voices
 item: eSpeak NG via Speech Dispatcher (classic & tiny but works everywhere)
 bash:
-sudo nala update -y
+sudo nala update
 sudo nala install -y espeak-ng speech-dispatcher-espeak-ng
 spd-say "Hello from e-Speak N.G. via Speech Dispatcher"
 item: RHVoice (higher-quality, lightweight voices)
@@ -225,8 +219,7 @@ item: Install rustup + stable toolchain
 bash:
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 source "$HOME/.cargo/env"
-item: Install some handy Rust components
-bash:
+# Install some handy Rust components
 rustup component add rustfmt clippy
 
 ---
@@ -257,7 +250,7 @@ bash:
 sudo nala install -y libxml2-dev libxslt1-dev build-essential python3-dev pkg-config libssl-dev clang default-jdk
 
 ---
-
+INTERACTIVE:
 title: Install Dropbox
 note: Auto-detects your desktop environment and installs the appropriate Dropbox file manager integration.
 item: Auto-detect desktop and install appropriate Dropbox integration
@@ -302,7 +295,7 @@ sudo nala install -y ffmpeg libavcodec-extra ffmpegthumbnailer
 title: Enable Flatpak & Flathub
 note: Ensures Flatpak is installed and the Flathub repo is enabled (Mint usually has this already).
 bash:
-sudo nala update -y
+sudo nala update
 sudo nala install -y flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 
@@ -332,8 +325,7 @@ item: Installation:
 bash:
 sudo nala install -y fd-find
 item: to find files with "deploy" (any casing) in the name that ends with ".sh", use this:
-bash:
-fdfind -i "deply.*\.sh$" ~
+# e.g.: fdfind -i "deply.*\.sh$" ~
 
 ---
 
@@ -350,7 +342,6 @@ if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
 else
   echo "✗ Cinnamon not detected. This configuration is only for Cinnamon desktop."
   echo "Skipping this section."
-  exit 0
 fi
 item: Open `/etc/lightdm/lightdm.conf` (create it if missing):
 bash:
@@ -361,9 +352,15 @@ if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
 fi
 item: Ensure the following lines exist:
 bash:
+# Only proceed if Cinnamon is running
+DESKTOP=$(echo $XDG_CURRENT_DESKTOP | tr '[:upper:]' '[:lower:]')
+if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
+  cat << 'EOF'
 [Seat:*]
 session-cleanup-script=/usr/bin/systemctl suspend
 greeter-show-power=true
+EOF
+fi
 item: Save and reboot.
 
 ---
@@ -402,7 +399,7 @@ bash:
 # 4. For safety, disable this when not needed
 item: Install scrcpy
 bash:
-sudo nala update -y && sudo nala install -y scrcpy
+sudo nala update && sudo nala install -y scrcpy
 item: To Run
 bash:
 scrcpy
@@ -446,7 +443,7 @@ DISABLED: Don't use NFS network shares
 title: Linux Mint NSF support
 note: this is surprisingly missing, only windows samba is installed by default
 bash:
-sudo nala update -y && sudo nala install -y nfs-common
+sudo nala update && sudo nala install -y nfs-common
 
 ---
 
@@ -499,7 +496,7 @@ sudo nala install -y MediaInfo
 title: Setup Blu-Ray Disc Reading with VLC
 item: 1. Install VLC and Blu-ray decryption libraries
 bash:
-sudo nala update -y
+sudo nala update
 sudo nala install -y vlc libaacs0 libbdplus0 libbluray-bdj
 
 item: 2. Set up the AACS config directory
@@ -575,7 +572,7 @@ sudo nala install -y nvtop
 title: GDU (**FAST** Go Disk Usage Analyzer)
 bash:
 sudo add-apt-repository -y ppa:daniel-milde/gdu
-sudo nala update -y
+sudo nala update
 sudo nala install -y gdu
 
 ---
@@ -734,7 +731,7 @@ item: Download the Mullvad signing key
 bash:
 sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https://repository.mullvad.net/deb/mullvad-keyring.asc
 echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable stable main" | sudo tee /etc/apt/sources.list.d/mullvad.list
-sudo nala update -y
+sudo nala update
 sudo nala install -y mullvad-vpn
 
 ---
@@ -918,7 +915,7 @@ note: Rips DVDs/Blu-rays to high-quality MKV files while preserving most metadat
 item: Add the MakeMKV beta PPA and install
 bash:
 sudo add-apt-repository -y ppa\:heyarje/makemkv-beta
-sudo nala update -y
+sudo nala update
 sudo nala install -y makemkv-oss makemkv-bin
 
 ---
@@ -991,7 +988,7 @@ note: Simple GUI for creating and running virtual machines using Quickemu.
 item: Add PPA & install
 bash:
 sudo add-apt-repository -y ppa\:flexiondotorg/quickemu
-sudo nala update -y
+sudo nala update
 sudo nala install -y quickgui
 
 ---
@@ -1108,7 +1105,7 @@ sudo nala install -y obs-studio
 item: (Optional, ⚠️ Ubuntu-based Mint Only) Use the official OBS PPA for newer versions
 bash:
 sudo add-apt-repository -y ppa:obsproject/obs-studio
-sudo nala update -y
+sudo nala update
 sudo nala install -y obs-studio
 item: (Optional) Enable Virtual Camera (so OBS appears as a webcam)
 bash:

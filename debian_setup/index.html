@@ -312,6 +312,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#enable-host-client-interopt-when-running-in-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable Host-Client Interopt When Running In VM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-nala" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1667,6 +1678,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#enable-host-client-interopt-when-running-in-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable Host-Client Interopt When Running In VM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-nala" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2763,6 +2785,16 @@
 
 <h1 id="linux-setup-and-useful-apps-for-ubuntudebian-distros">Linux Setup and Useful Apps for Ubuntu/Debian Distros</h1>
 <hr />
+<h2 id="enable-host-client-interopt-when-running-in-vm">Enable Host-Client Interopt When Running In VM</h2>
+<pre><code class="language-bash">case &quot;$(systemd-detect-virt --vm)&quot; in
+  kvm|qemu)
+    sudo apt install nala -y
+    sudo nala update
+    sudo nala install -y spice-vdagent qemu-guest-agent spice-webdavd
+    sudo systemctl start qemu-guest-agent || true
+    ;;
+esac
+</code></pre>
 <h2 id="install-nala">Install nala</h2>
 <blockquote>
 <p>this is a frontend for apt.</p>
@@ -2798,20 +2830,16 @@ else
   echo &quot;✗ No battery detected - this is a desktop.&quot;
   echo &quot;Battery management tools are not needed. Skip this section.&quot;
 fi
-</code></pre>
-<ul>
-<li>Approach 1 - Install TLP (simpler, focuses on battery life)<blockquote>
-<p>Only run this if battery was detected above</p>
-</blockquote>
-</li>
-</ul>
-<pre><code class="language-bash">if ls /sys/class/power_supply/BAT* &gt;/dev/null 2&gt;&amp;1; then
-  sudo nala install -y tlp tlp-rdw
-  sudo systemctl enable --now tlp
-  echo &quot;TLP installed and enabled.&quot;
-else
-  echo &quot;Skipping - no battery detected.&quot;
-fi
+# item: Approach 1 - Install TLP (simpler, focuses on battery life)
+# note: Only run this if battery was detected above
+# bash:
+# if ls /sys/class/power_supply/BAT* &gt;/dev/null 2&gt;&amp;1; then
+#   sudo nala install -y tlp tlp-rdw
+#   sudo systemctl enable --now tlp
+#   echo &quot;TLP installed and enabled.&quot;
+# else
+#   echo &quot;Skipping - no battery detected.&quot;
+# fi
 </code></pre>
 <ul>
 <li>Approach 2 - Install auto-cpufreq (manages both battery and CPU power)<blockquote>
@@ -2838,17 +2866,12 @@ fi
 <li>Download &amp; run installer</li>
 </ol>
 <pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
-</code></pre>
-<ol>
-<li>Ensure uv is on PATH for this session</li>
-</ol>
-<pre><code class="language-bash">export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+# Ensure uv is on PATH for this session
+export PATH=&quot;$HOME/.local/bin:$PATH&quot;
 </code></pre>
 <h2 id="preparation-for-virtualization">Preparation for Virtualization</h2>
-<pre><code class="language-bash">sudo nala install -y qemu-kvm libvirt-daemon-system virt-manager
+<pre><code class="language-bash">sudo nala install -y qemu-system-x86 libvirt-daemon-system virt-manager
 sudo usermod -aG libvirt,kvm $USER
-# sudo nala install -y gnome-boxes
-# sudo nala install -y virtualbox
 </code></pre>
 <blockquote>
 <p>Now log out and back in to set virtualization group membership</p>
@@ -2857,8 +2880,7 @@ sudo usermod -aG libvirt,kvm $USER
 <ul>
 <li>Install MS fonts, many applications and previous documents may rely on these.</li>
 </ul>
-<pre><code class="language-bash"># sudo nala install -y ttf-mscorefonts-installer
-echo &quot;ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true&quot; | sudo debconf-set-selections
+<pre><code class="language-bash">echo &quot;ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true&quot; | sudo debconf-set-selections
 sudo DEBIAN_FRONTEND=noninteractive nala install -y ttf-mscorefonts-installer
 sudo fc-cache -f -v
 </code></pre>
@@ -2892,19 +2914,21 @@ sudo ufw default allow outgoing
 </code></pre>
 <ul>
 <li>(Optional) Allow SMB file sharing - <strong>LOCAL NETWORK ONLY</strong><blockquote>
-<p>⚠️ Adjust <code>192.160.0.0/24</code> to match your actual subnet if different (check with <code>ip addr</code> or <code>ifconfig</code>)</p>
+<p>Automatically detects your local subnet from the routing table</p>
 </blockquote>
 </li>
 </ul>
-<pre><code class="language-bash"># IMPORTANT: Adjust subnet to match your network!
-sudo ufw allow from 192.160.0.0/24 to any port 445 proto tcp
-sudo ufw allow from 192.160.0.0/24 to any port 139 proto tcp
-sudo ufw allow from 192.160.0.0/24 to any port 137,138 proto udp
+<pre><code class="language-bash">SUBNET=$(ip route | awk '/proto kernel/ &amp;&amp; !/docker|br-/ {print $1; exit}')
+echo &quot;Detected subnet: $SUBNET&quot;
+sudo ufw allow from &quot;$SUBNET&quot; to any port 445 proto tcp
+sudo ufw allow from &quot;$SUBNET&quot; to any port 139 proto tcp
+sudo ufw allow from &quot;$SUBNET&quot; to any port 137,138 proto udp
 </code></pre>
 <ul>
 <li>(Optional) Allow CUPS printer sharing - <strong>LOCAL NETWORK ONLY</strong></li>
 </ul>
-<pre><code class="language-bash">sudo ufw allow from 192.160.0.0/24 to any port 631
+<pre><code class="language-bash">SUBNET=$(ip route | awk '/proto kernel/ &amp;&amp; !/docker|br-/ {print $1; exit}')
+sudo ufw allow from &quot;$SUBNET&quot; to any port 631
 </code></pre>
 <ul>
 <li>Enable the firewall</li>
@@ -2953,11 +2977,8 @@ fi
 </ul>
 <pre><code class="language-bash">curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 source &quot;$HOME/.cargo/env&quot;
-</code></pre>
-<ul>
-<li>Install some handy Rust components</li>
-</ul>
-<pre><code class="language-bash">rustup component add rustfmt clippy
+# Install some handy Rust components
+rustup component add rustfmt clippy
 </code></pre>
 <h2 id="install-many-important-system-tools">Install Many Important System Tools</h2>
 <blockquote>
@@ -3034,7 +3055,7 @@ fi
 <blockquote>
 <p>Ensures Flatpak is installed and the Flathub repo is enabled (Mint usually has this already).</p>
 </blockquote>
-<pre><code class="language-bash">sudo nala update -y
+<pre><code class="language-bash">sudo nala update
 sudo nala install -y flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 </code></pre>
@@ -3063,8 +3084,6 @@ npm -v
 <ul>
 <li>to find files with "deploy" (any casing) in the name that ends with ".sh", use this:</li>
 </ul>
-<pre><code class="language-bash">fdfind -i &quot;deply.*\.sh$&quot; ~
-</code></pre>
 <h2 id="on-linux-mint-cinnamon-add-power-options-to-login-screen">On Linux Mint (Cinnamon) Add Power Options To Login Screen</h2>
 <blockquote>
 <p>Cinnamon-specific. Checks if you're running Cinnamon first.</p>
@@ -3080,7 +3099,6 @@ if [[ &quot;$DESKTOP&quot; == *&quot;cinnamon&quot;* ]] || pgrep -x &quot;cinnam
 else
   echo &quot;✗ Cinnamon not detected. This configuration is only for Cinnamon desktop.&quot;
   echo &quot;Skipping this section.&quot;
-  exit 0
 fi
 </code></pre>
 <ul>
@@ -3095,9 +3113,15 @@ fi
 <ul>
 <li>Ensure the following lines exist:</li>
 </ul>
-<pre><code class="language-bash">[Seat:*]
+<pre><code class="language-bash"># Only proceed if Cinnamon is running
+DESKTOP=$(echo $XDG_CURRENT_DESKTOP | tr '[:upper:]' '[:lower:]')
+if [[ &quot;$DESKTOP&quot; == *&quot;cinnamon&quot;* ]] || pgrep -x &quot;cinnamon&quot; &gt; /dev/null; then
+  cat &lt;&lt; 'EOF'
+[Seat:*]
 session-cleanup-script=/usr/bin/systemctl suspend
 greeter-show-power=true
+EOF
+fi
 </code></pre>
 <ul>
 <li>Save and reboot.</li>
@@ -3143,7 +3167,7 @@ rga -l &quot;Amnesia&quot; --glob &quot;*.docx&quot; ~/Dropbox/classes
 <ul>
 <li>Install scrcpy</li>
 </ul>
-<pre><code class="language-bash">sudo nala update -y &amp;&amp; sudo nala install -y scrcpy
+<pre><code class="language-bash">sudo nala update &amp;&amp; sudo nala install -y scrcpy
 </code></pre>
 <ul>
 <li>To Run</li>
@@ -3222,7 +3246,7 @@ fi
 </ol>
 </li>
 </ul>
-<pre><code class="language-bash">sudo nala update -y
+<pre><code class="language-bash">sudo nala update
 sudo nala install -y vlc libaacs0 libbdplus0 libbluray-bdj
 </code></pre>
 <ul>
@@ -3343,7 +3367,7 @@ mv -f keydb.cfg KEYDB.cfg 2&gt;/dev/null   # only renames if it extracted lowerc
 </code></pre>
 <h2 id="gdu-fast-go-disk-usage-analyzer">GDU (<strong>FAST</strong> Go Disk Usage Analyzer)</h2>
 <pre><code class="language-bash">sudo add-apt-repository -y ppa:daniel-milde/gdu
-sudo nala update -y
+sudo nala update
 sudo nala install -y gdu
 </code></pre>
 <h2 id="gear-lever-way-to-manage-appimage-apps">Gear Lever - Way to manage appimage apps</h2>
@@ -3605,7 +3629,7 @@ flatpak install --user -y flathub org.gimp.GIMP
 <li>Add the MakeMKV beta PPA and install</li>
 </ul>
 <pre><code class="language-bash">sudo add-apt-repository -y ppa\:heyarje/makemkv-beta
-sudo nala update -y
+sudo nala update
 sudo nala install -y makemkv-oss makemkv-bin
 </code></pre>
 <h2 id="meld-diffmerge">Meld (Diff/Merge)</h2>
@@ -3670,7 +3694,7 @@ sudo nala install -y makemkv-oss makemkv-bin
 <li>Add PPA &amp; install</li>
 </ul>
 <pre><code class="language-bash">sudo add-apt-repository -y ppa\:flexiondotorg/quickemu
-sudo nala update -y
+sudo nala update
 sudo nala install -y quickgui
 </code></pre>
 <h2 id="sublime-text-3-not-v4">Sublime Text 3 (not v4)</h2>
@@ -3736,7 +3760,7 @@ apt-mark showhold
 <li>(Optional, ⚠️ Ubuntu-based Mint Only) Use the official OBS PPA for newer versions</li>
 </ul>
 <pre><code class="language-bash">sudo add-apt-repository -y ppa:obsproject/obs-studio
-sudo nala update -y
+sudo nala update
 sudo nala install -y obs-studio
 </code></pre>
 <ul>
