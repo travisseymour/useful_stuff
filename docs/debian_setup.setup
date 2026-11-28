@@ -20,7 +20,9 @@ sudo nala update -y && sudo nala upgrade -y && sudo nala autoremove -y
 
 title: Install Multimedia Support
 bash:
-sudo nala install -y mint-meta-codecs
+if grep -qi "linuxmint" /etc/os-release 2>/dev/null; then
+  sudo nala install -y mint-meta-codecs
+fi
 sudo nala install -y libavcodec-extra vlc
 
 ---
