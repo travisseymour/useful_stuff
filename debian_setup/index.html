@@ -2777,7 +2777,9 @@
 <pre><code class="language-bash">sudo nala update -y &amp;&amp; sudo nala upgrade -y &amp;&amp; sudo nala autoremove -y
 </code></pre>
 <h2 id="install-multimedia-support">Install Multimedia Support</h2>
-<pre><code class="language-bash">sudo nala install -y mint-meta-codecs
+<pre><code class="language-bash">if grep -qi &quot;linuxmint&quot; /etc/os-release 2&gt;/dev/null; then
+  sudo nala install -y mint-meta-codecs
+fi
 sudo nala install -y libavcodec-extra vlc
 </code></pre>
 <h2 id="improve-battery-power-management-laptops-only">Improve Battery &amp; Power Management (Laptops Only)</h2>
