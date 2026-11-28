@@ -93,8 +93,8 @@ export PATH="$HOME/.local/bin:$PATH"
 ```bash
 sudo nala install -y qemu-kvm libvirt-daemon-system virt-manager
 sudo usermod -aG libvirt,kvm $USER
-sudo nala install -y gnome-boxes
-sudo nala install -y virtualbox
+# sudo nala install -y gnome-boxes
+# sudo nala install -y virtualbox
 ```
 
 > Now log out and back in to set virtualization group membership
