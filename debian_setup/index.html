@@ -1,314 +1,2767 @@
-<!DOCTYPE html>
-<html class="writer-html5" lang="en" >
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Debian Linux Setup - Stuff I Find Useful</title>
-    <link rel="stylesheet" href="../css/theme.css" />
-    <link rel="stylesheet" href="../css/theme_extra.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
     
-      <script>
-        // Current page data
-        var mkdocs_page_name = "Debian Linux Setup";
-        var mkdocs_page_input_path = "debian_setup.md";
-        var mkdocs_page_url = null;
-      </script>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../marp_stuff/">
+      
+      
+        <link rel="next" href="../vmware_stuff/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
-    <!--[if lt IE 9]>
-      <script src="../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-      <script>hljs.highlightAll();</script> 
-</head>
+    
+      
+        <title>Debian Linux Setup - Stuff I Find Useful</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
 
-<body class="wy-body-for-nav" role="document">
 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
-    <div class="wy-side-scroll">
-      <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> Stuff I Find Useful
-        </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
-  </form>
-</div>
-      </div>
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
 
-      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../marp_stuff/">Marp Stuff</a>
-                </li>
-              </ul>
-              <ul class="current">
-                <li class="toctree-l1 current"><a class="reference internal current" href="#">Debian Linux Setup</a>
-    <ul class="current">
-    <li class="toctree-l2"><a class="reference internal" href="#install-nala">Install nala</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#update-system">Update System</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-multimedia-support">Install Multimedia Support</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#improve-battery-power-management-laptops-only">Improve Battery &amp; Power Management (Laptops Only)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-uv-tool-installer-and-python-manager">Install uv tool installer and Python manager</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#preparation-for-virtualization">Preparation for Virtualization</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-microsoft-fonts">Install Microsoft fonts</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#enable-firewall">Enable Firewall</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#enable-trim-ssds-only">Enable TRIM (SSDs Only)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-rust">Install Rust</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-many-important-system-tools">Install Many Important System Tools</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-essential-development-tools">Install Essential Development Tools</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-dropbox">Install Dropbox</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-ffmpeg">Install ffmpeg</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#enable-flatpak-flathub">Enable Flatpak &amp; Flathub</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-the-npm-package">Install the NPM package</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#deno-the-modern-way-to-support-javascript">Deno - the modern way to support javascript!</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#install-better-commandline-search-fd-find">Install better commandline search (fd-find)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#on-linux-mint-cinnamon-add-power-options-to-login-screen">On Linux Mint (Cinnamon) Add Power Options To Login Screen</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#ripgrep-file-content-search">RipGrep: file content search</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#ripgrep-all-file-content-search-that-include-ms-docs-and-other-stuff">RipGrep-All: file content search that include ms docs and other stuff</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#share-your-android-screen-on-linux">share your android screen on linux</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#xscreensaver">xscreensaver</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#make-sure-rclone-is-the-latest-version">Make Sure RClone is the latest version!</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#add-active-window-highlight-to-cinnamon-desktop">Add Active Window Highlight To Cinnamon Desktop</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#mkv-tools">MKV Tools</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#mediainfo">MediaInfo</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#setup-blu-ray-disc-reading-with-vlc">Setup Blu-Ray Disc Reading with VLC</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#setup-nordvpn">Setup NordVPN</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#jan-llm-desktop-app">Jan (LLM Desktop App)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs">nvtop for monitoring nvidia graphics cards during llm jobs</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#gdu-fast-go-disk-usage-analyzer">GDU (FAST Go Disk Usage Analyzer)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#gear-lever-way-to-manage-appimage-apps">Gear Lever - Way to manage appimage apps</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#easy-effects">Easy Effects</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#xnview-mp3">XnView MP3</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#packet">Packet</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#darktable">Darktable</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#handbrake">Handbrake</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#mission-center">Mission Center</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#anki">Anki</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#shortwave-radio-client">ShortWave Radio Client</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#pdf-app-for-viewingcommentingformfillingsignatures">PDF App for Viewing/Commenting/FormFilling/Signatures</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#asunder-cd-ripper">Asunder CD Ripper</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#pdf-arranger">PDF Arranger</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#stimulator">Stimulator</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#pika-backup">Pika Backup</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#picocrypt">PicoCrypt</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#speechnote">SpeechNote</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#elisa-music-player">Elisa Music Player</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#audacity">Audacity</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#bleachbit">BleachBit</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#boxy-svg">Boxy SVG</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#brasero-disc-burner">Brasero Disc Burner</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#drawio-diagramsnet">draw.io / diagrams.net</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#easytag">EasyTAG</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#eyedropper">Eyedropper</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#filelight">Filelight</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#fluent-reader">Fluent Reader</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#flatseal">Flatseal</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#gimp">GIMP</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#gpu-screen-recorder">GPU Screen Recorder</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#gpu-viewer">GPU Viewer</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#inkscape">Inkscape</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#jasp-statistics">JASP (Statistics)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#jamovi-statistics">Jamovi (Statistics)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#k3b-disc-burner">K3b Disc Burner</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#kooha">Kooha</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#localsend">LocalSend</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#onionshare">OnionShare</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#losslesscut">LosslessCut</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#makemkv">MakeMKV</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#meld-diffmerge">Meld (Diff/Merge)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#mullvad-browser">Mullvad Browser</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#musescore">MuseScore</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#musicbrainz-picard">MusicBrainz Picard</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#onlyoffice-desktop-editors">ONLYOFFICE Desktop Editors</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#peruse">Peruse</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#transmission">Transmission</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#vlc">VLC</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#zotero">Zotero</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#quickgui">QuickGUI</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#sublime-text-3-not-v4">Sublime Text 3 (not v4)</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#zoom">Zoom</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#simplescreenrecorder">SimpleScreenRecorder</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#kdiskmark">KDiskMark</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#appimage-pool">AppImage Pool</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#obs-studio">OBS Studio</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#hydrapaper">HydraPaper</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#travis-apps">Travis Apps</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#mail-viewer">Mail Viewer</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#ente-auth">Ente Auth</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#jellyfin-media-player">Jellyfin Media Player</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#discord">Discord</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#qbittorrent">qBittorrent</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#qmidiplayer">QMidiPlayer</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#retroarch">RetroArch</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#shotcut">Shotcut</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#artcraft-launcher">ArtCraft Launcher</a>
-    </li>
-    </ul>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../vmware_stuff/">VMWare Workstation Notes</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../fedora_stuff/">Fedora Stuff</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../uninstall_snap/">Uninstall Snap</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../swap_docker_for_podman/">Swap Docker 4 Podman</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../machine_transfer/">Machine Transfer</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../setup_ssh_for_github/">Setup SSH for Github</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../clear_github_project_history/">Clear Github Project History</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../vscode_setup/">Install/Setup VSCodium for Python</a>
-                </li>
-              </ul>
-              <ul>
-                <li class="toctree-l1"><a class="reference internal" href="../install_coh_lutris/">Install COH Lutris</a>
-                </li>
-              </ul>
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#linux-setup-and-useful-apps-for-ubuntudebian-distros" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Stuff I Find Useful" class="md-header__button md-logo" aria-label="Stuff I Find Useful" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Stuff I Find Useful
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Debian Linux Setup
+            
+          </span>
+        </div>
       </div>
     </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
-      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">Stuff I Find Useful</a>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
         
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
       </nav>
-      <div class="wy-nav-content">
-        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
-  <ul class="wy-breadcrumbs">
-    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Debian Linux Setup</li>
-    <li class="wy-breadcrumbs-aside">
-    </li>
-  </ul>
-  <hr/>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-            <div class="section" itemprop="articleBody">
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
               
-                <h1 id="linux-setup-and-useful-apps-for-ubuntudebian-distros">Linux Setup and Useful Apps for Ubuntu/Debian Distros</h1>
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Stuff I Find Useful" class="md-nav__button md-logo" aria-label="Stuff I Find Useful" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Stuff I Find Useful
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../marp_stuff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marp Stuff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debian Linux Setup
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debian Linux Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-nala" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install nala
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update System
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-multimedia-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Multimedia Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#improve-battery-power-management-laptops-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improve Battery &amp; Power Management (Laptops Only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-uv-tool-installer-and-python-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install uv tool installer and Python manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparation-for-virtualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparation for Virtualization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-microsoft-fonts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Microsoft fonts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enable-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable Firewall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enable-trim-ssds-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable TRIM (SSDs Only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-rust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Rust
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-many-important-system-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Many Important System Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-essential-development-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Essential Development Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-dropbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Dropbox
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-ffmpeg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install ffmpeg
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enable-flatpak-flathub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable Flatpak &amp; Flathub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-the-npm-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the NPM package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deno-the-modern-way-to-support-javascript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deno - the modern way to support javascript!
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-better-commandline-search-fd-find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install better commandline search (fd-find)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#on-linux-mint-cinnamon-add-power-options-to-login-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On Linux Mint (Cinnamon) Add Power Options To Login Screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripgrep-file-content-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RipGrep: file content search
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripgrep-all-file-content-search-that-include-ms-docs-and-other-stuff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RipGrep-All: file content search that include ms docs and other stuff
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#share-your-android-screen-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        share your android screen on linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xscreensaver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        xscreensaver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-sure-rclone-is-the-latest-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make Sure RClone is the latest version!
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-active-window-highlight-to-cinnamon-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add Active Window Highlight To Cinnamon Desktop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mkv-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MKV Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mediainfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MediaInfo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-blu-ray-disc-reading-with-vlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup Blu-Ray Disc Reading with VLC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-nordvpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup NordVPN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jan-llm-desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jan (LLM Desktop App)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nvtop for monitoring nvidia graphics cards during llm jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdu-fast-go-disk-usage-analyzer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GDU (FAST Go Disk Usage Analyzer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gear-lever-way-to-manage-appimage-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gear Lever - Way to manage appimage apps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#easy-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Easy Effects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xnview-mp3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XnView MP3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#darktable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Darktable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handbrake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handbrake
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mission-center" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission Center
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anki
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shortwave-radio-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShortWave Radio Client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pdf-app-for-viewingcommentingformfillingsignatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PDF App for Viewing/Commenting/FormFilling/Signatures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asunder-cd-ripper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asunder CD Ripper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pdf-arranger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PDF Arranger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stimulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stimulator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pika-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pika Backup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#picocrypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PicoCrypt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#speechnote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SpeechNote
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elisa-music-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elisa Music Player
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audacity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bleachbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BleachBit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boxy-svg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boxy SVG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brasero-disc-burner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brasero Disc Burner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drawio-diagramsnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        draw.io / diagrams.net
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#easytag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EasyTAG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eyedropper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eyedropper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filelight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filelight
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fluent-reader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluent Reader
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flatseal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flatseal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gimp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GIMP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu-screen-recorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU Screen Recorder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU Viewer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inkscape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inkscape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jasp-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JASP (Statistics)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jamovi-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jamovi (Statistics)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k3b-disc-burner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        K3b Disc Burner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kooha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kooha
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#localsend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LocalSend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#onionshare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OnionShare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#losslesscut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LosslessCut
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#makemkv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MakeMKV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meld-diffmerge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meld (Diff/Merge)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mullvad-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mullvad Browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#musescore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MuseScore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#musicbrainz-picard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MusicBrainz Picard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#onlyoffice-desktop-editors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ONLYOFFICE Desktop Editors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#peruse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Peruse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transmission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transmission
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zotero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zotero
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quickgui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QuickGUI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sublime-text-3-not-v4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sublime Text 3 (not v4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zoom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zoom
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simplescreenrecorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimpleScreenRecorder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kdiskmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KDiskMark
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appimage-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppImage Pool
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#obs-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OBS Studio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hydrapaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HydraPaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#travis-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Travis Apps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mail-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mail Viewer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ente-auth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ente Auth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jellyfin-media-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jellyfin Media Player
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qbittorrent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qBittorrent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qmidiplayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QMidiPlayer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retroarch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RetroArch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shotcut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shotcut
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#artcraft-launcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ArtCraft Launcher
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vmware_stuff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMWare Workstation Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fedora_stuff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fedora Stuff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uninstall_snap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uninstall Snap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../swap_docker_for_podman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swap Docker 4 Podman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../machine_transfer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Transfer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup_ssh_for_github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup SSH for Github
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clear_github_project_history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clear Github Project History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vscode_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install/Setup VSCodium for Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install_coh_lutris/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install COH Lutris
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#install-nala" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install nala
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update System
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-multimedia-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Multimedia Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#improve-battery-power-management-laptops-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improve Battery &amp; Power Management (Laptops Only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-uv-tool-installer-and-python-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install uv tool installer and Python manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparation-for-virtualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparation for Virtualization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-microsoft-fonts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Microsoft fonts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enable-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable Firewall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enable-trim-ssds-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable TRIM (SSDs Only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-rust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Rust
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-many-important-system-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Many Important System Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-essential-development-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Essential Development Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-dropbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Dropbox
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-ffmpeg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install ffmpeg
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enable-flatpak-flathub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable Flatpak &amp; Flathub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-the-npm-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the NPM package
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deno-the-modern-way-to-support-javascript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deno - the modern way to support javascript!
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-better-commandline-search-fd-find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install better commandline search (fd-find)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#on-linux-mint-cinnamon-add-power-options-to-login-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On Linux Mint (Cinnamon) Add Power Options To Login Screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripgrep-file-content-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RipGrep: file content search
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ripgrep-all-file-content-search-that-include-ms-docs-and-other-stuff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RipGrep-All: file content search that include ms docs and other stuff
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#share-your-android-screen-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        share your android screen on linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xscreensaver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        xscreensaver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#make-sure-rclone-is-the-latest-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make Sure RClone is the latest version!
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-active-window-highlight-to-cinnamon-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add Active Window Highlight To Cinnamon Desktop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mkv-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MKV Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mediainfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MediaInfo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-blu-ray-disc-reading-with-vlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup Blu-Ray Disc Reading with VLC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-nordvpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup NordVPN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jan-llm-desktop-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jan (LLM Desktop App)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nvtop-for-monitoring-nvidia-graphics-cards-during-llm-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nvtop for monitoring nvidia graphics cards during llm jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdu-fast-go-disk-usage-analyzer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GDU (FAST Go Disk Usage Analyzer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gear-lever-way-to-manage-appimage-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gear Lever - Way to manage appimage apps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#easy-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Easy Effects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#xnview-mp3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XnView MP3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#darktable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Darktable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handbrake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handbrake
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mission-center" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission Center
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anki
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shortwave-radio-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShortWave Radio Client
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pdf-app-for-viewingcommentingformfillingsignatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PDF App for Viewing/Commenting/FormFilling/Signatures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asunder-cd-ripper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asunder CD Ripper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pdf-arranger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PDF Arranger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stimulator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stimulator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pika-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pika Backup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#picocrypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PicoCrypt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#speechnote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SpeechNote
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elisa-music-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elisa Music Player
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audacity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bleachbit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BleachBit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boxy-svg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boxy SVG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brasero-disc-burner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brasero Disc Burner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drawio-diagramsnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        draw.io / diagrams.net
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#easytag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EasyTAG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eyedropper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eyedropper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filelight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filelight
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fluent-reader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluent Reader
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flatseal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flatseal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gimp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GIMP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu-screen-recorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU Screen Recorder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU Viewer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inkscape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inkscape
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jasp-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JASP (Statistics)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jamovi-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jamovi (Statistics)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k3b-disc-burner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        K3b Disc Burner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kooha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kooha
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#localsend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LocalSend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#onionshare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OnionShare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#losslesscut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LosslessCut
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#makemkv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MakeMKV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meld-diffmerge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meld (Diff/Merge)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mullvad-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mullvad Browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#musescore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MuseScore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#musicbrainz-picard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MusicBrainz Picard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#onlyoffice-desktop-editors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ONLYOFFICE Desktop Editors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#peruse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Peruse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transmission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transmission
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zotero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zotero
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quickgui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QuickGUI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sublime-text-3-not-v4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sublime Text 3 (not v4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zoom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zoom
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simplescreenrecorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimpleScreenRecorder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kdiskmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KDiskMark
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appimage-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppImage Pool
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#obs-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OBS Studio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hydrapaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HydraPaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#travis-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Travis Apps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mail-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mail Viewer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ente-auth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ente Auth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jellyfin-media-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jellyfin Media Player
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discord
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qbittorrent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qBittorrent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qmidiplayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QMidiPlayer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retroarch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RetroArch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shotcut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shotcut
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#artcraft-launcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ArtCraft Launcher
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="linux-setup-and-useful-apps-for-ubuntudebian-distros">Linux Setup and Useful Apps for Ubuntu/Debian Distros</h1>
 <hr />
 <h2 id="install-nala">Install nala</h2>
 <blockquote>
@@ -1365,51 +3818,66 @@ uv tool install git+https:www.github.com/travisseymour/theone.git
 </blockquote>
 <pre><code class="language-bash">flatpak install --user -y flathub ai.storyteller.artcraft-launcher
 </code></pre>
-              
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
             </div>
-          </div><footer>
-    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../marp_stuff/" class="btn btn-neutral float-left" title="Marp Stuff"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../vmware_stuff/" class="btn btn-neutral float-right" title="VMWare Workstation Notes">Next <span class="icon icon-circle-arrow-right"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <!-- Copyright etc -->
-  </div>
-
-  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
-</footer>
           
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
-      </div>
-
-    </section>
-
-  </div>
-
-  <div class="rst-versions" role="note" aria-label="Versions">
-  <span class="rst-current-version" data-toggle="rst-current-version">
-    
-    
-      <span><a href="../marp_stuff/" style="color: #fcfcfc">&laquo; Previous</a></span>
-    
-    
-      <span><a href="../vmware_stuff/" style="color: #fcfcfc">Next &raquo;</a></span>
-    
-  </span>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
 </div>
-    <script src="../js/jquery-3.6.0.min.js"></script>
-    <script>var base_url = "..";</script>
-    <script src="../js/theme_extra.js"></script>
-    <script src="../js/theme.js"></script>
-      <script src="../search/main.js"></script>
-    <script>
-        jQuery(function () {
-            SphinxRtdTheme.Navigation.enable(true);
-        });
-    </script>
-
-</body>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.instant", "navigation.top", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
 </html>
