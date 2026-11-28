@@ -11,7 +11,7 @@ Build Markdown setup guides from simple, human-readable config files.
 
 This Typer CLI reads one or more config files composed of sections separated by
 lines containing only `---`. Each section may contain any of the following keys
-(at column 0): `maintitle:`, `title:`, `step:`, `bash:`, `note:`, `item:`.
+(at column 0): `maintitle:`, `title:`, `step:`, `bash:`, `note:`, `item:`, `disabled:`.
 
 Output: For each input file, a `.md` file is generated that:
   • Emits `maintitle` as the H1 (`#`) once at the top (if present).
@@ -22,6 +22,7 @@ Output: For each input file, a `.md` file is generated that:
   • Renders `note` as a blockquote (`> ...`).
   • Renders `item` as a bullet (`- ...`).
   • Strips <mark>…</mark> tags from the maintitle and section titles only.
+  • Skips sections that contain a `disabled:` key (useful for work-in-progress sections).
 
 File naming:
   • By default, outputs next to the input: `<input-stem>.md`.
@@ -49,6 +50,13 @@ Input config:
     bash:
     sudo apt update -y && sudo apt upgrade -y && sudo apt autoremove
 
+    ---
+    disabled:
+    title: Work In Progress Feature
+    note: This section will be skipped during compilation
+    bash:
+    echo "This won't appear in output"
+
 Command:
 
     uv run build_guides.py debian.txt -o out --name-from-title
@@ -64,6 +72,8 @@ Emitted Markdown (out/linux-debian-setup.md):
     ```bash
     sudo apt update -y && sudo apt upgrade -y && sudo apt autoremove
     ```
+
+    (Note: The "Work In Progress Feature" section is not included)
 
 CLI
 ---
@@ -88,7 +98,7 @@ import typer
 app = typer.Typer(help="Build Markdown setup guides from simple config files.")
 
 SECTION_SPLIT_RE = re.compile(r"^\s*---\s*$", re.MULTILINE)
-KEY_RE = re.compile(r"^(maintitle|title|step|bash|note|item|download):\s*(.*)$", re.IGNORECASE)
+KEY_RE = re.compile(r"^(maintitle|title|step|bash|note|item|download|disabled):\s*(.*)$", re.IGNORECASE)
 MARK_TAG_RE = re.compile(r"</?mark>", re.IGNORECASE)
 
 
@@ -106,15 +116,17 @@ def slugify(text: str) -> str:
     return text or "output"
 
 
-def _parse_block(block: str) -> Tuple[Optional[str], List[Tuple[str, str]]]:
+def _parse_block(block: str) -> Tuple[Optional[str], List[Tuple[str, str]], bool]:
     """
-    Returns (title, events) where events is an ordered list of (key, value).
+    Returns (title, events, is_disabled) where events is an ordered list of (key, value).
     Keys are one of: step, bash, note, item. Title may be None.
+    is_disabled is True if the section contains a 'disabled' key.
     """
     lines = [ln.rstrip() for ln in block.splitlines() if ln.strip() != ""]
     idx = 0
     title: Optional[str] = None
     events: List[Tuple[str, str]] = []
+    is_disabled: bool = False
 
     def is_key(line: str) -> Optional[Tuple[str, str]]:
         m = KEY_RE.match(line)
@@ -132,6 +144,11 @@ def _parse_block(block: str) -> Tuple[Optional[str], List[Tuple[str, str]]]:
         key, rest = probe
         if key == "title":
             title = rest.strip()
+            idx += 1
+            continue
+
+        if key == "disabled":
+            is_disabled = True
             idx += 1
             continue
 
@@ -160,12 +177,13 @@ def _parse_block(block: str) -> Tuple[Optional[str], List[Tuple[str, str]]]:
         # maintitle in a section is ignored
         idx += 1
 
-    return title, events
+    return title, events, is_disabled
 
 
 def parse_config(text: str) -> Tuple[Optional[str], List[Tuple[str, List[Tuple[str, str]]]]]:
     """
     Returns (maintitle, sections) where sections is a list of (title, events).
+    Sections marked with 'disabled:' are skipped.
     """
     parts = [p.strip() for p in SECTION_SPLIT_RE.split(text) if p.strip()]
     maintitle: Optional[str] = None
@@ -173,7 +191,7 @@ def parse_config(text: str) -> Tuple[Optional[str], List[Tuple[str, List[Tuple[s
 
     if parts:
         # If the very first part is only a maintitle, peel it off.
-        first_title, first_events = _parse_block(parts[0])
+        first_title, first_events, first_disabled = _parse_block(parts[0])
         # Look for explicit maintitle in the first block
         mt = None
         for ln in parts[0].splitlines():
@@ -186,13 +204,14 @@ def parse_config(text: str) -> Tuple[Optional[str], List[Tuple[str, List[Tuple[s
             parts = parts[1:]
         else:
             # If no explicit maintitle, the first block is just a section
-            if first_title or first_events:
+            if (first_title or first_events) and not first_disabled:
                 sections.append((first_title or "Section", first_events))
             parts = parts[1:]
 
     for part in parts:
-        title, events = _parse_block(part)
-        sections.append((title or "Section", events))
+        title, events, is_disabled = _parse_block(part)
+        if not is_disabled:
+            sections.append((title or "Section", events))
 
     return maintitle, sections
 

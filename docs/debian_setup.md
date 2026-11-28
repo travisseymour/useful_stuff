@@ -26,44 +26,49 @@ sudo nala install -y mint-meta-codecs
 sudo nala install -y libavcodec-extra vlc
 ```
 
-## Improve Battery & Power Management (Approach 1)
+## Improve Battery & Power Management (Laptops Only)
 
-> ⚠️ Only do this if you're setting up a laptop
+> Battery management tools are only useful on laptops. This checks for battery presence first.
 
+- Check if system has a battery (indicates laptop)
 ```bash
-sudo nala install -y tlp tlp-rdw
-sudo systemctl enable --now tlp
+if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+  echo "✓ Battery detected - this is a laptop."
+  echo "You can proceed with one of the approaches below."
+else
+  echo "✗ No battery detected - this is a desktop."
+  echo "Battery management tools are not needed. Skip this section."
+fi
 ```
 
-## Improve Battery & Power Management (Approach 2 - <span style="color:orange;">May manage both battery life and cpu power monitoring, unlike tlp, which foces on battery</span>)
-
-> ⚠️ Only do this if you're setting up a laptop
-
-- Uninstall tlp, if it's installed
-```bash
-sudo nala autoremove -y tlp
-```
-
-- Install auto-cpufreq
-```bash
-git clone https://github.com/AdnanHodzic/auto-cpufreq.git
-cd auto-cpufreq && sudo ./auto-cpufreq-installer
-```
-
-## Install GNOME Customizations
-
-> ⚠️ Only if you are using **GNOME** and your distro is missing this stuff.
-
-1. Install `gnome-tweaks` and `gnome-shell-extension-manager`
+- Approach 1 - Install TLP (simpler, focuses on battery life)
+> Only run this if battery was detected above
 
 ```bash
-sudo nala install -y gnome-tweaks gnome-shell-extension-manager
+if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+  sudo nala install -y tlp tlp-rdw
+  sudo systemctl enable --now tlp
+  echo "TLP installed and enabled."
+else
+  echo "Skipping - no battery detected."
+fi
 ```
 
-2. Restore Dock Features (only required on some distros)
+- Approach 2 - Install auto-cpufreq (manages both battery and CPU power)
+> Only run this if battery was detected AND you want auto-cpufreq instead of TLP
 
-- [Dash To Dock](https://extensions.gnome.org/)
-- [Tray Icons](https://extensions.gnome.org/extension/615/appindicator-support)
+```bash
+if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+  # Uninstall tlp if present
+  sudo nala autoremove -y tlp 2>/dev/null || true
+  # Install auto-cpufreq
+  git clone https://github.com/AdnanHodzic/auto-cpufreq.git
+  cd auto-cpufreq && sudo ./auto-cpufreq-installer
+  echo "auto-cpufreq installed."
+else
+  echo "Skipping - no battery detected."
+fi
+```
 
 ## Install uv tool installer and Python manager
 
@@ -92,27 +97,6 @@ sudo nala install -y virtualbox
 
 > Now log out and back in to set virtualization group membership
 
-## Post Virtual Machine Install (GNOME-Boxes)
-
-> Linux VMs
-
-- After you install a linux distro as a guest VM, you may need to install the spice system to get proper integration and desktop resizing:
-```bash
-# Inside the Linux VM
-sudo nala update -y
-sudo nala install -y spice-vdagent qemu-guest-agent
-reboot
-```
-
-- With Boxes, Cinnamon (e.g., Linux Mint) doesn't work properly with spice. So <span style="color:orange;">**BEFORE** running the above command</span>, switch to the _XFCE_ destkop.
-```bash
-sudo nala install -y mint-meta-xfce
-```
-
-> After running the above command: 1) Log out of Cinnamon, 2) Choose the Xfce desktop, 3) Log back in, 4) Run the above commands.
-
-> Windows VMs...tba
-
 ## Install Microsoft fonts
 
 - Install MS fonts, many applications and previous documents may rely on these.
@@ -127,71 +111,85 @@ sudo fc-cache -f -v
 
 ## Enable Firewall
 
-> Already installed on Linux Mint
+> Already installed on Linux Mint. UFW (Uncomplicated Firewall) provides simple, effective protection.
 
-- Turn it ON (Home profile is fine)
+- Install GUFW (graphical frontend) if desired
 ```bash
 sudo nala install -y gufw
+```
+
+- Set secure default policies (deny incoming, allow outgoing)
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+```
+
+- (Optional) Enable logging for troubleshooting
+```bash
+sudo ufw logging on
+```
+
+- (Optional) Allow SSH with rate limiting to prevent brute force attacks
+> Only enable this if you need SSH access to this machine
+
+```bash
+sudo ufw limit 22/tcp
+```
+
+- (Optional) Allow SMB file sharing - **LOCAL NETWORK ONLY**
+> ⚠️ Adjust `192.160.0.0/24` to match your actual subnet if different (check with `ip addr` or `ifconfig`)
+
+```bash
+# IMPORTANT: Adjust subnet to match your network!
+sudo ufw allow from 192.160.0.0/24 to any port 445 proto tcp
+sudo ufw allow from 192.160.0.0/24 to any port 139 proto tcp
+sudo ufw allow from 192.160.0.0/24 to any port 137,138 proto udp
+```
+
+- (Optional) Allow CUPS printer sharing - **LOCAL NETWORK ONLY**
+```bash
+sudo ufw allow from 192.160.0.0/24 to any port 631
+```
+
+- Enable the firewall
+```bash
+sudo ufw enable
+```
+
+- Verify firewall status and rules
+```bash
+sudo ufw status verbose
+```
+
+- (Optional) Launch GUFW to manage firewall graphically
+```bash
 gufw
 ```
 
-- Allow SMB file sharing (adjust to your LAN as needed)
+## Enable TRIM (SSDs Only)
+
+> TRIM only applies to SSDs. This section checks if you have SSDs before enabling.
+
+- Check if you have any SSDs (rota=0 means SSD, rota=1 means HDD)
 ```bash
-sudo ufw allow 445/tcp
+lsblk -d -o name,rota
 ```
 
-## Enable TRIM
-
-- First check if it is already running
+- Enable TRIM automatically (only if SSDs are detected)
 ```bash
-systemctl status fstrim.timer
-```
-
-- If, the above step suggests TRIM is not enabled, do this:
-```bash
-sudo systemctl enable --now fstrim.timer
-```
-
-## Install GStreamer
-
-- Core
-```bash
-sudo nala update -y && sudo nala install -y gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
-```
-
-- Nice to Haves
-```bash
-sudo nala install -y gstreamer1.0-plugins-good gstreamer1.0-tools gstreamer1.0-gl
-```
-
-- Optional GPU Acceleration for <span style="color:orange;">AMD GPU</span>
-```bash
-sudo nala install -y mesa-va-drivers gstreamer1.0-vaapi vainfo
-```
-
-- Optional GPU Acceleration for <span style="color:orange;">INTEL/NVIDIA GPU</span>
-> On Linux Mint -- You already have what you need! Otherwise:
-
-```bash
-sudo nala update -y
-# Install/refresh the proprietary driver automatically
-sudo ubuntu-drivers autoinstall
-sudo reboot
-```
-
-## Install Text-To-Speech Voices
-
-- eSpeak NG via Speech Dispatcher (classic & tiny but works everywhere)
-```bash
-sudo nala update -y
-sudo nala install -y espeak-ng speech-dispatcher-espeak-ng
-spd-say "Hello from e-Speak N.G. via Speech Dispatcher"
-```
-
-- RHVoice (higher-quality, lightweight voices)
-```bash
-sudo nala install -y rhvoice rhvoice-english speech-dispatcher-rhvoice
-spd-say -o rhvoice -l en "Hello from R.H. Voice via Speech Dispatcher"
+# Check if any SSDs exist (rota=0)
+if lsblk -d -o rota | grep -q '^0$'; then
+  echo "SSDs detected. Checking TRIM status..."
+  if systemctl is-enabled fstrim.timer >/dev/null 2>&1; then
+    echo "TRIM is already enabled."
+  else
+    echo "Enabling TRIM for SSDs..."
+    sudo systemctl enable --now fstrim.timer
+    echo "TRIM enabled successfully."
+  fi
+else
+  echo "No SSDs detected. TRIM is not needed (you have only HDDs)."
+fi
 ```
 
 ## Install Rust
@@ -209,11 +207,11 @@ rustup component add rustfmt clippy
 
 ## Install Many Important System Tools
 
-> Includes things like access to exfat and ntfs, compatability with 7zip, java sdk, linux headers, and others.
+> Includes things like access to exfat and ntfs, compatability with 7zip, java runtime, linux headers, and others.
 
 - Common Stuff
 ```bash
-sudo nala install -y htop btop clang exfatprogs libu2f-udev samba-common-bin default-jdk curl wget unrar git unzip ntfs-3g p7zip-full
+sudo nala install -y btop exfatprogs libu2f-udev samba-common-bin default-jre curl wget unrar git unzip ntfs-3g p7zip-full
 ```
 
 - Linux headers (then pick the right headers meta (Debian/LMDE vs Ubuntu/Mint))
@@ -234,37 +232,44 @@ sudo nala install -y fastfetch || sudo nala install -y neofetch
 
 ## Install Essential Development Tools
 
+> For developers. Includes C/C++ compilers, Java SDK, Python headers, and common build libraries.
+
 ```bash
-sudo nala install -y libxml2-dev libxslt1-dev build-essential python3-dev pkg-config libssl-dev
+sudo nala install -y libxml2-dev libxslt1-dev build-essential python3-dev pkg-config libssl-dev clang default-jdk
 ```
 
 ## Install Dropbox
 
-> <span style="color:orange;">⚠️ Only download the one appropriate for your desktop file manager</span>. That usually depends on which desktop type you use. Installing the correct file-manager integration will automatically pull in and install the Dropbox daemon on first run.
+> Auto-detects your desktop environment and installs the appropriate Dropbox file manager integration.
 
-- Cinnamon (Linux Mint's Deafult Desktop)
+- Auto-detect desktop and install appropriate Dropbox integration
 ```bash
-sudo nala install -y nemo-dropbox
-```
-
-- Nautilus (On GNOME Desktop)
-```bash
-sudo nala install -y nautilus-dropbox
-```
-
-- Caja (On MATE Desktop)
-```bash
-sudo nala install -y caja-dropbox
-```
-
-- Thunar (On Xfce Desktop)
-```bash
-sudo nala install -y thunar-dropbox-plugin
-```
-
-- Nemo (Mint)
-```bash
-sudo nala install -y nemo-dropbox
+# Detect desktop environment
+DESKTOP=$(echo $XDG_CURRENT_DESKTOP | tr '[:upper:]' '[:lower:]')
+if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "nemo" > /dev/null; then
+  echo "Detected Cinnamon/Nemo - installing nemo-dropbox"
+  sudo nala install -y nemo-dropbox
+elif [[ "$DESKTOP" == *"gnome"* ]] || pgrep -x "nautilus" > /dev/null; then
+  echo "Detected GNOME/Nautilus - installing nautilus-dropbox"
+  sudo nala install -y nautilus-dropbox
+elif [[ "$DESKTOP" == *"mate"* ]] || pgrep -x "caja" > /dev/null; then
+  echo "Detected MATE/Caja - installing caja-dropbox"
+  sudo nala install -y caja-dropbox
+elif [[ "$DESKTOP" == *"xfce"* ]] || pgrep -x "thunar" > /dev/null; then
+  echo "Detected Xfce/Thunar - installing thunar-dropbox-plugin"
+  sudo nala install -y thunar-dropbox-plugin
+elif [[ "$DESKTOP" == *"cosmic"* ]]; then
+  echo "Detected COSMIC Desktop - installing standalone Dropbox"
+  cd ~ && wget -O - "https://www.dropbox.com/download?plat=lnx.x86_64" | tar xzf -
+  ~/.dropbox-dist/dropboxd &
+  echo "Dropbox daemon started. It will appear in your system tray."
+else
+  echo "Could not detect desktop environment. Install manually:"
+  echo "  Cinnamon/Nemo: sudo nala install -y nemo-dropbox"
+  echo "  GNOME/Nautilus: sudo nala install -y nautilus-dropbox"
+  echo "  MATE/Caja: sudo nala install -y caja-dropbox"
+  echo "  Xfce/Thunar: sudo nala install -y thunar-dropbox-plugin"
+fi
 ```
 
 ## Install ffmpeg
@@ -272,8 +277,7 @@ sudo nala install -y nemo-dropbox
 > Command-line toolkit for converting, recording, and streaming audio/video in virtually any format.
 
 ```bash
-sudo nala install -y ffmpeg
-sudo nala install -y libavcodec-extra
+sudo nala install -y ffmpeg libavcodec-extra ffmpegthumbnailer
 ```
 
 ## Enable Flatpak & Flathub
@@ -312,11 +316,29 @@ fdfind -i "deply.*\.sh$" ~
 
 ## On Linux Mint (Cinnamon) Add Power Options To Login Screen
 
-> It is possible that the power menu is already visible in the upper-right of your login screen. If so, then you don't need to do this.
+> Cinnamon-specific. Checks if you're running Cinnamon first.
+
+- Check if running Cinnamon desktop
+```bash
+DESKTOP=$(echo $XDG_CURRENT_DESKTOP | tr '[:upper:]' '[:lower:]')
+if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
+  echo "✓ Cinnamon detected. Proceeding with power menu configuration."
+  echo "Note: Check if the power menu is already visible in the login screen."
+  echo "If it's already there, you can skip the manual configuration below."
+else
+  echo "✗ Cinnamon not detected. This configuration is only for Cinnamon desktop."
+  echo "Skipping this section."
+  exit 0
+fi
+```
 
 - Open `/etc/lightdm/lightdm.conf` (create it if missing):
 ```bash
-sudo nano /etc/lightdm/lightdm.conf
+# Only proceed if Cinnamon is running
+DESKTOP=$(echo $XDG_CURRENT_DESKTOP | tr '[:upper:]' '[:lower:]')
+if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
+  sudo nano /etc/lightdm/lightdm.conf
+fi
 ```
 
 - Ensure the following lines exist:
@@ -389,42 +411,26 @@ scrcpy
 scrcpy --record session.mp4
 ```
 
-- For wireless mode
+- For wireless mode (⚠️ Use on trusted networks only!)
 ```bash
-# Find your Android device’s IP address (go to Settings > Wi-Fi > Tap your network > IP Address).
-# Then type:
+# First, connect via USB and enable TCP/IP mode
+adb tcpip 5555
+# Find your Android device's IP address (go to Settings > Wi-Fi > Tap your network > IP Address).
+# Disconnect USB, then type:
 adb connect YOUR_PHONE_IP:5555  # Replace YOUR_PHONE_IP (e.g., 192.168.1.100:5555)
 ```
 
 - Now run `scrcpy` in the terminal
+- When done, disable wireless debugging for security
+```bash
+adb disconnect
+# Or disable USB debugging entirely on your phone
+```
 
 ## xscreensaver
 
 ```bash
 sudo nala install -y xscreensaver xscreensaver-data xscreensaver-data-extra xscreensaver-gl xscreensaver-gl-extra
-```
-
-## Vocalinux: Linux cross-app High Quality Voice To Text
-
-> not based on one app, tray tool allows adding voice input to any linux app!
-
-- Base Installation
-```bash
-curl -fsSL raw.githubusercontent.com/jatinkrmalik/vocalinux/main/install.sh -o /tmp/vl.sh && bash /tmp/vl.sh
-```
-
-- I had to do the following to make sure vocalinux was using the correct video card because the note on the gui incorrectly says it is using the gpu on my cpu.
-```bash
-mkdir -p ~/.config/environment.d
-echo "GGML_VK_VISIBLE_DEVICES=0" > ~/.config/environment.d/vocalinux-gpu.conf
-```
-
-## Linux Mint NSF support
-
-> this is surprisingly missing, only windows samba is installed by default
-
-```bash
-sudo nala update -y && sudo nala install -y nfs-common
 ```
 
 ## Make Sure RClone is the latest version!
@@ -437,13 +443,33 @@ curl https://rclone.org/install.sh | sudo bash
 
 ## Add Active Window Highlight To Cinnamon Desktop
 
-> After install, then disable and re-enable Active Window Highlight in System Settings → Extensions.
+> Cinnamon-specific. Checks if you're running Cinnamon first.
 
+- Check if running Cinnamon desktop
 ```bash
-git clone https://github.com/ClaudiuSchuster/cinnamon-active-window-highlight.git
-cd cinnamon-active-window-highlight
-./install.sh
+DESKTOP=$(echo $XDG_CURRENT_DESKTOP | tr '[:upper:]' '[:lower:]')
+if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
+  echo "✓ Cinnamon detected. Proceeding with Active Window Highlight installation."
+else
+  echo "✗ Cinnamon not detected. This extension is only for Cinnamon desktop."
+  echo "Skipping this section."
+  exit 0
+fi
 ```
+
+- Clone and install the extension (only if Cinnamon is running)
+```bash
+# Only proceed if Cinnamon is running
+DESKTOP=$(echo $XDG_CURRENT_DESKTOP | tr '[:upper:]' '[:lower:]')
+if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
+  git clone https://github.com/ClaudiuSchuster/cinnamon-active-window-highlight.git
+  cd cinnamon-active-window-highlight
+  ./install.sh
+  echo "Installation complete!"
+fi
+```
+
+> After install, then disable and re-enable Active Window Highlight in System Settings → Extensions.
 
 ## MKV Tools
 
@@ -519,23 +545,32 @@ nordvpn-gui
 nordvpn allowlist add subnet 100.64.0.0/10
 ```
 
-## Setup Jan on Mint/cinnamon
+## Jan (LLM Desktop App)
 
-- install Jan
-- Fix Desktop Runner-part 1
+> Desktop app for running local LLMs. The rendering workarounds below are only needed if you encounter graphics issues.
+
+- Install Jan
+```bash
+flatpak install -y flathub ai.jan.Jan
+```
+
+- (Optional) If Jan has rendering/graphics glitches, apply these workarounds
+> The following steps force software rendering which can fix display issues on some GPU/driver combinations
+
+- Copy the desktop file to your local applications
 ```bash
 cp ~/.local/share/flatpak/exports/share/applications/ai.jan.Jan.desktop ~/.local/share/applications/
 ```
 
-- Fix Desktop Runner-part 2
+- Edit the desktop file
 ```bash
 nano ~/.local/share/applications/ai.jan.Jan.desktop
 ```
 
-- Replace the Exec= line with this:
+- Replace the Exec= line with this workaround:
 > Exec=/usr/bin/flatpak run --env=GDK_BACKEND=x11 --env=WEBKIT_DISABLE_DMABUF_RENDERER=1 --env=WEBKIT_DISABLE_COMPOSITING_MODE=1 --env=GSK_RENDERER=cairo ai.jan.Jan
 
-- Finish up
+- Update the desktop database
 ```bash
 update-desktop-database ~/.local/share/applications/
 ```
@@ -552,12 +587,6 @@ sudo nala install -y nvtop
 sudo add-apt-repository -y ppa:daniel-milde/gdu
 sudo nala update -y
 sudo nala install -y gdu
-```
-
-## nala - faster and more efficient alternative to apt
-
-```bash
-sudo apt install nala -y
 ```
 
 ## Gear Lever - Way to manage appimage apps
@@ -634,12 +663,6 @@ flatpak install flathub de.haeckerfelix.Shortwave
 
 > If none of the FOSS apps are good enough, consider <b>PDF Studio</b>
 
-- ~~Install Okular PDF Reader~~
-```bash
-# Note: This installs needs to install a huge number of libraries and other files. Use PDFStudioViewer instead.
-# sudo apt install okular -y
-```
-
 - Install PDF Viewer (Free)
 ```bash
 mkdir -p ~/tmp_installs
@@ -647,15 +670,13 @@ cd ~/tmp_installs
 wget https://download.qoppa.com/pdfstudioviewer/PDFStudioViewer_linux64.sh
 chmod +x PDFStudioViewer_linux64.sh
 ./PDFStudioViewer_linux64.sh
-```
-
-- Install PDF Studio (**PAID**)
-```bash
-mkdir -p ~/tmp_installs
-cd ~/tmp_installs
-wget https://download.qoppa.com/pdfstudio/PDFStudio_linux64.sh
-chmod +x PDFStudioViewer_linux64.sh
-./PDFStudioViewer_linux64.sh
+# item: Install PDF Studio (**PAID**)
+# bash:
+# mkdir -p ~/tmp_installs
+# cd ~/tmp_installs
+# wget https://download.qoppa.com/pdfstudio/PDFStudio_linux64.sh
+# chmod +x PDFStudioViewer_linux64.sh
+# ./PDFStudioViewer_linux64.sh
 ```
 
 ## Asunder CD Ripper
@@ -699,24 +720,6 @@ flatpak install -y flathub org.gnome.World.PikaBackup
 flatpak install -y flathub io.github.picocrypt.Picocrypt
 ```
 
-## Private Internet Access (PIA) VPN Client
-
-```bash
-wget https://installers.privateinternetaccess.com/download/pia-linux-3.6.2-08398.run
-chmod +x pia-linux-3.6.2-08398.run
-./pia-linux-3.6.2-08398.run
-```
-
-## Mulvad VPN Client
-
-- Download the Mullvad signing key
-```bash
-sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https://repository.mullvad.net/deb/mullvad-keyring.asc
-echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable stable main" | sudo tee /etc/apt/sources.list.d/mullvad.list
-sudo nala update -y
-sudo nala install -y mullvad-vpn
-```
-
 ## SpeechNote
 
 > A lightweight note-taking app with built-in speech recognition (voice-to-text) **and** (text-to-speech).
@@ -739,14 +742,6 @@ sudo nala install -y elisa
 
 ```bash
 sudo nala install -y audacity
-```
-
-## Bitwarden
-
-> Open-source password manager with end-to-end encryption. ⚠️ You don't really need this desktop app if you mostly use Bitwarden in your browser.
-
-```bash
-flatpak install -y flathub com.bitwarden.desktop
 ```
 
 ## BleachBit
@@ -826,7 +821,8 @@ flatpak install -y flathub com.github.tchx84.Flatseal
 > Powerful raster graphics editor for photo retouching and image creation.
 
 ```bash
-sudo nala install -y gimp
+# sudo nala install -y gimp
+flatpak install flathub org.gimp.GIMP
 ```
 
 ## GPU Screen Recorder
@@ -938,20 +934,8 @@ sudo nala install -y meld
 
 > Privacy-focused web browser with anti-tracking and fingerprinting defenses. It may not run unless there is an active VPN!
 
-- Download the Mullvad signing key
 ```bash
-sudo curl -fsSLo /usr/share/keyrings/mullvad-keyring.asc https://repository.mullvad.net/deb/mullvad-keyring.asc
-```
-
-- Add the Mullvad repository server to apt
-```bash
-echo "deb [signed-by=/usr/share/keyrings/mullvad-keyring.asc arch=$( dpkg --print-architecture )] https://repository.mullvad.net/deb/stable stable main" | sudo tee /etc/apt/sources.list.d/mullvad.list
-```
-
-- Install the package
-```bash
-sudo nala update -y
-sudo nala install -y mullvad-browser
+flatpak install -y flathub net.mullvad.MullvadBrowser
 ```
 
 ## MuseScore
@@ -1002,37 +986,6 @@ sudo nala install -y transmission-gtk
 sudo nala install -y vlc
 ```
 
-## PyCharm Professional
-
-> ⚠️ Install: TBA
-
-> Scale The Interface: Finding and editing `idea.properties`:
-
-- Linux Mint:
-```bash
-/.config/JetBrains/<pycharm-version>/idea.properties
-```
-
-- Windows:
-```bash
-%USERPROFILE%\.PyCharm<version>\config\idea.properties
-```
-
-- MacOS:
-```bash
-~/Library/Preferences/PyCharm<version>/idea.properties
-```
-
-> Scale The Interface: Edit content:
-
-- Make changes
-```bash
-# Custom UI scaling factor
-ide.ui.scale=1.5
-```
-
-- Save and Restart PyCharm to see changes
-
 ## Zotero
 
 > Reference manager for collecting, organizing, citing, and sharing research.
@@ -1082,58 +1035,6 @@ sudo apt-mark hold sublime-text
 apt-mark showhold
 ```
 
-## Pulsar text editor
-
-> Install Editor
-
-```bash
-# You have to go to the website and make sure you are linking to the latest version.
-# https://pulsar-edit.dev/download/
-sudo nala install -y https://github.com/pulsar-edit/pulsar/releases/download/v1.129.0/Linux.pulsar_1.129.0_amd64.deb
-```
-
-> Manually setup useful plugins by going to Settings->Install and installing:
-
-- language-epic (singular)
-- Sublime-Style-Column-Selection (uses Shift-LeftMouse for column select)
-- markdown-preview
-- markdown-pdf
-> **OR** Setup useful plugins via commandline:
-
-```bash
-pulsar --package install language-epic
-pulsar --package install Sublime-Style-Column-Selection
-pulsar --package install markdown-preview
-pulsar --package install markdown-pdf
-pulsar --package install termination
-pulsar --package install git-plus
-```
-
-> Setup Default Font
-
-- Press Ctrl/Shift/P, choose "Application: Open Your Stylesheet"
-- Enter this code and save (takes place immediately)
-```bash
-// Editor text font size
-atom-text-editor {
-  font-size: 19px;          // <- change this value as needed
-  line-height: 1.6;
-  font-family: "Fira Code", monospace;
-}
-// Project tree sidebar (Tree View)
-.tree-view {
-  font-size: 19px;
-  font-family: "Fira Code", monospace;
-  line-height: 1.5;
-}
-// Markdown Preview pane (doesn't seek to have any effect)
-.markdown-preview {
-  font-size: 19px;
-  line-height: 1.6;
-  padding: 1em;
-}
-```
-
 ## Zoom
 
 > Video conferencing client with screen sharing and breakout rooms.
@@ -1148,14 +1049,6 @@ flatpak install -y flathub us.zoom.Zoom
 
 ```bash
 sudo nala install -y simplescreenrecorder
-```
-
-## GPT4All
-
-> Desktop app for running and managing local LLMs on your machine.
-
-```bash
-flatpak install -y flathub io.gpt4all.gpt4all
 ```
 
 ## KDiskMark
@@ -1210,13 +1103,83 @@ uv tool install git+https:www.github.com/travisseymour/epicpy.git
 uv tool install git+https:www.github.com/travisseymour/pixelbox.git
 uv tool install git+https:www.github.com/travisseymour/gemsedit.git
 uv tool install git+https:www.github.com/travisseymour/gemsrun.git
-uv tool install git+https:www.github.com/travisseymour/flatsearch.git
+uv tool install git+https:www.github.com/travisseymour/flattool.git
 uv tool install git+https:www.github.com/travisseymour/travsearch.git
 uv tool install git+https:www.github.com/travisseymour/calc.git
 uv tool install git+https:www.github.com/travisseymour/autoscore.git
 uv tool install git+https:www.github.com/travisseymour/md2pdf.git
+uv tool install git+https:www.github.com/travisseymour/pptxtool.git
+uv tool install git+https:www.github.com/travisseymour/theone.git
 ```
 
 ## Mail Viewer
 
 > Reads mail files without trying to be an email client!
+
+```bash
+flatpak install flathub io.github.alescdb.mailviewer
+```
+
+## Ente Auth
+
+> End-to-end encrypted two-factor authentication app with cloud backup.
+
+```bash
+flatpak install -y flathub io.ente.auth
+```
+
+## Jellyfin Media Player
+
+> Desktop client for Jellyfin media server with native playback and remote control.
+
+```bash
+flatpak install -y flathub com.github.iwalton3.jellyfin-media-player
+```
+
+## Discord
+
+> Voice, video, and text chat platform for communities and gaming.
+
+```bash
+flatpak install -y flathub com.discordapp.Discord
+```
+
+## qBittorrent
+
+> Lightweight, feature-rich BitTorrent client with built-in search and RSS support.
+
+```bash
+flatpak install -y flathub org.qbittorrent.qBittorrent
+```
+
+## QMidiPlayer
+
+> MIDI file player and visualizer with SoundFont support.
+
+```bash
+flatpak install -y flathub io.github.waddlesplash.QMidiPlayer
+```
+
+## RetroArch
+
+> All-in-one emulation frontend supporting dozens of game systems and advanced features.
+
+```bash
+flatpak install -y flathub org.libretro.RetroArch
+```
+
+## Shotcut
+
+> Free, cross-platform video editor with professional features and wide format support.
+
+```bash
+flatpak install -y flathub org.shotcut.Shotcut
+```
+
+## ArtCraft Launcher
+
+> Launcher for Craft creative applications. Installs and manages the Craft suite of apps.
+
+```bash
+flatpak install -y flathub ai.storyteller.artcraft-launcher
+```
