@@ -3,6 +3,11 @@ theme:
   name: material
   features:
     - content.code.copy
+    - navigation.instant
+    - navigation.top
+    - search.suggest
+    - search.highlight
+
 
 nav:
   - Home: index.md

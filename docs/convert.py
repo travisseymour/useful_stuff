@@ -11,7 +11,7 @@ Build Markdown setup guides from simple, human-readable config files.
 
 This Typer CLI reads one or more config files composed of sections separated by
 lines containing only `---`. Each section may contain any of the following keys
-(at column 0): `maintitle:`, `title:`, `step:`, `bash:`, `note:`, `item:`, `disabled:`.
+(at column 0): `maintitle:`, `title:`, `step:`, `bash:`, `note:`, `item:`, `disabled:`, `interactive:`.
 
 Output: For each input file, a `.md` file is generated that:
   • Emits `maintitle` as the H1 (`#`) once at the top (if present).
@@ -98,7 +98,7 @@ import typer
 app = typer.Typer(help="Build Markdown setup guides from simple config files.")
 
 SECTION_SPLIT_RE = re.compile(r"^\s*---\s*$", re.MULTILINE)
-KEY_RE = re.compile(r"^(maintitle|title|step|bash|note|item|download|disabled):\s*(.*)$", re.IGNORECASE)
+KEY_RE = re.compile(r"^(maintitle|title|step|bash|note|item|download|disabled|interactive):\s*(.*)$", re.IGNORECASE)
 MARK_TAG_RE = re.compile(r"</?mark>", re.IGNORECASE)
 
 
@@ -149,6 +149,11 @@ def _parse_block(block: str) -> Tuple[Optional[str], List[Tuple[str, str]], bool
 
         if key == "disabled":
             is_disabled = True
+            idx += 1
+            continue
+
+        if key == "interactive":
+            # Recognized but ignored - section still renders normally
             idx += 1
             continue
 

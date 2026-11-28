@@ -1,6 +1,19 @@
 # Linux Setup and Useful Apps for Ubuntu/Debian Distros
 ---
 
+## Enable Host-Client Interopt When Running In VM
+
+```bash
+case "$(systemd-detect-virt --vm)" in
+  kvm|qemu)
+    sudo apt install nala -y
+    sudo nala update
+    sudo nala install -y spice-vdagent qemu-guest-agent spice-webdavd
+    sudo systemctl start qemu-guest-agent || true
+    ;;
+esac
+```
+
 ## Install nala
 
 > this is a frontend for apt.
@@ -41,19 +54,16 @@ else
   echo "✗ No battery detected - this is a desktop."
   echo "Battery management tools are not needed. Skip this section."
 fi
-```
-
-- Approach 1 - Install TLP (simpler, focuses on battery life)
-> Only run this if battery was detected above
-
-```bash
-if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
-  sudo nala install -y tlp tlp-rdw
-  sudo systemctl enable --now tlp
-  echo "TLP installed and enabled."
-else
-  echo "Skipping - no battery detected."
-fi
+# item: Approach 1 - Install TLP (simpler, focuses on battery life)
+# note: Only run this if battery was detected above
+# bash:
+# if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+#   sudo nala install -y tlp tlp-rdw
+#   sudo systemctl enable --now tlp
+#   echo "TLP installed and enabled."
+# else
+#   echo "Skipping - no battery detected."
+# fi
 ```
 
 - Approach 2 - Install auto-cpufreq (manages both battery and CPU power)
@@ -80,21 +90,15 @@ fi
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-2. Ensure uv is on PATH for this session
-
-```bash
+# Ensure uv is on PATH for this session
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
 ## Preparation for Virtualization
 
 ```bash
-sudo nala install -y qemu-kvm libvirt-daemon-system virt-manager
+sudo nala install -y qemu-system-x86 libvirt-daemon-system virt-manager
 sudo usermod -aG libvirt,kvm $USER
-# sudo nala install -y gnome-boxes
-# sudo nala install -y virtualbox
 ```
 
 > Now log out and back in to set virtualization group membership
@@ -103,7 +107,6 @@ sudo usermod -aG libvirt,kvm $USER
 
 - Install MS fonts, many applications and previous documents may rely on these.
 ```bash
-# sudo nala install -y ttf-mscorefonts-installer
 echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
 sudo DEBIAN_FRONTEND=noninteractive nala install -y ttf-mscorefonts-installer
 sudo fc-cache -f -v
@@ -137,18 +140,20 @@ sudo ufw limit 22/tcp
 ```
 
 - (Optional) Allow SMB file sharing - **LOCAL NETWORK ONLY**
-> ⚠️ Adjust `192.160.0.0/24` to match your actual subnet if different (check with `ip addr` or `ifconfig`)
+> Automatically detects your local subnet from the routing table
 
 ```bash
-# IMPORTANT: Adjust subnet to match your network!
-sudo ufw allow from 192.160.0.0/24 to any port 445 proto tcp
-sudo ufw allow from 192.160.0.0/24 to any port 139 proto tcp
-sudo ufw allow from 192.160.0.0/24 to any port 137,138 proto udp
+SUBNET=$(ip route | awk '/proto kernel/ && !/docker|br-/ {print $1; exit}')
+echo "Detected subnet: $SUBNET"
+sudo ufw allow from "$SUBNET" to any port 445 proto tcp
+sudo ufw allow from "$SUBNET" to any port 139 proto tcp
+sudo ufw allow from "$SUBNET" to any port 137,138 proto udp
 ```
 
 - (Optional) Allow CUPS printer sharing - **LOCAL NETWORK ONLY**
 ```bash
-sudo ufw allow from 192.160.0.0/24 to any port 631
+SUBNET=$(ip route | awk '/proto kernel/ && !/docker|br-/ {print $1; exit}')
+sudo ufw allow from "$SUBNET" to any port 631
 ```
 
 - Enable the firewall
@@ -198,10 +203,7 @@ fi
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 source "$HOME/.cargo/env"
-```
-
-- Install some handy Rust components
-```bash
+# Install some handy Rust components
 rustup component add rustfmt clippy
 ```
 
@@ -285,7 +287,7 @@ sudo nala install -y ffmpeg libavcodec-extra ffmpegthumbnailer
 > Ensures Flatpak is installed and the Flathub repo is enabled (Mint usually has this already).
 
 ```bash
-sudo nala update -y
+sudo nala update
 sudo nala install -y flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
@@ -317,9 +319,6 @@ sudo nala install -y fd-find
 ```
 
 - to find files with "deploy" (any casing) in the name that ends with ".sh", use this:
-```bash
-fdfind -i "deply.*\.sh$" ~
-```
 
 ## On Linux Mint (Cinnamon) Add Power Options To Login Screen
 
@@ -335,7 +334,6 @@ if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
 else
   echo "✗ Cinnamon not detected. This configuration is only for Cinnamon desktop."
   echo "Skipping this section."
-  exit 0
 fi
 ```
 
@@ -350,9 +348,15 @@ fi
 
 - Ensure the following lines exist:
 ```bash
+# Only proceed if Cinnamon is running
+DESKTOP=$(echo $XDG_CURRENT_DESKTOP | tr '[:upper:]' '[:lower:]')
+if [[ "$DESKTOP" == *"cinnamon"* ]] || pgrep -x "cinnamon" > /dev/null; then
+  cat << 'EOF'
 [Seat:*]
 session-cleanup-script=/usr/bin/systemctl suspend
 greeter-show-power=true
+EOF
+fi
 ```
 
 - Save and reboot.
@@ -401,7 +405,7 @@ rga -l "Amnesia" --glob "*.docx" ~/Dropbox/classes
 
 - Install scrcpy
 ```bash
-sudo nala update -y && sudo nala install -y scrcpy
+sudo nala update && sudo nala install -y scrcpy
 ```
 
 - To Run
@@ -487,7 +491,7 @@ sudo nala install -y MediaInfo
 
 - 1. Install VLC and Blu-ray decryption libraries
 ```bash
-sudo nala update -y
+sudo nala update
 sudo nala install -y vlc libaacs0 libbdplus0 libbluray-bdj
 ```
 
@@ -585,7 +589,7 @@ sudo nala install -y nvtop
 
 ```bash
 sudo add-apt-repository -y ppa:daniel-milde/gdu
-sudo nala update -y
+sudo nala update
 sudo nala install -y gdu
 ```
 
@@ -918,7 +922,7 @@ flatpak install --user -y flathub no.mifi.losslesscut
 - Add the MakeMKV beta PPA and install
 ```bash
 sudo add-apt-repository -y ppa\:heyarje/makemkv-beta
-sudo nala update -y
+sudo nala update
 sudo nala install -y makemkv-oss makemkv-bin
 ```
 
@@ -1001,7 +1005,7 @@ flatpak install --user -y flathub org.zotero.Zotero
 - Add PPA & install
 ```bash
 sudo add-apt-repository -y ppa\:flexiondotorg/quickemu
-sudo nala update -y
+sudo nala update
 sudo nala install -y quickgui
 ```
 
@@ -1078,7 +1082,7 @@ sudo nala install -y obs-studio
 - (Optional, ⚠️ Ubuntu-based Mint Only) Use the official OBS PPA for newer versions
 ```bash
 sudo add-apt-repository -y ppa:obsproject/obs-studio
-sudo nala update -y
+sudo nala update
 sudo nala install -y obs-studio
 ```
 
