@@ -1264,7 +1264,7 @@ sudo systemctl start clamav-freshclam
 
 - Install (warning: installs entire gnome de to support this!!!) (optional)
 ```bash
-sudo nala install -y nautilus
+sudo DEBIAN_FRONTEND=noninteractive nala install -y nautilus
 ```
 
 ## File Manager Dropbox integration
@@ -1326,7 +1326,7 @@ sudo nala install -y peek
 > Audio tag editor similar to Mp3tag for Windows.
 
 ```bash
-sudo nala install -y puddletag
+flatpak install --user -y flathub net.puddletag.puddletag
 ```
 
 ## Shutter
