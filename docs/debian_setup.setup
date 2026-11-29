@@ -10,7 +10,7 @@ bash:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 # Ensure uv is on PATH for this session
 export PATH="$HOME/.local/bin:$PATH"
-step: note: **IF** you want to install and run the remaining installs automatically (optional)
+step: **IF** you want to install and run the remaining installs automatically (optional)
 bash:
 uv tool install 'git+https://github.com/travisseymour/mylinux_install.git'
 
@@ -697,9 +697,17 @@ sudo nala install -y mullvad-vpn
 
 title: SpeechNote
 note: A lightweight note-taking app with built-in speech recognition (voice-to-text) **and** (text-to-speech).
+item: install SpeechNote
 bash:
 flatpak install --user -y flathub net.mkiol.SpeechNote
-
+item: install support for AMD (auto-detected)
+bash:
+if lspci | grep -i 'vga\|3d\|display' | grep -qi 'amd\|ati\|radeon'; then
+  echo "AMD GPU detected, installing SpeechNote AMD addon..."
+  flatpak install --user -y net.mkiol.SpeechNote.Addon.amd
+else
+  echo "No AMD GPU detected, skipping AMD addon."
+fi
 ---
 
 title: Elisa Music Player

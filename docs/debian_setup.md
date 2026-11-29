@@ -13,7 +13,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-2. note: **IF** you want to install and run the remaining installs automatically (optional)
+2. **IF** you want to install and run the remaining installs automatically (optional)
 
 ```bash
 uv tool install 'git+https://github.com/travisseymour/mylinux_install.git'
@@ -644,8 +644,19 @@ flatpak install --user -y flathub io.github.picocrypt.Picocrypt
 
 > A lightweight note-taking app with built-in speech recognition (voice-to-text) **and** (text-to-speech).
 
+- install SpeechNote
 ```bash
 flatpak install --user -y flathub net.mkiol.SpeechNote
+```
+
+- install support for AMD (auto-detected)
+```bash
+if lspci | grep -i 'vga\|3d\|display' | grep -qi 'amd\|ati\|radeon'; then
+  echo "AMD GPU detected, installing SpeechNote AMD addon..."
+  flatpak install --user -y net.mkiol.SpeechNote.Addon.amd
+else
+  echo "No AMD GPU detected, skipping AMD addon."
+fi
 ```
 
 ## Elisa Music Player
