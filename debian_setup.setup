@@ -619,26 +619,6 @@ bash:
 flatpak install --user -y flathub de.haeckerfelix.Shortwave
 
 ---
-INTERACTIVE:
-title: PDF App for Viewing/Commenting/FormFilling/Signatures
-note: If none of the FOSS apps are good enough, consider <b>PDF Studio</b>
-item: Install PDF Viewer (Free)
-bash:
-mkdir -p ~/tmp_installs
-cd ~/tmp_installs
-wget https://download.qoppa.com/pdfstudioviewer/PDFStudioViewer_linux64.sh
-chmod +x PDFStudioViewer_linux64.sh
-./PDFStudioViewer_linux64.sh
-
-# item: Install PDF Studio (**PAID**)
-# bash:
-# mkdir -p ~/tmp_installs
-# cd ~/tmp_installs
-# wget https://download.qoppa.com/pdfstudio/PDFStudio_linux64.sh
-# chmod +x PDFStudioViewer_linux64.sh
-# ./PDFStudioViewer_linux64.sh
-
----
 
 title: Asunder CD Ripper
 note: Supportes WAV, FLAC, OGG, MP3 AND ACC
@@ -1664,6 +1644,27 @@ title: Signal Desktop
 note: End-to-end encrypted messaging app. Syncs with your phone.
 bash:
 flatpak install --user -y flathub org.signal.Signal
+
+---
+
+INTERACTIVE:
+title: PDF App for Viewing/Commenting/FormFilling/Signatures
+note: If none of the FOSS apps are good enough, consider <b>PDF Studio</b>
+item: Install PDF Viewer (Free)
+bash:
+mkdir -p ~/tmp_installs
+cd ~/tmp_installs
+wget https://download.qoppa.com/pdfstudioviewer/PDFStudioViewer_linux64.sh
+chmod +x PDFStudioViewer_linux64.sh
+./PDFStudioViewer_linux64.sh
+
+# item: Install PDF Studio (**PAID**)
+# bash:
+# mkdir -p ~/tmp_installs
+# cd ~/tmp_installs
+# wget https://download.qoppa.com/pdfstudio/PDFStudio_linux64.sh
+# chmod +x PDFStudioViewer_linux64.sh
+# ./PDFStudioViewer_linux64.sh
 
 ---
 
