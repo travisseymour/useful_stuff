@@ -1489,10 +1489,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#zulucrypt" class="md-nav__link">
+  <a href="#nautilus-file-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ZuluCrypt
+        Nautilus file manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-manager-dropbox-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Manager Dropbox integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#veracrypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VeraCrypt
       
     </span>
   </a>
@@ -3405,10 +3427,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#zulucrypt" class="md-nav__link">
+  <a href="#nautilus-file-manager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ZuluCrypt
+        Nautilus file manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-manager-dropbox-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Manager Dropbox integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#veracrypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VeraCrypt
       
     </span>
   </a>
@@ -4989,14 +5033,46 @@ sudo nala install -y ./quarto-1.6.42-linux-amd64.deb
 sudo freshclam
 sudo systemctl start clamav-freshclam
 </code></pre>
-<h2 id="zulucrypt">ZuluCrypt</h2>
+<h2 id="nautilus-file-manager">Nautilus file manager</h2>
+<ul>
+<li>Install (warning: installs entire gnome de to support this!!!) (optional)</li>
+</ul>
+<pre><code class="language-bash">sudo nala install -y nautilus
+</code></pre>
+<h2 id="file-manager-dropbox-integration">File Manager Dropbox integration</h2>
 <blockquote>
-<p>GUI and CLI for creating and managing encrypted volumes (LUKS, VeraCrypt, etc.).</p>
-<p>Requires PPA on Ubuntu-based distros (not in default repos).</p>
+<p>I think this only works with Nemo on mint, or nautilus elsewhere (so many other combos missing)</p>
 </blockquote>
-<pre><code class="language-bash">sudo add-apt-repository -y ppa:unit193/encryption
-sudo nala update
-sudo nala install -y zulucrypt-gui zulucrypt-cli
+<ul>
+<li>Install dropbox integration</li>
+</ul>
+<pre><code class="language-bash"># Detect desktop environment and install appropriate integration
+if command -v nemo &amp;&gt;/dev/null; then
+  sudo nala install -y nemo-dropbox
+elif command -v nautilus &amp;&gt;/dev/null; then
+  sudo nala install -y nautilus-dropbox
+else
+  # Fallback: headless daemon
+  cd ~ &amp;&amp; wget -O - &quot;https://www.dropbox.com/download?plat=lnx.x86_64&quot; | tar xzf -
+  echo &quot;Run ~/.dropbox-dist/dropboxd to start and link&quot;
+fi
+</code></pre>
+<h2 id="veracrypt">VeraCrypt</h2>
+<blockquote>
+<p>Create and manage encrypted volumes (LUKS, VeraCrypt containers, etc.).</p>
+<p>Check <a href="https://github.com/veracrypt/VeraCrypt/releases">VeraCrypt releases</a> for latest version</p>
+</blockquote>
+<pre><code class="language-bash"># Determine Ubuntu base version for package selection
+UBUNTU_CODENAME=$(. /etc/os-release &amp;&amp; echo &quot;${UBUNTU_CODENAME:-$VERSION_CODENAME}&quot;)
+case &quot;$UBUNTU_CODENAME&quot; in
+  wilma|virginia|vera|vanessa|jammy) UBUNTU_VER=&quot;22.04&quot; ;;
+  faye|noble|*) UBUNTU_VER=&quot;24.04&quot; ;;
+esac
+# Download and install VeraCrypt
+mkdir -p ~/tmp_installs &amp;&amp; cd ~/tmp_installs
+wget &quot;https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.14/veracrypt-1.26.14-Ubuntu-${UBUNTU_VER}-amd64.deb&quot;
+sudo nala install -y ./veracrypt-1.26.14-Ubuntu-${UBUNTU_VER}-amd64.deb
+echo &quot;VeraCrypt installed for Ubuntu ${UBUNTU_VER} base.&quot;
 </code></pre>
 <h2 id="imagemagick">ImageMagick</h2>
 <blockquote>

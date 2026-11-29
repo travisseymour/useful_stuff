@@ -1324,13 +1324,46 @@ sudo systemctl start clamav-freshclam
 
 ---
 
-title: ZuluCrypt
-note: GUI and CLI for creating and managing encrypted volumes (LUKS, VeraCrypt, etc.).
-note: Requires PPA on Ubuntu-based distros (not in default repos).
+INTERACTIVE:
+title: Nautilus file manager
+item: Install (warning: installs entire gnome de to support this!!!) (optional)
 bash:
-sudo add-apt-repository -y ppa:unit193/encryption
-sudo nala update
-sudo nala install -y zulucrypt-gui zulucrypt-cli
+sudo nala install -y nautilus
+
+---
+
+title: File Manager Dropbox integration
+note: I think this only works with Nemo on mint, or nautilus elsewhere (so many other combos missing)
+item: Install dropbox integration
+bash:
+# Detect desktop environment and install appropriate integration
+if command -v nemo &>/dev/null; then
+  sudo nala install -y nemo-dropbox
+elif command -v nautilus &>/dev/null; then
+  sudo nala install -y nautilus-dropbox
+else
+  # Fallback: headless daemon
+  cd ~ && wget -O - "https://www.dropbox.com/download?plat=lnx.x86_64" | tar xzf -
+  echo "Run ~/.dropbox-dist/dropboxd to start and link"
+fi
+
+---
+
+title: VeraCrypt
+note: Create and manage encrypted volumes (LUKS, VeraCrypt containers, etc.).
+note: Check [VeraCrypt releases](https://github.com/veracrypt/VeraCrypt/releases) for latest version
+bash:
+# Determine Ubuntu base version for package selection
+UBUNTU_CODENAME=$(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+case "$UBUNTU_CODENAME" in
+  wilma|virginia|vera|vanessa|jammy) UBUNTU_VER="22.04" ;;
+  faye|noble|*) UBUNTU_VER="24.04" ;;
+esac
+# Download and install VeraCrypt
+mkdir -p ~/tmp_installs && cd ~/tmp_installs
+wget "https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_1.26.14/veracrypt-1.26.14-Ubuntu-${UBUNTU_VER}-amd64.deb"
+sudo nala install -y ./veracrypt-1.26.14-Ubuntu-${UBUNTU_VER}-amd64.deb
+echo "VeraCrypt installed for Ubuntu ${UBUNTU_VER} base."
 
 ---
 
