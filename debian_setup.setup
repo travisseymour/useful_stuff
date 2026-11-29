@@ -1279,11 +1279,14 @@ bash:
 sudo nala install -y r-base r-base-dev
 
 ---
-
+DISABLED: mint and pop_os have built in tool that already do this!
 title: balenaEtcher
-note: USB image writer for creating bootable drives.
+note: USB image writer for creating bootable drives. Downloads from official GitHub releases.
+note: Check [balenaEtcher releases](https://github.com/balena-io/etcher/releases) for latest version
 bash:
-flatpak install --user -y flathub com.balena.etcher
+mkdir -p ~/tmp_installs && cd ~/tmp_installs
+wget https://github.com/balena-io/etcher/releases/download/v1.19.25/balena-etcher_1.19.25_amd64.deb
+sudo nala install -y ./balena-etcher_1.19.25_amd64.deb
 
 ---
 
