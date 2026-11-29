@@ -1220,14 +1220,6 @@ sudo nala install -y ./quarto-1.6.42-linux-amd64.deb
 sudo nala install -y r-base r-base-dev
 ```
 
-## balenaEtcher
-
-> USB image writer for creating bootable drives.
-
-```bash
-flatpak install --user -y flathub com.balena.etcher
-```
-
 ## Hardinfo
 
 > System information and benchmarking tool.
