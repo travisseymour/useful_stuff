@@ -1,0 +1,84 @@
+================================================================================
+SYSTEM/APT APPS (not in setup file)
+================================================================================
+
+## Browsers & Communication
+chromium                       - Chromium browser
+thunderbird                    - Thunderbird email client
+
+## Development Tools
+codium                         - VSCodium (VS Code without telemetry)
+docker-ce                      - Docker container runtime
+gh                             - GitHub CLI
+graphviz                       - Graph visualization tools
+pandoc                         - Universal document converter
+quarto                         - Scientific publishing system
+r-base                         - R programming language
+
+## System Utilities
+balena-etcher                  - USB image writer
+hardinfo                       - System info and benchmarks
+piper                          - Gaming mouse configuration (Logitech)
+timeshift                      - System backup/restore
+
+## Security Tools
+clamav                         - Antivirus
+zulucrypt-gui                  - Disk encryption
+
+## Media & Graphics
+imagemagick                    - Image processing CLI
+peek                           - Screen recorder (GIF/WebM)
+puddletag                      - Audio tag editor
+shutter                        - Screenshot tool
+whipper                        - Accurate CD ripper
+yt-dlp                         - Video downloader
+
+## Terminal & Editors
+kitty                          - GPU-accelerated terminal
+micro                          - Modern terminal text editor
+finder
+
+## Gaming & Wine
+steam-installer                - Steam gaming platform
+wine                           - Windows compatibility layer
+winetricks                     - Wine helper scripts
+
+## Other Utilities
+gcalendar                      - Google Calendar desktop client
+speedtest-cli                  - Internet speed test
+wkhtmltopdf                    - HTML to PDF converter
+
+
+================================================================================
+FLATPAK APPS (not in setup file)
+================================================================================
+
+om.github.PintaProject.Pinta  - Pinta (simple image editor)
+com.github.muriloventuroso.pdftricks - PDF Tricks (PDF manipulator)
+com.usebottles.bottles         - Bottles (Wine prefix manager)
+com.vixalien.sticky            - Sticky Notes
+de.leopoldluley.Clapgrep       - Clapgrep (grep GUI)
+io.dbeaver.DBeaverCommunity    - DBeaver Community (database tool)
+io.github.antimicrox.antimicrox - AntiMicroX (gamepad-to-keyboard mapper)
+io.github.dosbox-staging       - DOSBox Staging (DOS emulator)
+io.github.flattool.Warehouse   - Warehouse (Flatpak manager)
+io.github.mmstick.FontFinder   - FontFinder (Google Fonts browser)
+io.github.nokse22.asciidraw    - ASCII Draw (ASCII art editor)
+io.github.revisto.drum-machine - Drum Machine
+io.github.webcamoid.Webcamoid  - Webcamoid (webcam app)
+io.gitlab.adhami3310.Converter - Switcheroo (image converter)
+io.gitlab.librewolf-community  - LibreWolf (privacy browser)
+io.gitlab.theevilskeleton.Upscaler - Upscaler (image upscaler)
+io.otsaloma.gaupol             - Gaupol (subtitle editor)
+net.sourceforge.VMPK           - VMPK (virtual MIDI piano keyboard)
+net.sourceforge.dmidiplayer    - dmidiplayer (MIDI player)
+net.sourceforge.pdfchain       - PDF Chain (PDF manipulation)
+org.chrisoft.qmidiplayer       - QMidiPlayer (note: different flatpak ID than in setup)
+org.denemo.Denemo              - Denemo (music notation/LilyPond frontend)
+org.frescobaldi.Frescobaldi    - Frescobaldi (LilyPond editor)
+org.gnome.gThumb               - gThumb (image viewer/organizer)
+org.hydrogenmusic.Hydrogen     - Hydrogen (drum machine/sequencer)
+org.kde.subtitlecomposer       - Subtitle Composer
+org.pgadmin.pgadmin4           - pgAdmin 4 (PostgreSQL admin)
+org.remmina.Remmina            - Remmina (remote desktop client)
+org.signal.Signal              - Signal Desktop (encrypted messaging)

@@ -1,0 +1,139 @@
+# Apps Installed But NOT in debian_setup.setup
+# Generated: 2026-11-28
+
+================================================================================
+FLATPAK APPS (not in setup file)
+================================================================================
+
+ai.lmstudio.lm-studio          - LM Studio (local LLM runner)
+app.fotema.Fotema              - Fotema (photo manager)
+com.freerdp.FreeRDP            - FreeRDP Client (remote desktop)
+com.geeks3d.furmark            - FurMark (GPU benchmark/stress test)
+com.github.PintaProject.Pinta  - Pinta (simple image editor)
+com.github.marktext.marktext   - MarkText (markdown editor)
+com.github.muriloventuroso.pdftricks - PDF Tricks (PDF manipulator)
+com.github.qarmin.czkawka      - Czkawka (duplicate/similar file finder)
+com.mattjakeman.ExtensionManager - Extension Manager (GNOME extensions)
+com.seventhstring.Transcribe   - Transcribe! (music transcription)
+com.usebottles.bottles         - Bottles (Wine prefix manager)
+com.vixalien.sticky            - Sticky Notes
+de.leopoldluley.Clapgrep       - Clapgrep (grep GUI)
+io.dbeaver.DBeaverCommunity    - DBeaver Community (database tool)
+io.github.JakubMelka.Pdf4qt    - PDF4QT (PDF editor)
+io.github.antimicrox.antimicrox - AntiMicroX (gamepad-to-keyboard mapper)
+io.github.dosbox-staging       - DOSBox Staging (DOS emulator)
+io.github.flattool.Warehouse   - Warehouse (Flatpak manager)
+io.github.mmstick.FontFinder   - FontFinder (Google Fonts browser)
+io.github.nokse22.asciidraw    - ASCII Draw (ASCII art editor)
+io.github.peazip.PeaZip        - PeaZip (archive manager)
+io.github.revisto.drum-machine - Drum Machine
+io.github.webcamoid.Webcamoid  - Webcamoid (webcam app)
+io.github.xaos_project.XaoS    - XaoS (fractal explorer)
+io.gitlab.adhami3310.Converter - Switcheroo (image converter)
+io.gitlab.librewolf-community  - LibreWolf (privacy browser)
+io.gitlab.theevilskeleton.Upscaler - Upscaler (image upscaler)
+io.otsaloma.gaupol             - Gaupol (subtitle editor)
+net.sourceforge.VMPK           - VMPK (virtual MIDI piano keyboard)
+net.sourceforge.dmidiplayer    - dmidiplayer (MIDI player)
+net.sourceforge.pdfchain       - PDF Chain (PDF manipulation)
+org.chrisoft.qmidiplayer       - QMidiPlayer (note: different flatpak ID than in setup)
+org.denemo.Denemo              - Denemo (music notation/LilyPond frontend)
+org.frescobaldi.Frescobaldi    - Frescobaldi (LilyPond editor)
+org.gnome.DejaDup              - Déjà Dup Backups
+org.gnome.Shotwell             - Shotwell (photo manager)
+org.gnome.gThumb               - gThumb (image viewer/organizer)
+org.hydrogenmusic.Hydrogen     - Hydrogen (drum machine/sequencer)
+org.kde.minuet                 - Minuet (music education)
+org.kde.subtitlecomposer       - Subtitle Composer
+org.mypaint.MyPaint            - MyPaint (painting app)
+org.pgadmin.pgadmin4           - pgAdmin 4 (PostgreSQL admin)
+org.remmina.Remmina            - Remmina (remote desktop client)
+org.signal.Signal              - Signal Desktop (encrypted messaging)
+
+================================================================================
+SYSTEM/APT APPS (not in setup file)
+================================================================================
+
+## Browsers & Communication
+chromium                       - Chromium browser
+thunderbird                    - Thunderbird email client
+
+## Development Tools
+codium                         - VSCodium (VS Code without telemetry)
+docker-ce                      - Docker container runtime
+gh                             - GitHub CLI
+graphviz                       - Graph visualization tools
+pandoc                         - Universal document converter
+quarto                         - Scientific publishing system
+r-base                         - R programming language
+
+## System Utilities
+balena-etcher                  - USB image writer
+dconf-editor                   - dconf/gsettings editor
+gnome-boxes                    - Virtual machine manager
+gnome-disk-utility             - Disk utility
+gparted                        - Partition editor
+hardinfo                       - System info and benchmarks
+htop                           - Interactive process viewer
+inxi                           - System info script
+lm-sensors                     - Hardware sensors
+piper                          - Gaming mouse configuration (Logitech)
+tailscale                      - Mesh VPN
+timeshift                      - System backup/restore
+touchegg                       - Multitouch gesture recognizer
+
+## Security Tools
+clamav                         - Antivirus
+hashcat                        - Password recovery
+john                           - Password cracker
+zulucrypt-gui                  - Disk encryption
+
+## Media & Graphics
+celluloid                      - Video player (MPV frontend)
+drawing                        - Simple image editor
+hypnotix                       - IPTV player
+imagemagick                    - Image processing CLI
+peek                           - Screen recorder (GIF/WebM)
+povray                         - Ray tracing renderer
+puddletag                      - Audio tag editor
+shutter                        - Screenshot tool
+streamer                       - Video capture
+whipper                        - Accurate CD ripper
+yt-dlp                         - Video downloader
+
+## Terminal & Editors
+kitty                          - GPU-accelerated terminal
+micro                          - Modern terminal text editor
+pulsar                         - Text editor (Atom fork)
+tmux                           - Terminal multiplexer
+
+## File Management
+dupeguru                       - Duplicate file finder
+jdupes                         - Duplicate file finder (CLI)
+rdfind                         - Duplicate file finder (CLI)
+rmlint                         - Duplicate/lint finder
+
+## Gaming & Wine
+steam-installer                - Steam gaming platform
+wine                           - Windows compatibility layer
+winetricks                     - Wine helper scripts
+
+## Other Utilities
+gcalendar                      - Google Calendar desktop client
+lxappearance                   - GTK theme switcher
+musescore3                     - MuseScore 3 (apt version; flatpak is v4)
+nitrogen                       - Wallpaper setter
+speedtest-cli                  - Internet speed test
+wkhtmltopdf                    - HTML to PDF converter
+
+================================================================================
+NOTES
+================================================================================
+
+- Some apps may be installed via BOTH apt and flatpak (e.g., GIMP, MakeMKV)
+- The artcraft suite apps (DeckCraft, GridCraft, PdfCraft, WordCraft) are
+  installed via the ArtCraft Launcher which IS in the setup file
+- io.github.nozwock.Packet is installed but was intentionally removed from
+  setup (package no longer on Flathub)
+- org.jellyfin.JellyfinDesktop is installed, but setup has different flatpak
+  (com.github.iwalton3.jellyfin-media-player)
