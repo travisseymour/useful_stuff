@@ -1293,7 +1293,7 @@ sudo nala install -y ./balena-etcher_1.19.25_amd64.deb
 title: Hardinfo
 note: System information and benchmarking tool.
 bash:
-sudo nala install -y hardinfo
+sudo DEBIAN_FRONTEND=noninteractive nala install -y hardinfo
 
 ---
 
