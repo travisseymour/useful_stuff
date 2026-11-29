@@ -1368,6 +1368,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#vscodium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VSCodium
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#docker-ce" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3306,6 +3317,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#vscodium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VSCodium
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#docker-ce" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4915,6 +4937,21 @@ flatpak install --user -y ./artcraft-launcher-0.20.4-linux-x86_64.flatpak
 <p>Full-featured email client. Uses apt for better system integration.</p>
 </blockquote>
 <pre><code class="language-bash">sudo nala install -y thunderbird
+</code></pre>
+<h2 id="vscodium">VSCodium</h2>
+<blockquote>
+<p>VS Code without Microsoft telemetry. Uses official VSCodium repo.</p>
+</blockquote>
+<ul>
+<li>Add the GPG key and repository</li>
+</ul>
+<pre><code class="language-bash">wget -qO - https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --dearmor | sudo tee /usr/share/keyrings/vscodium-archive-keyring.gpg &gt; /dev/null
+echo &quot;deb [signed-by=/usr/share/keyrings/vscodium-archive-keyring.gpg] https://download.vscodium.com/debs vscodium main&quot; | sudo tee /etc/apt/sources.list.d/vscodium.list
+</code></pre>
+<ul>
+<li>Install</li>
+</ul>
+<pre><code class="language-bash">sudo nala update &amp;&amp; sudo nala install -y codium
 </code></pre>
 <h2 id="docker-ce">Docker CE</h2>
 <blockquote>

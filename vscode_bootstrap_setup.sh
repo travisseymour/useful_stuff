@@ -50,7 +50,6 @@ EXTENSIONS=(
   "aaron-bond.better-comments"             # Better Comments — categorize comments (TODO, NOTE, WARN…)
   "kevinkyang.python-indent"               # Python Indent — smarter indentation rules for Python
   "christian-kohler.path-intellisense"     # Path Intellisense — autocomplete filesystem paths
-  "wix.vscode-import-cost"                 # Import Cost — shows estimated import cost for JS/TS (optional)
   "hbenl.vscode-test-explorer"             # Test Explorer UI — unified test UI (pytest integrates well)
   "remcohaszing.vscode-schemastore"        # JSON Schema Store — auto-schemas for JSON/YAML configs
   "the0807.uv-toolkit"                     # UV Toolkit — first-class uv integration (commands + UI)
@@ -78,7 +77,6 @@ EXTENSIONS=(
   "cstrap.python-snippets"                 # Python Snippets — convenience code templates
   "usernamehw.errorlens"                   # Error Lens — inline error/warning markers (very useful)
   "charliermarsh.ruff"                     # Official Ruff extension — linting, formatting, import sorting
-  "sourcery.sourcery"                      # Sourcery — refactoring suggestions for Python code
 
   # -------------------------------------
   # LLM Related
