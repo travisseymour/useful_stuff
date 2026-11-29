@@ -1404,12 +1404,12 @@ sudo nala install -y winetricks
 sudo nala install -y speedtest-cli
 ```
 
-## wkhtmltopdf
+## WeasyPrint
 
-> Convert HTML pages to PDF using WebKit rendering engine.
+> Modern HTML/CSS to PDF converter. Python-based alternative to wkhtmltopdf.
 
 ```bash
-sudo nala install -y wkhtmltopdf
+uv tool install weasyprint
 ```
 
 ## Pinta
@@ -1647,10 +1647,11 @@ sh <(wget -qO - https://downloads.nordcdn.com/apps/linux/install.sh) -n -p nordv
 ```bash
 sudo groupadd nordvpn
 sudo usermod -aG nordvpn $USER
-> NOTE: YOU NEED TO REBOOT HERE (at least log out and then back in)
 ```
 
-- If you plan on using this with Tailscale, do this:
+> YOU NEED TO REBOOT HERE (at least log out and then back in)
+
+- If you plan on using this with Tailscale, do this (optional)
 ```bash
 nordvpn allowlist add subnet 100.64.0.0/10
 ```
