@@ -1264,7 +1264,11 @@ sudo systemctl start clamav-freshclam
 
 > GUI and CLI for creating and managing encrypted volumes (LUKS, VeraCrypt, etc.).
 
+> Requires PPA on Ubuntu-based distros (not in default repos).
+
 ```bash
+sudo add-apt-repository -y ppa:unit193/encryption
+sudo nala update
 sudo nala install -y zulucrypt-gui zulucrypt-cli
 ```
 
