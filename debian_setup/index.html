@@ -3932,8 +3932,6 @@
 <h2 id="install-uv-tool-installer-and-python-manager">Install uv tool installer and Python manager</h2>
 <blockquote>
 <p>Everyone needs this! It's how I manage Python and Various Apps</p>
-<p>putting this first just in case you want to install and run this tool to manage the remaining setups:</p>
-<p><code>uv tool install 'git+https://github.com/travisseymour/mylinux_install.git'</code></p>
 </blockquote>
 <ol>
 <li>Download &amp; run installer</li>
@@ -3941,6 +3939,11 @@
 <pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
 # Ensure uv is on PATH for this session
 export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+</code></pre>
+<ol>
+<li>note: <strong>IF</strong> you want to install and run the remaining installs automatically (optional)</li>
+</ol>
+<pre><code class="language-bash">uv tool install 'git+https://github.com/travisseymour/mylinux_install.git'
 </code></pre>
 <h2 id="enable-host-client-interopt-when-running-in-vm">Enable Host-Client Interopt When Running In VM</h2>
 <pre><code class="language-bash">case &quot;$(systemd-detect-virt --vm)&quot; in
