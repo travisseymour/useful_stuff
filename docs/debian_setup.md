@@ -1225,7 +1225,7 @@ sudo nala install -y r-base r-base-dev
 > System information and benchmarking tool.
 
 ```bash
-sudo nala install -y hardinfo
+sudo DEBIAN_FRONTEND=noninteractive nala install -y hardinfo
 ```
 
 ## Piper (Gaming Mouse Config)
