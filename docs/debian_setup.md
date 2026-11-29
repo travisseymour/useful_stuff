@@ -7,7 +7,7 @@
 
 > putting this first just in case you want to install and run this tool to manage the remaining setups:
 
-> `uv tool install 'git+https://github.com/travisseymour/mylinux_setup.git'`
+> `uv tool install 'git+https://github.com/travisseymour/mylinux_install.git'`
 
 1. Download & run installer
 
