@@ -1175,7 +1175,6 @@ sudo nala install -y thunderbird
 
 ---
 
-DISABLED: I have a whole setup script for this and my other python programming setup
 title: VSCodium
 note: VS Code without Microsoft telemetry. Uses official VSCodium repo.
 item: Add the GPG key and repository

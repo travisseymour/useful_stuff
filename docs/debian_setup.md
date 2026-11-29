@@ -1126,6 +1126,21 @@ flatpak install --user -y flathub org.chromium.Chromium
 sudo nala install -y thunderbird
 ```
 
+## VSCodium
+
+> VS Code without Microsoft telemetry. Uses official VSCodium repo.
+
+- Add the GPG key and repository
+```bash
+wget -qO - https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --dearmor | sudo tee /usr/share/keyrings/vscodium-archive-keyring.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/vscodium-archive-keyring.gpg] https://download.vscodium.com/debs vscodium main" | sudo tee /etc/apt/sources.list.d/vscodium.list
+```
+
+- Install
+```bash
+sudo nala update && sudo nala install -y codium
+```
+
 ## Docker CE
 
 > Container runtime. Must use apt for kernel access. Works on Mint and Pop!_OS.
