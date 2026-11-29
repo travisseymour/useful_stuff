@@ -4992,8 +4992,11 @@ sudo systemctl start clamav-freshclam
 <h2 id="zulucrypt">ZuluCrypt</h2>
 <blockquote>
 <p>GUI and CLI for creating and managing encrypted volumes (LUKS, VeraCrypt, etc.).</p>
+<p>Requires PPA on Ubuntu-based distros (not in default repos).</p>
 </blockquote>
-<pre><code class="language-bash">sudo nala install -y zulucrypt-gui zulucrypt-cli
+<pre><code class="language-bash">sudo add-apt-repository -y ppa:unit193/encryption
+sudo nala update
+sudo nala install -y zulucrypt-gui zulucrypt-cli
 </code></pre>
 <h2 id="imagemagick">ImageMagick</h2>
 <blockquote>
