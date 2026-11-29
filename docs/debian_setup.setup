@@ -105,6 +105,7 @@ note: [Tray Icons](https://extensions.gnome.org/extension/615/appindicator-suppo
 ---
 
 title: Preparation for Virtualization
+item: install virtualization system (optional)
 bash:
 sudo nala install -y qemu-system-x86 libvirt-daemon-system virt-manager
 sudo usermod -aG libvirt,kvm $USER
@@ -681,7 +682,7 @@ note: A lightweight note-taking app with built-in speech recognition (voice-to-t
 item: install SpeechNote
 bash:
 flatpak install --user -y flathub net.mkiol.SpeechNote
-item: install support for AMD (auto-detected)
+item: install support for AMD (auto-detected) (optional)
 bash:
 if lspci | grep -i 'vga\|3d\|display' | grep -qi 'amd\|ati\|radeon'; then
   echo "AMD GPU detected, installing SpeechNote AMD addon..."

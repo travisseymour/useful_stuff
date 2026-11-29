@@ -102,6 +102,7 @@ fi
 
 ## Preparation for Virtualization
 
+- install virtualization system (optional)
 ```bash
 sudo nala install -y qemu-system-x86 libvirt-daemon-system virt-manager
 sudo usermod -aG libvirt,kvm $USER
@@ -632,7 +633,7 @@ flatpak install --user -y flathub io.github.picocrypt.Picocrypt
 flatpak install --user -y flathub net.mkiol.SpeechNote
 ```
 
-- install support for AMD (auto-detected)
+- install support for AMD (auto-detected) (optional)
 ```bash
 if lspci | grep -i 'vga\|3d\|display' | grep -qi 'amd\|ati\|radeon'; then
   echo "AMD GPU detected, installing SpeechNote AMD addon..."
