@@ -7,7 +7,7 @@
 
 > putting this first just in case you want to install and run this tool to manage the remaining setups:
 
-> `uv tool install git+https://www.github.com/travisseymour/mylinux_setup.git`
+> `uv tool install 'git+https://github.com/travisseymour/mylinux_setup.git'`
 
 1. Download & run installer
 
@@ -1017,17 +1017,17 @@ flatpak install --user -y flathub org.gabmus.hydrapaper
 ## Travis Apps
 
 ```bash
-uv tool install git+https:www.github.com/travisseymour/epicpy.git
-uv tool install git+https:www.github.com/travisseymour/pixelbox.git
-uv tool install git+https:www.github.com/travisseymour/gemsedit.git
-uv tool install git+https:www.github.com/travisseymour/gemsrun.git
-uv tool install git+https:www.github.com/travisseymour/flattool.git
-uv tool install git+https:www.github.com/travisseymour/travsearch.git
-uv tool install git+https:www.github.com/travisseymour/calc.git
-uv tool install git+https:www.github.com/travisseymour/autoscore.git
-uv tool install git+https:www.github.com/travisseymour/md2pdf.git
-uv tool install git+https:www.github.com/travisseymour/pptxtool.git
-uv tool install git+https:www.github.com/travisseymour/theone.git
+uv tool install git+https://github.com/travisseymour/epicpy.git
+uv tool install git+https://github.com/travisseymour/pixelbox.git
+uv tool install git+https://github.com/travisseymour/gemsedit.git
+uv tool install git+https://github.com/travisseymour/gemsrun.git
+uv tool install git+https://github.com/travisseymour/flattool.git
+uv tool install git+https://github.com/travisseymour/travsearch.git
+uv tool install git+https://github.com/travisseymour/calc.git
+uv tool install git+https://github.com/travisseymour/autoscore.git
+uv tool install git+https://github.com/travisseymour/md2pdf.git
+uv tool install git+https://github.com/travisseymour/pptxtool.git
+uv tool install git+https://github.com/travisseymour/theone.git
 ```
 
 ## Mail Viewer
