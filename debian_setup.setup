@@ -3,10 +3,10 @@ maintitle: Linux Setup and Useful Apps for Ubuntu/Debian Distros
 
 ---
 
-# putting this first just in case you want to install and run this tool to manage the remaining setups:
-# uv tool install git+https://www.github.com/travisseymour/mylinux_setup.git
 title: Install uv tool installer and Python manager
 note: Everyone needs this! It's how I manage Python and Various Apps
+note: putting this first just in case you want to install and run this tool to manage the remaining setups:
+note: `uv tool install git+https://www.github.com/travisseymour/mylinux_setup.git`
 step: Download & run installer
 bash:
 curl -LsSf https://astral.sh/uv/install.sh | sh
