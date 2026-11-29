@@ -511,10 +511,13 @@ sudo nala install -y nvtop
 
 ## GDU (**FAST** Go Disk Usage Analyzer)
 
+> Installs from GitHub binary (PPA doesn't support all Ubuntu versions/derivatives).
+
 ```bash
-sudo add-apt-repository -y ppa:daniel-milde/gdu
-sudo nala update
-sudo nala install -y gdu
+curl -L https://github.com/dundee/gdu/releases/latest/download/gdu_linux_amd64.tgz | tar xz
+sudo mv gdu_linux_amd64 /usr/local/bin/gdu
+echo "GDU installed to /usr/local/bin/gdu"
+gdu --version
 ```
 
 ## Gear Lever - Way to manage appimage apps
