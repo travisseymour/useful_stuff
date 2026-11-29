@@ -3941,7 +3941,7 @@
 export PATH=&quot;$HOME/.local/bin:$PATH&quot;
 </code></pre>
 <ol>
-<li>note: <strong>IF</strong> you want to install and run the remaining installs automatically (optional)</li>
+<li><strong>IF</strong> you want to install and run the remaining installs automatically (optional)</li>
 </ol>
 <pre><code class="language-bash">uv tool install 'git+https://github.com/travisseymour/mylinux_install.git'
 </code></pre>
@@ -4532,7 +4532,20 @@ chmod +x PDFStudioViewer_linux64.sh
 <blockquote>
 <p>A lightweight note-taking app with built-in speech recognition (voice-to-text) <strong>and</strong> (text-to-speech).</p>
 </blockquote>
+<ul>
+<li>install SpeechNote</li>
+</ul>
 <pre><code class="language-bash">flatpak install --user -y flathub net.mkiol.SpeechNote
+</code></pre>
+<ul>
+<li>install support for AMD (auto-detected)</li>
+</ul>
+<pre><code class="language-bash">if lspci | grep -i 'vga\|3d\|display' | grep -qi 'amd\|ati\|radeon'; then
+  echo &quot;AMD GPU detected, installing SpeechNote AMD addon...&quot;
+  flatpak install --user -y net.mkiol.SpeechNote.Addon.amd
+else
+  echo &quot;No AMD GPU detected, skipping AMD addon.&quot;
+fi
 </code></pre>
 <h2 id="elisa-music-player">Elisa Music Player</h2>
 <blockquote>
