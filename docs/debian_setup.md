@@ -5,16 +5,18 @@
 
 > Everyone needs this! It's how I manage Python and Various Apps
 
-> putting this first just in case you want to install and run this tool to manage the remaining setups:
-
-> `uv tool install 'git+https://github.com/travisseymour/mylinux_install.git'`
-
 1. Download & run installer
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 # Ensure uv is on PATH for this session
 export PATH="$HOME/.local/bin:$PATH"
+```
+
+2. note: **IF** you want to install and run the remaining installs automatically (optional)
+
+```bash
+uv tool install 'git+https://github.com/travisseymour/mylinux_install.git'
 ```
 
 ## Enable Host-Client Interopt When Running In VM
