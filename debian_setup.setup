@@ -243,7 +243,6 @@ bash:
 sudo nala install -y libxml2-dev libxslt1-dev build-essential python3-dev pkg-config libssl-dev clang default-jdk
 
 ---
-INTERACTIVE:
 title: Install Dropbox
 note: Auto-detects your desktop environment and installs the appropriate Dropbox file manager integration.
 item: Auto-detect desktop and install appropriate Dropbox integration
