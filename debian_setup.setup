@@ -1324,11 +1324,10 @@ sudo systemctl start clamav-freshclam
 
 ---
 
-INTERACTIVE:
 title: Nautilus file manager
 item: Install (warning: installs entire gnome de to support this!!!) (optional)
 bash:
-sudo nala install -y nautilus
+sudo DEBIAN_FRONTEND=noninteractive nala install -y nautilus
 
 ---
 
@@ -1384,7 +1383,7 @@ sudo nala install -y peek
 title: Puddletag
 note: Audio tag editor similar to Mp3tag for Windows.
 bash:
-sudo nala install -y puddletag
+flatpak install --user -y flathub net.puddletag.puddletag
 
 ---
 

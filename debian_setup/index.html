@@ -5037,7 +5037,7 @@ sudo systemctl start clamav-freshclam
 <ul>
 <li>Install (warning: installs entire gnome de to support this!!!) (optional)</li>
 </ul>
-<pre><code class="language-bash">sudo nala install -y nautilus
+<pre><code class="language-bash">sudo DEBIAN_FRONTEND=noninteractive nala install -y nautilus
 </code></pre>
 <h2 id="file-manager-dropbox-integration">File Manager Dropbox integration</h2>
 <blockquote>
@@ -5090,7 +5090,7 @@ echo &quot;VeraCrypt installed for Ubuntu ${UBUNTU_VER} base.&quot;
 <blockquote>
 <p>Audio tag editor similar to Mp3tag for Windows.</p>
 </blockquote>
-<pre><code class="language-bash">sudo nala install -y puddletag
+<pre><code class="language-bash">flatpak install --user -y flathub net.puddletag.puddletag
 </code></pre>
 <h2 id="shutter">Shutter</h2>
 <blockquote>
