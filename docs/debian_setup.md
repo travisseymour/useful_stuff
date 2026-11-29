@@ -5,6 +5,10 @@
 
 > Everyone needs this! It's how I manage Python and Various Apps
 
+> putting this first just in case you want to install and run this tool to manage the remaining setups:
+
+> `uv tool install git+https://www.github.com/travisseymour/mylinux_setup.git`
+
 1. Download & run installer
 
 ```bash
