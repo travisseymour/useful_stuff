@@ -582,26 +582,6 @@ flatpak install --user -y flathub net.ankiweb.Anki
 flatpak install --user -y flathub de.haeckerfelix.Shortwave
 ```
 
-## PDF App for Viewing/Commenting/FormFilling/Signatures
-
-> If none of the FOSS apps are good enough, consider <b>PDF Studio</b>
-
-- Install PDF Viewer (Free)
-```bash
-mkdir -p ~/tmp_installs
-cd ~/tmp_installs
-wget https://download.qoppa.com/pdfstudioviewer/PDFStudioViewer_linux64.sh
-chmod +x PDFStudioViewer_linux64.sh
-./PDFStudioViewer_linux64.sh
-# item: Install PDF Studio (**PAID**)
-# bash:
-# mkdir -p ~/tmp_installs
-# cd ~/tmp_installs
-# wget https://download.qoppa.com/pdfstudio/PDFStudio_linux64.sh
-# chmod +x PDFStudioViewer_linux64.sh
-# ./PDFStudioViewer_linux64.sh
-```
-
 ## Asunder CD Ripper
 
 > Supportes WAV, FLAC, OGG, MP3 AND ACC
@@ -1634,6 +1614,26 @@ flatpak install --user -y flathub org.remmina.Remmina
 
 ```bash
 flatpak install --user -y flathub org.signal.Signal
+```
+
+## PDF App for Viewing/Commenting/FormFilling/Signatures
+
+> If none of the FOSS apps are good enough, consider <b>PDF Studio</b>
+
+- Install PDF Viewer (Free)
+```bash
+mkdir -p ~/tmp_installs
+cd ~/tmp_installs
+wget https://download.qoppa.com/pdfstudioviewer/PDFStudioViewer_linux64.sh
+chmod +x PDFStudioViewer_linux64.sh
+./PDFStudioViewer_linux64.sh
+# item: Install PDF Studio (**PAID**)
+# bash:
+# mkdir -p ~/tmp_installs
+# cd ~/tmp_installs
+# wget https://download.qoppa.com/pdfstudio/PDFStudio_linux64.sh
+# chmod +x PDFStudioViewer_linux64.sh
+# ./PDFStudioViewer_linux64.sh
 ```
 
 ## Setup NordVPN
