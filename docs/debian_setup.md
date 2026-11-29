@@ -924,20 +924,26 @@ flatpak install --user -y flathub org.zotero.Zotero
 
 > Simple GUI for creating and running virtual machines using Quickemu.
 
-- Add PPA & install (Ubuntu/Mint only)
-```bash
-sudo add-apt-repository -y ppa:flexiondotorg/quickemu
-sudo nala update
-sudo nala install -y quickgui
-```
+> Tries PPA first (Ubuntu/Mint), falls back to GitHub .deb (Pop!_OS, etc.)
 
-- Alternative: Download .deb from GitHub (Pop!_OS and other distros)
 > Check [quickgui releases](https://github.com/quickemu-project/quickgui/releases) for latest version
 
 ```bash
-mkdir -p ~/tmp_installs && cd ~/tmp_installs
-wget https://github.com/quickemu-project/quickgui/releases/download/v1.2.9/quickgui_1.2.9-1_amd64.deb
-sudo nala install -y ./quickgui_1.2.9-1_amd64.deb
+# Try PPA method first (works on Ubuntu/Mint)
+if sudo add-apt-repository -y ppa:flexiondotorg/quickemu 2>/dev/null && \
+   sudo nala update && \
+   sudo nala install -y quickgui; then
+  echo "QuickGUI installed via PPA."
+else
+  echo "PPA failed, falling back to GitHub .deb..."
+  # Remove failed PPA if it was added
+  sudo add-apt-repository -y --remove ppa:flexiondotorg/quickemu 2>/dev/null || true
+  # Download and install from GitHub
+  mkdir -p ~/tmp_installs && cd ~/tmp_installs
+  wget https://github.com/quickemu-project/quickgui/releases/download/v1.2.9/quickgui_1.2.9-1_amd64.deb
+  sudo nala install -y ./quickgui_1.2.9-1_amd64.deb
+  echo "QuickGUI installed via GitHub .deb."
+fi
 ```
 
 ## Sublime Text 3 (not v4)
@@ -1088,7 +1094,7 @@ flatpak install --user -y flathub org.qbittorrent.qBittorrent
 > MIDI file player and visualizer with SoundFont support.
 
 ```bash
-flatpak install --user -y flathub io.github.waddlesplash.QMidiPlayer
+flatpak install --user -y flathub org.chrisoft.qmidiplayer
 ```
 
 ## RetroArch
@@ -1136,43 +1142,32 @@ flatpak install --user -y flathub org.chromium.Chromium
 sudo nala install -y thunderbird
 ```
 
-## VSCodium
-
-> VS Code without Microsoft telemetry. Uses official VSCodium repo.
-
-- Add the GPG key and repository
-```bash
-wget -qO - https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --dearmor | sudo tee /usr/share/keyrings/vscodium-archive-keyring.gpg > /dev/null
-echo "deb [signed-by=/usr/share/keyrings/vscodium-archive-keyring.gpg] https://download.vscodium.com/debs vscodium main" | sudo tee /etc/apt/sources.list.d/vscodium.list
-```
-
-- Install
-```bash
-sudo nala update && sudo nala install -y codium
-```
-
 ## Docker CE
 
 > Container runtime. Must use apt for kernel access. Works on Mint and Pop!_OS.
 
-- Add Docker's official GPG key and repository
 ```bash
+# Add Docker's official GPG key
 sudo install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
-# Use upstream Ubuntu codename for compatibility
-UBUNTU_CODENAME=$(grep UBUNTU_CODENAME /etc/os-release | cut -d= -f2)
+# Get the upstream Ubuntu codename (works on Mint, Pop!_OS, etc.)
+UBUNTU_CODENAME=$(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+# Fallback: map known derivative codenames to Ubuntu codenames
+case "$UBUNTU_CODENAME" in
+  wilma|virginia|vera|vanessa) UBUNTU_CODENAME="jammy" ;;  # Mint 21.x -> Ubuntu 22.04
+  faye) UBUNTU_CODENAME="noble" ;;                          # Mint 22.x -> Ubuntu 24.04
+  "") UBUNTU_CODENAME="noble" ;;                            # Default fallback
+esac
+echo "Using Ubuntu codename: $UBUNTU_CODENAME"
+# Add the Docker repo (amd64 only - Docker doesn't support i386)
 echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $UBUNTU_CODENAME stable" | sudo tee /etc/apt/sources.list.d/docker.list
-```
-
-- Install Docker
-```bash
-sudo nala update && sudo nala install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-```
-
-- Add yourself to the docker group (requires logout/login)
-```bash
+# Update and install (ignore i386 warnings if present)
+sudo apt-get update
+sudo nala install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+# Add user to docker group (requires logout/login)
 sudo usermod -aG docker $USER
+echo "Docker installed. Log out and back in to use docker without sudo."
 ```
 
 ## GitHub CLI (gh)
