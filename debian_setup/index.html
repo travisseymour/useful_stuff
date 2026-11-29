@@ -1379,17 +1379,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vscodium" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VSCodium
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#docker-ce" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3317,17 +3306,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vscodium" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        VSCodium
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#docker-ce" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4751,23 +4729,24 @@ sudo nala install -y makemkv-oss makemkv-bin
 <h2 id="quickgui">QuickGUI</h2>
 <blockquote>
 <p>Simple GUI for creating and running virtual machines using Quickemu.</p>
-</blockquote>
-<ul>
-<li>Add PPA &amp; install (Ubuntu/Mint only)</li>
-</ul>
-<pre><code class="language-bash">sudo add-apt-repository -y ppa:flexiondotorg/quickemu
-sudo nala update
-sudo nala install -y quickgui
-</code></pre>
-<ul>
-<li>Alternative: Download .deb from GitHub (Pop!_OS and other distros)<blockquote>
+<p>Tries PPA first (Ubuntu/Mint), falls back to GitHub .deb (Pop!_OS, etc.)</p>
 <p>Check <a href="https://github.com/quickemu-project/quickgui/releases">quickgui releases</a> for latest version</p>
 </blockquote>
-</li>
-</ul>
-<pre><code class="language-bash">mkdir -p ~/tmp_installs &amp;&amp; cd ~/tmp_installs
-wget https://github.com/quickemu-project/quickgui/releases/download/v1.2.9/quickgui_1.2.9-1_amd64.deb
-sudo nala install -y ./quickgui_1.2.9-1_amd64.deb
+<pre><code class="language-bash"># Try PPA method first (works on Ubuntu/Mint)
+if sudo add-apt-repository -y ppa:flexiondotorg/quickemu 2&gt;/dev/null &amp;&amp; \
+   sudo nala update &amp;&amp; \
+   sudo nala install -y quickgui; then
+  echo &quot;QuickGUI installed via PPA.&quot;
+else
+  echo &quot;PPA failed, falling back to GitHub .deb...&quot;
+  # Remove failed PPA if it was added
+  sudo add-apt-repository -y --remove ppa:flexiondotorg/quickemu 2&gt;/dev/null || true
+  # Download and install from GitHub
+  mkdir -p ~/tmp_installs &amp;&amp; cd ~/tmp_installs
+  wget https://github.com/quickemu-project/quickgui/releases/download/v1.2.9/quickgui_1.2.9-1_amd64.deb
+  sudo nala install -y ./quickgui_1.2.9-1_amd64.deb
+  echo &quot;QuickGUI installed via GitHub .deb.&quot;
+fi
 </code></pre>
 <h2 id="sublime-text-3-not-v4">Sublime Text 3 (not v4)</h2>
 <blockquote>
@@ -4892,7 +4871,7 @@ uv tool install git+https://github.com/travisseymour/theone.git
 <blockquote>
 <p>MIDI file player and visualizer with SoundFont support.</p>
 </blockquote>
-<pre><code class="language-bash">flatpak install --user -y flathub io.github.waddlesplash.QMidiPlayer
+<pre><code class="language-bash">flatpak install --user -y flathub org.chrisoft.qmidiplayer
 </code></pre>
 <h2 id="retroarch">RetroArch</h2>
 <blockquote>
@@ -4928,44 +4907,31 @@ flatpak install --user -y ./artcraft-launcher-0.20.4-linux-x86_64.flatpak
 </blockquote>
 <pre><code class="language-bash">sudo nala install -y thunderbird
 </code></pre>
-<h2 id="vscodium">VSCodium</h2>
-<blockquote>
-<p>VS Code without Microsoft telemetry. Uses official VSCodium repo.</p>
-</blockquote>
-<ul>
-<li>Add the GPG key and repository</li>
-</ul>
-<pre><code class="language-bash">wget -qO - https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --dearmor | sudo tee /usr/share/keyrings/vscodium-archive-keyring.gpg &gt; /dev/null
-echo &quot;deb [signed-by=/usr/share/keyrings/vscodium-archive-keyring.gpg] https://download.vscodium.com/debs vscodium main&quot; | sudo tee /etc/apt/sources.list.d/vscodium.list
-</code></pre>
-<ul>
-<li>Install</li>
-</ul>
-<pre><code class="language-bash">sudo nala update &amp;&amp; sudo nala install -y codium
-</code></pre>
 <h2 id="docker-ce">Docker CE</h2>
 <blockquote>
 <p>Container runtime. Must use apt for kernel access. Works on Mint and Pop!_OS.</p>
 </blockquote>
-<ul>
-<li>Add Docker's official GPG key and repository</li>
-</ul>
-<pre><code class="language-bash">sudo install -m 0755 -d /etc/apt/keyrings
+<pre><code class="language-bash"># Add Docker's official GPG key
+sudo install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
-# Use upstream Ubuntu codename for compatibility
-UBUNTU_CODENAME=$(grep UBUNTU_CODENAME /etc/os-release | cut -d= -f2)
+# Get the upstream Ubuntu codename (works on Mint, Pop!_OS, etc.)
+UBUNTU_CODENAME=$(. /etc/os-release &amp;&amp; echo &quot;${UBUNTU_CODENAME:-$VERSION_CODENAME}&quot;)
+# Fallback: map known derivative codenames to Ubuntu codenames
+case &quot;$UBUNTU_CODENAME&quot; in
+  wilma|virginia|vera|vanessa) UBUNTU_CODENAME=&quot;jammy&quot; ;;  # Mint 21.x -&gt; Ubuntu 22.04
+  faye) UBUNTU_CODENAME=&quot;noble&quot; ;;                          # Mint 22.x -&gt; Ubuntu 24.04
+  &quot;&quot;) UBUNTU_CODENAME=&quot;noble&quot; ;;                            # Default fallback
+esac
+echo &quot;Using Ubuntu codename: $UBUNTU_CODENAME&quot;
+# Add the Docker repo (amd64 only - Docker doesn't support i386)
 echo &quot;deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $UBUNTU_CODENAME stable&quot; | sudo tee /etc/apt/sources.list.d/docker.list
-</code></pre>
-<ul>
-<li>Install Docker</li>
-</ul>
-<pre><code class="language-bash">sudo nala update &amp;&amp; sudo nala install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-</code></pre>
-<ul>
-<li>Add yourself to the docker group (requires logout/login)</li>
-</ul>
-<pre><code class="language-bash">sudo usermod -aG docker $USER
+# Update and install (ignore i386 warnings if present)
+sudo apt-get update
+sudo nala install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+# Add user to docker group (requires logout/login)
+sudo usermod -aG docker $USER
+echo &quot;Docker installed. Log out and back in to use docker without sudo.&quot;
 </code></pre>
 <h2 id="github-cli-gh">GitHub CLI (gh)</h2>
 <blockquote>
