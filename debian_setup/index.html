@@ -1643,10 +1643,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#wkhtmltopdf" class="md-nav__link">
+  <a href="#weasyprint" class="md-nav__link">
     <span class="md-ellipsis">
       
-        wkhtmltopdf
+        WeasyPrint
       
     </span>
   </a>
@@ -3581,10 +3581,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#wkhtmltopdf" class="md-nav__link">
+  <a href="#weasyprint" class="md-nav__link">
     <span class="md-ellipsis">
       
-        wkhtmltopdf
+        WeasyPrint
       
     </span>
   </a>
@@ -5155,11 +5155,11 @@ sudo nala install -y wine wine64 wine32
 </blockquote>
 <pre><code class="language-bash">sudo nala install -y speedtest-cli
 </code></pre>
-<h2 id="wkhtmltopdf">wkhtmltopdf</h2>
+<h2 id="weasyprint">WeasyPrint</h2>
 <blockquote>
-<p>Convert HTML pages to PDF using WebKit rendering engine.</p>
+<p>Modern HTML/CSS to PDF converter. Python-based alternative to wkhtmltopdf.</p>
 </blockquote>
-<pre><code class="language-bash">sudo nala install -y wkhtmltopdf
+<pre><code class="language-bash">uv tool install weasyprint
 </code></pre>
 <h2 id="pinta">Pinta</h2>
 <blockquote>
@@ -5340,10 +5340,12 @@ sudo nala install -y wine wine64 wine32
 </ul>
 <pre><code class="language-bash">sudo groupadd nordvpn
 sudo usermod -aG nordvpn $USER
-&gt; NOTE: YOU NEED TO REBOOT HERE (at least log out and then back in)
 </code></pre>
+<blockquote>
+<p>YOU NEED TO REBOOT HERE (at least log out and then back in)</p>
+</blockquote>
 <ul>
-<li>If you plan on using this with Tailscale, do this:</li>
+<li>If you plan on using this with Tailscale, do this (optional)</li>
 </ul>
 <pre><code class="language-bash">nordvpn allowlist add subnet 100.64.0.0/10
 </code></pre>

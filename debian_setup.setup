@@ -1452,10 +1452,23 @@ sudo nala install -y speedtest-cli
 
 ---
 
+DISABLED:
 title: wkhtmltopdf
 note: Convert HTML pages to PDF using WebKit rendering engine.
+note: Not in newer Ubuntu repos; downloads from official GitHub releases.
+note: Check [wkhtmltopdf releases](https://github.com/wkhtmltopdf/packaging/releases) for latest version
 bash:
-sudo nala install -y wkhtmltopdf
+mkdir -p ~/tmp_installs && cd ~/tmp_installs
+# Use jammy build (works on 22.04+ derivatives including Noble-based)
+wget https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_amd64.deb
+sudo nala install -y ./wkhtmltox_0.12.6.1-3.jammy_amd64.deb
+
+---
+
+title: WeasyPrint
+note: Modern HTML/CSS to PDF converter. Python-based alternative to wkhtmltopdf.
+bash:
+uv tool install weasyprint
 
 ---
 
@@ -1664,8 +1677,8 @@ item: Setup user group
 bash:
 sudo groupadd nordvpn
 sudo usermod -aG nordvpn $USER
-> NOTE: YOU NEED TO REBOOT HERE (at least log out and then back in)
-item: If you plan on using this with Tailscale, do this:
+note: YOU NEED TO REBOOT HERE (at least log out and then back in)
+item: If you plan on using this with Tailscale, do this (optional)
 bash:
 nordvpn allowlist add subnet 100.64.0.0/10
 item: Login (optional)
