@@ -1100,6 +1100,496 @@ flatpak install --user -y flathub org.shotcut.Shotcut
 mkdir -p ~/tmp_installs && cd ~/tmp_installs
 wget https://github.com/storytold/craft-launcher/releases/download/v0.20.4/artcraft-launcher-0.20.4-linux-x86_64.flatpak
 flatpak install --user -y ./artcraft-launcher-0.20.4-linux-x86_64.flatpak
+# ========================================== NEWER ONS =================================
+```
+
+## Chromium Browser
+
+> Open-source browser. Flatpak version is sandboxed and updates independently of system.
+
+```bash
+flatpak install --user -y flathub org.chromium.Chromium
+```
+
+## Thunderbird Email Client
+
+> Full-featured email client. Uses apt for better system integration.
+
+```bash
+sudo nala install -y thunderbird
+```
+
+## VSCodium
+
+> VS Code without Microsoft telemetry. Uses official VSCodium repo.
+
+- Add the GPG key and repository
+```bash
+wget -qO - https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --dearmor | sudo tee /usr/share/keyrings/vscodium-archive-keyring.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/vscodium-archive-keyring.gpg] https://download.vscodium.com/debs vscodium main" | sudo tee /etc/apt/sources.list.d/vscodium.list
+```
+
+- Install
+```bash
+sudo nala update && sudo nala install -y codium
+```
+
+## Docker CE
+
+> Container runtime. Must use apt for kernel access. Works on Mint and Pop!_OS.
+
+- Add Docker's official GPG key and repository
+```bash
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+# Use upstream Ubuntu codename for compatibility
+UBUNTU_CODENAME=$(grep UBUNTU_CODENAME /etc/os-release | cut -d= -f2)
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $UBUNTU_CODENAME stable" | sudo tee /etc/apt/sources.list.d/docker.list
+```
+
+- Install Docker
+```bash
+sudo nala update && sudo nala install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+- Add yourself to the docker group (requires logout/login)
+```bash
+sudo usermod -aG docker $USER
+```
+
+## GitHub CLI (gh)
+
+> Official GitHub command-line tool.
+
+```bash
+curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list
+sudo nala update && sudo nala install -y gh
+```
+
+## Graphviz
+
+> Graph visualization tools (dot, neato, etc.) for creating diagrams from text.
+
+```bash
+sudo nala install -y graphviz
+```
+
+## Pandoc
+
+> Universal document converter. Converts between markdown, docx, PDF, HTML, and many more.
+
+```bash
+sudo nala install -y pandoc
+```
+
+## Quarto
+
+> Scientific publishing system for creating documents, websites, and books.
+
+- Download and install latest Quarto
+```bash
+mkdir -p ~/tmp_installs && cd ~/tmp_installs
+wget https://github.com/quarto-dev/quarto-cli/releases/download/v1.6.42/quarto-1.6.42-linux-amd64.deb
+sudo nala install -y ./quarto-1.6.42-linux-amd64.deb
+```
+
+> Check [quarto releases](https://github.com/quarto-dev/quarto-cli/releases) for latest version
+
+## R Programming Language
+
+> Statistical computing and graphics environment.
+
+```bash
+sudo nala install -y r-base r-base-dev
+```
+
+## balenaEtcher
+
+> USB image writer for creating bootable drives.
+
+```bash
+flatpak install --user -y flathub com.balena.etcher
+```
+
+## Hardinfo
+
+> System information and benchmarking tool.
+
+```bash
+sudo nala install -y hardinfo
+```
+
+## Piper (Gaming Mouse Config)
+
+> Configure gaming mice (Logitech, etc.) via libratbag. Requires system access.
+
+```bash
+sudo nala install -y piper
+```
+
+## Timeshift
+
+> System backup and restore tool. Creates snapshots for easy recovery.
+
+```bash
+sudo nala install -y timeshift
+```
+
+## ClamAV Antivirus
+
+> Open-source antivirus scanner for Linux.
+
+- Install ClamAV and freshclam (signature updater)
+```bash
+sudo nala install -y clamav clamav-daemon
+```
+
+- Update virus definitions
+```bash
+sudo systemctl stop clamav-freshclam
+sudo freshclam
+sudo systemctl start clamav-freshclam
+```
+
+## ZuluCrypt
+
+> GUI and CLI for creating and managing encrypted volumes (LUKS, VeraCrypt, etc.).
+
+```bash
+sudo nala install -y zulucrypt-gui zulucrypt-cli
+```
+
+## ImageMagick
+
+> Powerful CLI toolkit for image conversion, resizing, and manipulation.
+
+```bash
+sudo nala install -y imagemagick
+```
+
+## Peek
+
+> Simple animated GIF/WebM/MP4 screen recorder with a minimal UI.
+
+```bash
+sudo nala install -y peek
+```
+
+## Puddletag
+
+> Audio tag editor similar to Mp3tag for Windows.
+
+```bash
+sudo nala install -y puddletag
+```
+
+## Shutter
+
+> Feature-rich screenshot tool with annotation and editing capabilities.
+
+```bash
+sudo nala install -y shutter
+```
+
+## Whipper
+
+> Accurate CD ripper using AccurateRip verification for bit-perfect copies.
+
+```bash
+sudo nala install -y whipper
+```
+
+## yt-dlp
+
+> Download videos from YouTube and many other sites. Fork of youtube-dl with more features.
+
+```bash
+sudo nala install -y yt-dlp
+```
+
+## Kitty Terminal
+
+> Fast, GPU-accelerated terminal emulator with ligature support and image rendering.
+
+```bash
+sudo nala install -y kitty
+```
+
+## Micro Text Editor
+
+> Modern, intuitive terminal text editor. Easy to use like nano, powerful like vim.
+
+```bash
+sudo nala install -y micro
+```
+
+## Steam Gaming Platform
+
+> Valve's gaming platform. Uses official repo for best compatibility.
+
+- Enable i386 architecture and install Steam
+```bash
+sudo dpkg --add-architecture i386
+sudo nala update
+sudo nala install -y steam-installer
+```
+
+## Wine (Windows Compatibility)
+
+> Run Windows applications on Linux.
+
+- Enable i386 architecture and install Wine
+```bash
+sudo dpkg --add-architecture i386
+sudo nala update
+sudo nala install -y wine wine64 wine32
+```
+
+- Install Winetricks for easy configuration
+```bash
+sudo nala install -y winetricks
+```
+
+## Speedtest CLI
+
+> Command-line internet speed test using Speedtest.net.
+
+```bash
+sudo nala install -y speedtest-cli
+```
+
+## wkhtmltopdf
+
+> Convert HTML pages to PDF using WebKit rendering engine.
+
+```bash
+sudo nala install -y wkhtmltopdf
+```
+
+## Pinta
+
+> Simple image editor similar to Paint.NET. Good for quick edits and basic graphics.
+
+```bash
+flatpak install --user -y flathub com.github.PintaProject.Pinta
+```
+
+## PDF Tricks
+
+> Simple PDF manipulation: compress, split, merge, convert images.
+
+```bash
+flatpak install --user -y flathub com.github.muriloventuroso.pdftricks
+```
+
+## Bottles
+
+> Run Windows software easily with managed Wine prefixes. Great for games and apps.
+
+```bash
+flatpak install --user -y flathub com.usebottles.bottles
+```
+
+## Sticky Notes
+
+> Simple sticky notes app for quick reminders on your desktop.
+
+```bash
+flatpak install --user -y flathub com.vixalien.sticky
+```
+
+## Clapgrep
+
+> GUI grep tool for searching text in files with a friendly interface.
+
+```bash
+flatpak install --user -y flathub de.leopoldluley.Clapgrep
+```
+
+## DBeaver Community
+
+> Universal database tool for PostgreSQL, MySQL, SQLite, and many more.
+
+```bash
+flatpak install --user -y flathub io.dbeaver.DBeaverCommunity
+```
+
+## AntiMicroX
+
+> Map gamepad/joystick buttons to keyboard and mouse. Great for games without controller support.
+
+```bash
+flatpak install --user -y flathub io.github.antimicrox.antimicrox
+```
+
+## DOSBox Staging
+
+> Modern DOS emulator for running classic DOS games and software.
+
+```bash
+flatpak install --user -y flathub io.github.dosbox-staging
+```
+
+## Warehouse
+
+> GUI tool for managing Flatpak apps, remotes, and permissions.
+
+```bash
+flatpak install --user -y flathub io.github.flattool.Warehouse
+```
+
+## FontFinder
+
+> Browse and install Google Fonts easily on your system.
+
+```bash
+flatpak install --user -y flathub io.github.mmstick.FontFinder
+```
+
+## ASCII Draw
+
+> Create ASCII art and diagrams in a simple drawing interface.
+
+```bash
+flatpak install --user -y flathub io.github.nokse22.asciidraw
+```
+
+## Drum Machine
+
+> Simple drum machine for creating beats and rhythm patterns.
+
+```bash
+flatpak install --user -y flathub io.github.revisto.drum-machine
+```
+
+## Webcamoid
+
+> Full-featured webcam app with effects, recording, and virtual camera support.
+
+```bash
+flatpak install --user -y flathub io.github.webcamoid.Webcamoid
+```
+
+## Switcheroo (Image Converter)
+
+> Batch convert images between formats with a simple drag-and-drop interface.
+
+```bash
+flatpak install --user -y flathub io.gitlab.adhami3310.Converter
+```
+
+## LibreWolf
+
+> Privacy-focused Firefox fork with enhanced security and no telemetry.
+
+```bash
+flatpak install --user -y flathub io.gitlab.librewolf-community
+```
+
+## Upscaler
+
+> AI-powered image upscaling using Real-ESRGAN for enlarging images without quality loss.
+
+```bash
+flatpak install --user -y flathub io.gitlab.theevilskeleton.Upscaler
+```
+
+## Gaupol
+
+> Subtitle editor for text-based subtitle files (SRT, ASS, etc.).
+
+```bash
+flatpak install --user -y flathub io.otsaloma.gaupol
+```
+
+## VMPK (Virtual MIDI Piano Keyboard)
+
+> Virtual piano keyboard for testing MIDI setups and playing software instruments.
+
+```bash
+flatpak install --user -y flathub net.sourceforge.VMPK
+```
+
+## dmidiplayer
+
+> MIDI file player with soundfont support and visual piano roll.
+
+```bash
+flatpak install --user -y flathub net.sourceforge.dmidiplayer
+```
+
+## PDF Chain
+
+> GUI for pdftk to merge, split, rotate, and manipulate PDF files.
+
+```bash
+flatpak install --user -y flathub net.sourceforge.pdfchain
+```
+
+## Denemo
+
+> Music notation editor and LilyPond frontend for creating sheet music.
+
+```bash
+flatpak install --user -y flathub org.denemo.Denemo
+```
+
+## Frescobaldi
+
+> LilyPond sheet music editor with live preview and syntax highlighting.
+
+```bash
+flatpak install --user -y flathub org.frescobaldi.Frescobaldi
+```
+
+## gThumb
+
+> Image viewer and organizer with basic editing, batch operations, and slideshows.
+
+```bash
+flatpak install --user -y flathub org.gnome.gThumb
+```
+
+## Hydrogen
+
+> Advanced drum machine and sequencer for creating drum patterns and songs.
+
+```bash
+flatpak install --user -y flathub org.hydrogenmusic.Hydrogen
+```
+
+## Subtitle Composer
+
+> Advanced subtitle editor with waveform display and speech recognition support.
+
+```bash
+flatpak install --user -y flathub org.kde.subtitlecomposer
+```
+
+## pgAdmin 4
+
+> PostgreSQL database administration and development platform.
+
+```bash
+flatpak install --user -y flathub org.pgadmin.pgadmin4
+```
+
+## Remmina
+
+> Remote desktop client supporting RDP, VNC, SSH, and more protocols.
+
+```bash
+flatpak install --user -y flathub org.remmina.Remmina
+```
+
+## Signal Desktop
+
+> End-to-end encrypted messaging app. Syncs with your phone.
+
+```bash
+flatpak install --user -y flathub org.signal.Signal
 ```
 
 ## Setup NordVPN
