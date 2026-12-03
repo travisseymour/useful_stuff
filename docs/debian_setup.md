@@ -527,6 +527,12 @@ gdu --version
 flatpak install --user -y flathub it.mijorus.gearlever
 ```
 
+## Live Scribe (Online Speech To Text Widget)
+
+```bash
+flatpak install --user -y flathub net.sapples.LiveCaptions
+```
+
 ## Easy Effects
 
 > Apply audio effect IN REAL TIME to audio as you produce it!!
