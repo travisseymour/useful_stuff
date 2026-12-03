@@ -551,6 +551,12 @@ flatpak install --user -y flathub it.mijorus.gearlever
 
 ---
 
+title: Live Scribe (Online Speech To Text Widget)
+> Note: There are others if this isn't compatible (e.g. LiveSub)
+bash:
+flatpak install --user -y flathub net.sapples.LiveCaptions
+
+---
 
 
 
